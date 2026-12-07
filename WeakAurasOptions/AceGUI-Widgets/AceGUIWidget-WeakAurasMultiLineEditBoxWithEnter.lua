@@ -28,7 +28,7 @@ end
 
 function _G.AceGUIWeakAurasMultiLineEditBoxWithEnterInsertLink(text)
   for i = 1, AceGUI:GetWidgetCount(Type) do
-    local editbox = _G[("MultiLineEditBox%uEdit"):format(i)]
+    local editbox = _G[("%s%uEdit"):format(Type, i)]
     if editbox and editbox:IsVisible() and editbox:HasFocus() then
       text = text:gsub("|", "||")
       editbox:Insert(text)
