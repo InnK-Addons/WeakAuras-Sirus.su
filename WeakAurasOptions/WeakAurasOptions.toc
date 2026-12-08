@@ -11,6 +11,7 @@
 ## DefaultState: Enabled
 ## LoadOnDemand: 1
 ## Dependencies: WeakAuras
+## OptionalDeps: !InnK-Libs
 ## SavedVariables: WeakAurasOptionsSaved
 
 embeds.xml

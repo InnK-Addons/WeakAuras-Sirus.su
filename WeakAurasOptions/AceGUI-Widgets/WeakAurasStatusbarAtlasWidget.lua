@@ -49,7 +49,7 @@ do
 				bar:SetPoint("LEFT",check,"RIGHT",1,0)
 				bar:SetPoint("RIGHT",frame,"RIGHT",-1,0)
 			frame.bar = bar
-			local text = frame:CreateFontString(nil,"OVERLAY","GameFontWhite")
+			local text = frame:CreateFontString(nil,"OVERLAY","GameFontHighlightSmall")
 
 				local font, size = text:GetFont()
 				text:SetFont(font,size,"OUTLINE")
