@@ -4,15 +4,14 @@ local AddonName = ...
 ---@class OptionsPrivate
 local OptionsPrivate = select(2, ...)
 OptionsPrivate.changelog = {
-  versionString = '5.22.4',
-  dateString = '2026-12-07',
-  fullChangeLogUrl = 'https://github.com/InnK-Addons/WeakAuras-Sirus.su/commits/5.22.4',
+  versionString = '5.22.5',
+  dateString = '2026-12-08',
+  fullChangeLogUrl = 'https://github.com/InnK-Addons/WeakAuras-Sirus.su/commits/5.22.5',
   highlightText = [==[
-- Shift-клик по предмету или заклинанию вставляет ссылку в многострочное поле один раз, а не дважды]==],
-  commitText = [==[Accidev (3):
+- Строки выпадающих списков текстур полосы того же размера, что и текст в самом поле
+- WeakAuras загружается после общего пакета библиотек !InnK-Libs, если он установлен, и пользуется его библиотеками]==],
+  commitText = [==[Accidev (1):
 
-- Fix double link insert into multi-line fields
-- Discord link: discord.gg/innk
-- Update and website links point at InnK-Addons
+- Load after !InnK-Libs when installed, fix StatusbarAtlas row font size
 ]==]
 }
