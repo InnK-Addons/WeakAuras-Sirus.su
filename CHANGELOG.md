@@ -3,6 +3,12 @@
 Write release notes under a heading that matches the tag version, for example `## 5.0.0`.
 Use <:WALurk:1341460510360604673> or when in June <:WALurkPride:1379014370197110916>
 
+## 5.22.6
+
+<:WALurk:1341460510360604673> 5.22.6 (Sirus)
+
+Если в бою требуется заново привязать защищённый элемент ауры, WeakAuras откладывает привязку до выхода из боя. Повторные запросы для одного элемента объединяются.
+
 ## 5.22.5
 
 <:WALurk:1341460510360604673> 5.22.5 (Sirus)

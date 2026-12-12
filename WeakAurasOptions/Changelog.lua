@@ -4,14 +4,13 @@ local AddonName = ...
 ---@class OptionsPrivate
 local OptionsPrivate = select(2, ...)
 OptionsPrivate.changelog = {
-  versionString = '5.22.5',
-  dateString = '2026-12-08',
-  fullChangeLogUrl = 'https://github.com/InnK-Addons/WeakAuras-Sirus.su/commits/5.22.5',
+  versionString = '5.22.6',
+  dateString = '2026-12-12',
+  fullChangeLogUrl = 'https://github.com/InnK-Addons/WeakAuras-Sirus.su/commits/5.22.6',
   highlightText = [==[
-- Строки выпадающих списков текстур полосы того же размера, что и текст в самом поле
-- WeakAuras загружается после общего пакета библиотек !InnK-Libs, если он установлен, и пользуется его библиотеками]==],
+- Если в бою требуется заново привязать защищённый элемент ауры, WeakAuras откладывает привязку до выхода из боя. Повторные запросы для одного элемента объединяются.]==],
   commitText = [==[Accidev (1):
 
-- Load after !InnK-Libs when installed, fix StatusbarAtlas row font size
+- Defer protected aura anchoring until combat ends
 ]==]
 }
