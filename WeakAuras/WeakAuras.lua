@@ -1787,6 +1787,9 @@ function Private.RegisterLoadEvents()
     end
     Private.StartProfileSystem("load");
     Private.ScanForLoads(nil, event, ...)
+    if event == "PLAYER_REGEN_ENABLED" then
+      Private.ResumeCombatAnchors()
+    end
     Private.StopProfileSystem("load");
   end);
 
@@ -5796,27 +5799,39 @@ end
 local postPonedAnchors = {};
 local anchorTimer
 
+local combatAnchors = {}
+
+local function retryAnchor(id, region)
+  local data = WeakAuras.GetData(id)
+  if not data or not region then return end
+
+  local parent = WeakAurasFrame
+  if data.parent then
+    local parentData = WeakAuras.GetData(data.parent)
+    if not parentData or parentData.regionType == "dynamicgroup" then return end
+    parent = Private.EnsureRegion(data.parent)
+    if not parent then return end
+  end
+  Private.AnchorFrame(data, region, parent)
+end
+
+function Private.ResumeCombatAnchors()
+  if InCombatLockdown() then return end
+  for region, id in pairs(combatAnchors) do
+    combatAnchors[region] = nil
+    if WeakAuras.GetRegion(id, region.cloneId) == region then
+      retryAnchor(id, region)
+    end
+  end
+end
+
 local function tryAnchorAgain()
   local delayed = postPonedAnchors;
   postPonedAnchors = {};
   anchorTimer = nil;
 
   for id in pairs(delayed) do
-    local data = WeakAuras.GetData(id);
-    local region = WeakAuras.GetRegion(id);
-    if (data and region) then
-      local parent = WeakAurasFrame;
-      local parentData
-      if data.parent then
-        parentData = WeakAuras.GetData(data.parent)
-        if parentData and Private.EnsureRegion(data.parent) then
-          parent = Private.regions[data.parent].region
-        end
-      end
-      if not parentData or parentData.regionType ~= "dynamicgroup" then
-        Private.AnchorFrame(data, region, parent)
-      end
-    end
+    retryAnchor(id, WeakAuras.GetRegion(id))
   end
 end
 
@@ -5942,6 +5957,11 @@ function Private.AnchorFrame(data, region, parent, force)
       anchorFrameDeferred[data.id] = true
     end
   else
+    if InCombatLockdown() and region:IsProtected() then
+      combatAnchors[region] = data.id
+      return
+    end
+    combatAnchors[region] = nil
     local anchorParent = GetAnchorFrame(data, region, parent);
     if not anchorParent then return end
     if (data.anchorFrameParent or data.anchorFrameParent == nil
