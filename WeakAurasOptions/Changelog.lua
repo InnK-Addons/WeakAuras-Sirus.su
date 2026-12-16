@@ -4,13 +4,13 @@ local AddonName = ...
 ---@class OptionsPrivate
 local OptionsPrivate = select(2, ...)
 OptionsPrivate.changelog = {
-  versionString = '5.22.6',
-  dateString = '2026-12-12',
-  fullChangeLogUrl = 'https://github.com/InnK-Addons/WeakAuras-Sirus.su/commits/5.22.6',
+  versionString = '5.22.7',
+  dateString = '2026-12-16',
+  fullChangeLogUrl = 'https://github.com/InnK-Addons/WeakAuras-Sirus.su/commits/5.22.7',
   highlightText = [==[
-- Если в бою требуется заново привязать защищённый элемент ауры, WeakAuras откладывает привязку до выхода из боя. Повторные запросы для одного элемента объединяются.]==],
+- Для работы WeakAuras и окна настроек теперь нужен !InnK-Libs версии 1.3.0 или новее. Установите пакет рядом с WeakAuras, включите его в списке модификаций и полностью перезапустите игру.]==],
   commitText = [==[Accidev (1):
 
-- Defer protected aura anchoring until combat ends
+- Require !InnK-Libs for WeakAuras and its options window
 ]==]
 }

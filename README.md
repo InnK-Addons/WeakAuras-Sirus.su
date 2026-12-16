@@ -7,6 +7,9 @@
 ![Logo](https://i.imgur.com/wwbxeCG.jpeg)
 </div>
 
+> [!IMPORTANT]
+> **С версии 5.22.7 для WeakAuras и окна настроек обязателен [!InnK-Libs](https://github.com/InnK-Addons/InnK-Libs/releases/latest) версии 1.3.0 или новее.** Установите пакет вместе с аддоном и полностью перезапустите игру.
+
 WeakAuras is a powerful and flexible framework that allows the display of highly customizable graphics on World of Warcraft's user interface to indicate buffs, debuffs, and other relevant information. This addon was created to be a lightweight replacement for Power Auras but has since introduced more functionalities while remaining efficient and easy to use.
 
 ## Features
@@ -25,10 +28,13 @@ WeakAuras is a powerful and flexible framework that allows the display of highly
 
 To open the options window, type `/wa` or `/weakauras` into your chat and hit enter or use the minimap icon.
 
-## Install
+## Install on Sirus
 
-1. [Download the latest release package](https://github.com/NoM0Re/WeakAuras-WotLK/releases/latest/download/WeakAuras2.zip).
-2. Open the archive and extract all addon folders to `Interface\AddOns`.
+Starting with 5.22.7, WeakAuras and its options window require [!InnK-Libs](https://github.com/InnK-Addons/InnK-Libs/releases/latest) 1.3.0 or later.
+
+1. Download the latest [WeakAuras for Sirus](https://github.com/InnK-Addons/WeakAuras-Sirus.su/releases/latest) and `!InnK-Libs` releases.
+2. Extract both archives to `Interface\AddOns`. The `!InnK-Libs`, `WeakAuras` and `WeakAurasOptions` folders must sit side by side. Keep the leading `!`.
+3. Restart the game and enable `!InnK-Libs` and WeakAuras in the AddOns list.
 
 ## Client Extensions
 

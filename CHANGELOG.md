@@ -3,6 +3,12 @@
 Write release notes under a heading that matches the tag version, for example `## 5.0.0`.
 Use <:WALurk:1341460510360604673> or when in June <:WALurkPride:1379014370197110916>
 
+## 5.22.7
+
+<:WALurk:1341460510360604673> 5.22.7 (Sirus)
+
+Для работы WeakAuras и окна настроек теперь нужен [!InnK-Libs](https://github.com/InnK-Addons/InnK-Libs/releases/latest) версии 1.3.0 или новее. Установите пакет рядом с WeakAuras, включите его в списке модификаций и полностью перезапустите игру.
+
 ## 5.22.6
 
 <:WALurk:1341460510360604673> 5.22.6 (Sirus)
