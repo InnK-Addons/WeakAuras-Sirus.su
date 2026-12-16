@@ -7,10 +7,7 @@
 ## Notes: Flexible data archive.
 ## SavedVariables: ACHV_DB
 ## X-Curse-Project-ID: 354259
-
-# externals
-libs/LibStub/LibStub.lua
-libs/LibDeflate/LibDeflate.lua
+## Dependencies: !InnK-Libs
 
 Archivist.lua
 
