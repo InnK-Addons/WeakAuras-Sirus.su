@@ -16,7 +16,6 @@
 ## Dependencies: !InnK-Libs
 ## OptionalDeps: Masque, GTFO, LibButtonGlow-1.0, !!AddonLocale, CustomNames, BigWigs, DBM-Core, AwesomeCVar
 
-## X-Sirus-Update: https://github.com/InnK-Addons/WeakAuras-Sirus.su/tree/master/WeakAuras
 
 
 Compatibility.lua
