@@ -8,6 +8,54 @@ local AddonName = ...
 local Private = select(2, ...)
 local L = WeakAuras.L
 
+-- A condition can refer to several different triggers in nested AND/OR checks.
+local function renameConditionVariable(conditions, triggerNumbers, oldName, newName)
+  if not conditions or not next(triggerNumbers) then return end
+  local function visit(check)
+    if not check then return end
+    if triggerNumbers[check.trigger] and check.variable == oldName then
+      check.variable = newName
+    end
+    for _, child in pairs(check.checks or {}) do
+      visit(child)
+    end
+  end
+  for _, condition in ipairs(conditions) do
+    visit(condition.check)
+  end
+end
+
+-- Older Sirus profiles used a class and a tree number (1 or "Spec1").
+-- They may already have the current internalVersion, including on import.
+local function migrateSpecLoad(load)
+  if not load or load.use_spec == nil or load.use_class_and_spec ~= nil
+      or not load.use_class or not load.class or type(load.spec) ~= "table" then
+    return
+  end
+  local trees = Private.specIDByClassAndTree[load.class.single]
+  if not trees then return end
+
+  local function specID(key)
+    local index = tonumber(key) or tonumber(tostring(key):match("^Spec([1-3])$"))
+    return trees[index]
+  end
+
+  local specs = { single = specID(load.spec.single), multi = {} }
+  if load.use_spec and not specs.single then return end
+  for key, value in pairs(load.spec.multi or {}) do
+    local id = specID(key)
+    if id then
+      specs.multi[id] = value
+    elseif not load.use_spec then
+      return
+    end
+  end
+  if not load.use_spec and not next(specs.multi) then return end
+
+  load.class_and_spec, load.use_class_and_spec = specs, load.use_spec
+  load.spec, load.use_spec = nil, nil
+end
+
 -- Takes as input a table of display data and attempts to update it to be compatible with the current version
 --- Modernizes the aura data
 ---@param data auraData
@@ -307,13 +355,11 @@ function Private.Modernize(data, oldSnapshot)
   -- Version 18 was a migration for stance/form trigger, but deleted later because of migration issue
 
   -- Version 19 were introduced in July 2019 in BfA
-  if WeakAuras.IsAwesomeEnabled() then
-    if data.internalVersion < 19 then
-      if data.triggers then
-        for triggerId, triggerData in ipairs(data.triggers) do
-          if triggerData.trigger.type == "status" and triggerData.trigger.event == "Cast" and triggerData.trigger.unit == "multi" then
-            triggerData.trigger.unit = "nameplate"
-          end
+  if data.internalVersion < 19 then
+    if data.triggers then
+      for triggerId, triggerData in ipairs(data.triggers) do
+        if triggerData.trigger.type == "status" and triggerData.trigger.event == "Cast" and triggerData.trigger.unit == "multi" then
+          triggerData.trigger.unit = "nameplate"
         end
       end
     end
@@ -1091,6 +1137,27 @@ function Private.Modernize(data, oldSnapshot)
     end
   end
 
+  if data.internalVersion < 43 and data.load then
+    local load = data.load
+    if data.internalVersion == 42 and type(load.zoneIds) == "string" and load.zoneIds:match("^[%d,%s]+$") then
+      local ids = {}
+      for id in load.zoneIds:gmatch("%d+") do
+        tinsert(ids, id)
+      end
+      load.zoneIds = table.concat(ids, ", ")
+    elseif load.zoneIds == nil and load.zonegroupId ~= nil then
+      -- Keep the group prefix so a group ID cannot be mistaken for an area ID.
+      local zones = strtrim(tostring(load.zoneId or ""))
+      local groups = strtrim(tostring(load.zonegroupId)):gsub("[gG]?(%d+)", "g%1")
+      if load.use_zoneId == load.use_zonegroupId then
+        load.zoneIds = zones .. (zones ~= "" and groups ~= "" and ", " or "") .. groups
+        load.use_zoneIds = load.use_zoneId
+      elseif load.use_zonegroupId and not load.use_zoneId then
+        load.zoneIds, load.use_zoneIds = groups, true
+      end
+    end
+  end
+
   if data.internalVersion < 44 then
     local function fixUp(data, prefix)
       local pattern = prefix .. "(.*)_format"
@@ -1412,22 +1479,29 @@ function Private.Modernize(data, oldSnapshot)
   if data.internalVersion < 55 or isFromFork then
     data.forceEvents = true
 
-    for _, triggerData in ipairs(data.triggers) do
-        if triggerData.trigger.event == "Death Knight Rune" then
-            -- migrate deathRune to isDeathRune
-            if triggerData.trigger.use_deathRune then
-                triggerData.trigger.use_isDeathRune = triggerData.trigger.use_deathRune
-            end
-            triggerData.trigger.use_deathRune = nil
-            -- migrate use_inverse to use_genericShowOn
-            if not (triggerData.trigger.use_genericShowOn or triggerData.trigger.genericShowOn) then
-                triggerData.trigger.use_genericShowOn = true
-                triggerData.trigger.genericShowOn = triggerData.trigger.use_inverse and "showOnCooldown"
-                                                    or "showAlways"
-            end
-            triggerData.trigger.use_inverse = nil
+    local runeTriggers = {}
+    for triggerNum, triggerData in ipairs(data.triggers) do
+      local trigger = triggerData.trigger
+      if trigger and (trigger.type == "unit" or trigger.type == "status") and trigger.event == "Death Knight Rune" then
+        runeTriggers[triggerNum] = true
+        trigger.type = "unit"
+        if trigger.use_isDeathRune == nil then
+          trigger.use_isDeathRune = trigger.use_deathRune
         end
+        if trigger.use_includeDeathRunes == nil then
+          trigger.use_includeDeathRunes = trigger.use_includeDeath
+        end
+        trigger.use_deathRune, trigger.use_includeDeath = nil, nil
+        if trigger.genericShowOn == nil then
+          if trigger.use_genericShowOn == nil then
+            trigger.use_genericShowOn = true
+          end
+          trigger.genericShowOn = trigger.use_inverse and "showOnCooldown" or "showAlways"
+        end
+        trigger.use_inverse = nil
+      end
     end
+    renameConditionVariable(data.conditions, runeTriggers, "deathRune", "isDeathRune")
   end
 
   -- Internal version 55 contained a incorrect Modernize
@@ -1949,6 +2023,20 @@ function Private.Modernize(data, oldSnapshot)
       ["Cast"] = {
         "spellNames",
         "spellIds",
+        "stage",
+        "stage_operator",
+      },
+      ["Alternate Power"] = {
+        "power",
+        "power_operator",
+      },
+      ["Experience"] = {
+        "level",
+        "currentXP",
+        "totalXP",
+        "percentXP",
+        "restedXP",
+        "percentrested",
       },
     }
     for _, triggerData in ipairs(data.triggers) do
@@ -2222,8 +2310,12 @@ function Private.Modernize(data, oldSnapshot)
         ["Alternate Power"] = true,
         ["Cast"] = true
       }
-      for triggerNum, triggerData in ipairs(data.triggers) do -- compare: do not replace with unused var
+      local comboTriggers = {}
+      for triggerNum, triggerData in ipairs(data.triggers) do
         local trigger = triggerData.trigger
+        if trigger and trigger.type == "status" and trigger.event == "Combo Points" then
+          trigger.type = "unit"
+        end
         if trigger and trigger.type == "unit" then
           -- Migrate raidMarkIndex
           if eventTypes[trigger.event] then
@@ -2233,64 +2325,39 @@ function Private.Modernize(data, oldSnapshot)
                 single = rt
               }
             end
-            if trigger.use_raidMarkIndex == false then
+            if trigger.use_raidMarkIndex == false and type(rt) ~= "table" then
               trigger.use_raidMarkIndex = nil
             end
           end
-          -- Migrate old Combo Points triggers and Happiness
-          -- Modernize Happiness
+          -- Before v85 Sirus used Power 4 for pet happiness and a separate Combo Points trigger.
           if trigger.event == "Power" and trigger.powertype == 4 then
             trigger.powertype = 27
-          end
-          -- Migrate old Combo Points triggers
-          if trigger.event == "Combo Points" then
-            -- Conditions
-            if data.conditions then
-              for conditionIndex, condition in ipairs(data.conditions) do
-                if condition.check then
-                  if condition.check.trigger == triggerNum then
-                    if condition.check.variable == "stacks" then
-                      condition.check.variable = "power"
-                    end
-                  end
-                end
+          elseif trigger.event == "Combo Points" then
+            comboTriggers[triggerNum] = true
+            trigger.event = "Power"
+            trigger.use_unit, trigger.unit = true, "player"
+            trigger.use_powertype, trigger.powertype = true, 4
+            if trigger.use_power == nil then
+              trigger.use_power = trigger.use_combopoints
+              if trigger.use_power == nil and trigger.combopoints and trigger.combopoints_operator then
+                trigger.use_power = true
               end
             end
-            -- Trigger
-            local newTrigger = {
-              type = "unit",
-              use_unit = true,
-              unit = "player",
-              use_powertype = true,
-              powertype = 4,
-              event = "Power"
-            }
-            if trigger.combopoints and trigger.combopoints_operator then
-              newTrigger.use_power = true
-              newTrigger.power = { trigger.combopoints }
-              newTrigger.power_operator = { trigger.combopoints_operator }
+            if trigger.power == nil then
+              trigger.power = trigger.combopoints
             end
-            triggerData.trigger = newTrigger
+            if trigger.power_operator == nil then
+              trigger.power_operator = trigger.combopoints_operator
+            end
+            trigger.use_combopoints, trigger.combopoints, trigger.combopoints_operator = nil, nil, nil
+          end
+          if trigger.event == "Power" or trigger.event == "Alternate Power" then
+            migrateToTable(trigger, "power")
+            migrateToTable(trigger, "power_operator")
           end
         end
       end
-    end
-    -- Migrates the "power" and "power_operator" fields for the Power trigger again,
-    -- from internalVersion < 70. Previously missed the migration.
-    local trigger_migration = {
-      Power = {
-        "power",
-        "power_operator"
-      }
-    }
-    for _, triggerData in ipairs(data.triggers) do
-      local t = triggerData.trigger
-      local fieldsToMigrate = trigger_migration[t.event]
-      if fieldsToMigrate then
-        for _, field in ipairs(fieldsToMigrate) do
-          migrateToTable(t, field)
-        end
-      end
+      renameConditionVariable(data.conditions, comboTriggers, "stacks", "power")
     end
   end
 
@@ -2394,19 +2461,23 @@ function Private.Modernize(data, oldSnapshot)
       data.load.spec_position = "MELEE"
     end
 
-    -- Migrate zoneId to zoneIds
+    -- An imported aura can carry stale zoneId fields alongside its current filter.
     if data.load then
-      if data.load.zoneId ~= nil then
-        data.load.zoneIds = data.load.zoneId
-        data.load.zoneId = nil
+      local load = data.load
+      if load.zoneIds == nil and load.zoneId ~= nil then
+        load.zoneIds = tostring(load.zoneId)
+        if load.use_zoneIds == nil then
+          load.use_zoneIds = load.use_zoneId
+        end
       end
-      if data.load.use_zoneId ~= nil then
-        data.load.use_zoneIds = data.load.use_zoneId
-        data.load.use_zoneId = nil
+      load.zoneId, load.use_zoneId = nil, nil
+      if data.internalVersion < 43 and load.zoneIds ~= nil then
+        load.zonegroupId, load.use_zonegroupId = nil, nil
       end
     end
   end
 
+  migrateSpecLoad(data.load)
   data.internalVersion = max(data.internalVersion or 0, WeakAuras.InternalVersion())
 end
 

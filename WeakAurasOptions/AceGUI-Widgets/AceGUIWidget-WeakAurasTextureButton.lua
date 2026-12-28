@@ -83,8 +83,8 @@ Constructor
 -------------------------------------------------------------------------------]]
 
 local function Constructor()
-  local name = "WeakAurasTextureButton"..AceGUI:GetNextWidgetNum(Type);
-  local button = CreateFrame("Button", name, UIParent, "OptionsListButtonTemplate");
+  local button = CreateFrame("Button", nil, UIParent)
+  WeakAuras.XMLTemplates["OptionsListButtonTemplate"](button)
   button:SetHeight(128);
   button:SetWidth(128);
   button:SetBackdrop({

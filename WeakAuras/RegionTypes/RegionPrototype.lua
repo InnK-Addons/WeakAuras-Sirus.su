@@ -257,10 +257,37 @@ local function GlowExternal(self, options)
   Private.HandleGlowAction(options, self)
 end
 
+-- Coalesce changes by owner and operation, using the latest state after combat.
+local pending = {}
+local resumeFrame = CreateFrame("Frame")
+resumeFrame:SetScript("OnEvent", function(self)
+  if InCombatLockdown() then return end
+  self:UnregisterEvent("PLAYER_REGEN_ENABLED")
+  for owner, actions in pairs(pending) do
+    pending[owner] = nil
+    for action in pairs(actions) do
+      local ok, err = pcall(action, owner)
+      if not ok then geterrorhandler()(err) end
+    end
+  end
+end)
+
+function Private.DeferProtectedFrame(frame, action, owner)
+  if not InCombatLockdown() or not frame:IsProtected() then return false end
+  owner = owner or frame
+  if not next(pending) then
+    resumeFrame:RegisterEvent("PLAYER_REGEN_ENABLED")
+  end
+  pending[owner] = pending[owner] or {}
+  pending[owner][action] = true
+  return true
+end
+
 local function UpdatePosition(self)
   if (not self.anchorPoint or not self.relativeTo or not self.relativePoint) then
     return;
   end
+  if Private.DeferProtectedFrame(self, UpdatePosition) then return end
 
   local xOffset = self.xOffset + (self.xOffsetAnim or 0) + (self.xOffsetRelative or 0)
   local yOffset = self.yOffset + (self.yOffsetAnim or 0) + (self.yOffsetRelative or 0)
@@ -953,6 +980,48 @@ function Private.regionPrototype.AddSetDurationInfo(region, uid)
   end
 end
 
+local function UpdateVisibility(region)
+  if Private.DeferProtectedFrame(region, UpdateVisibility) then
+    if region.protectedVisibilityPending then return end
+    region.protectedVisibilityPending = true
+    Private.AuraWarnings.UpdateWarning(region.uid, "protected_frame_error", "error",
+      L["Cannot change secure frame in combat lockdown. Find more information:\nhttps://github.com/NoM0Re/WeakAuras-WotLK/wiki/Protected-Frames"], true)
+    return
+  end
+  if region:IsProtected() then
+    Private.AuraWarnings.UpdateWarning(region.uid, "protected_frame", "warning",
+      L["Secure frame detected. Find more information:\nhttps://github.com/NoM0Re/WeakAuras-WotLK/wiki/Protected-Frames"])
+  else
+    Private.AuraWarnings.UpdateWarning(region.uid, "protected_frame")
+  end
+  if region.toShow then
+    Private.ApplyFrameLevel(region)
+    region:Show()
+  else
+    region:Hide()
+  end
+  if region.protectedVisibilityPending then
+    region.protectedVisibilityPending = nil
+    Private.AuraWarnings.UpdateWarning(region.uid, "protected_frame_error")
+  end
+end
+
+local function UpdateMouse(region)
+  if Private.DeferProtectedFrame(region, UpdateMouse) then return end
+  if region.clickToPick then
+    region:EnableMouse(true)
+    region:SetScript("OnMouseDown", function()
+      WeakAuras.PickDisplay(region.id, nil, true)
+    end)
+    if region.GetFrameStrata and region:GetFrameStrata() == "TOOLTIP" then
+      region:SetFrameStrata("HIGH")
+    end
+  else
+    region:EnableMouse(false)
+    region:SetScript("OnMouseDown", nil)
+  end
+end
+
 -- Expand/Collapse function
 function Private.regionPrototype.AddExpandFunction(data, region, cloneId, parent, parentRegionType)
   local uid = data.uid
@@ -965,18 +1034,13 @@ function Private.regionPrototype.AddExpandFunction(data, region, cloneId, parent
   end
 
   function region:OptionsClosed()
-    region:EnableMouse(false)
-    region:SetScript("OnMouseDown", nil)
+    region.clickToPick = nil
+    UpdateMouse(region)
   end
 
   function region:ClickToPick()
-    region:EnableMouse(true)
-    region:SetScript("OnMouseDown", function()
-      WeakAuras.PickDisplay(region.id, nil, true)
-    end)
-    if region.GetFrameStrata and region:GetFrameStrata() == "TOOLTIP" then
-      region:SetFrameStrata("HIGH")
-    end
+    region.clickToPick = true
+    UpdateMouse(region)
   end
 
   local hideRegion;
@@ -988,20 +1052,7 @@ function Private.regionPrototype.AddExpandFunction(data, region, cloneId, parent
 
       Private.RunConditions(region, uid, true)
       region.subRegionEvents:Notify("PreHide")
-      if region:IsProtected() then
-        if InCombatLockdown() then
-          Private.AuraWarnings.UpdateWarning(uid, "protected_frame_error", "error",
-          L["Cannot change secure frame in combat lockdown. Find more information:\nhttps://github.com/NoM0Re/WeakAuras-WotLK/wiki/Protected-Frames"],
-            true)
-        else
-          Private.AuraWarnings.UpdateWarning(uid, "protected_frame", "warning",
-            L["Secure frame detected. Find more information:\nhttps://github.com/NoM0Re/WeakAuras-WotLK/wiki/Protected-Frames"])
-          region:Hide()
-        end
-      else
-        Private.AuraWarnings.UpdateWarning(uid, "protected_frame")
-        region:Hide()
-      end
+      UpdateVisibility(region)
       region.states = nil
       region.state = nil
       if (cloneId) then
@@ -1019,20 +1070,7 @@ function Private.regionPrototype.AddExpandFunction(data, region, cloneId, parent
       Private.RunConditions(region, uid, true)
       region.subRegionEvents:Notify("PreHide")
 
-      if region:IsProtected() then
-        if InCombatLockdown() then
-          Private.AuraWarnings.UpdateWarning(uid, "protected_frame_error", "error",
-          L["Cannot change secure frame in combat lockdown. Find more information:\nhttps://github.com/NoM0Re/WeakAuras-WotLK/wiki/Protected-Frames"],
-            true)
-        else
-          Private.AuraWarnings.UpdateWarning(uid, "protected_frame", "warning",
-            L["Secure frame detected. Find more information:\nhttps://github.com/NoM0Re/WeakAuras-WotLK/wiki/Protected-Frames"])
-          region:Hide()
-        end
-      else
-        Private.AuraWarnings.UpdateWarning(uid, "protected_frame")
-        region:Hide()
-      end
+      UpdateVisibility(region)
 
       region.states = nil
       region.state = nil
@@ -1072,21 +1110,7 @@ function Private.regionPrototype.AddExpandFunction(data, region, cloneId, parent
 
       region.subRegionEvents:Notify("PreShow")
 
-      Private.ApplyFrameLevel(region)
-      if region:IsProtected() then
-        if InCombatLockdown() then
-          Private.AuraWarnings.UpdateWarning(uid, "protected_frame_error", "error",
-            L["Cannot change secure frame in combat lockdown. Find more information:\nhttps://github.com/NoM0Re/WeakAuras-WotLK/wiki/Protected-Frames"],
-            true)
-        else
-          Private.AuraWarnings.UpdateWarning(uid, "protected_frame", "warning",
-            L["Secure frame detected. Find more information:\nhttps://github.com/NoM0Re/WeakAuras-WotLK/wiki/Protected-Frames"])
-          region:Show()
-        end
-      else
-        Private.AuraWarnings.UpdateWarning(uid, "protected_frame")
-        region:Show()
-      end
+      UpdateVisibility(region)
 
       Private.PerformActions(data, "start", region);
       if not(Private.Animate("display", data.uid, "start", data.animation.start, region, true, startMainAnimation, nil, cloneId)) then
@@ -1138,22 +1162,7 @@ function Private.regionPrototype.AddExpandFunction(data, region, cloneId, parent
       end
 
       region.subRegionEvents:Notify("PreShow")
-      Private.ApplyFrameLevel(region)
-
-      if region:IsProtected() then
-        if InCombatLockdown() then
-          Private.AuraWarnings.UpdateWarning(uid, "protected_frame_error", "error",
-            L["Cannot change secure frame in combat lockdown. Find more information:\nhttps://github.com/NoM0Re/WeakAuras-WotLK/wiki/Protected-Frames"],
-            true)
-        else
-          Private.AuraWarnings.UpdateWarning(uid, "protected_frame", "warning",
-            L["Secure frame detected. Find more information:\nhttps://github.com/NoM0Re/WeakAuras-WotLK/wiki/Protected-Frames"])
-          region:Show()
-        end
-      else
-        Private.AuraWarnings.UpdateWarning(uid, "protected_frame")
-        region:Show()
-      end
+      UpdateVisibility(region)
 
       Private.PerformActions(data, "start", region);
       if not(Private.Animate("display", data.uid, "start", data.animation.start, region, true, startMainAnimation, nil, cloneId)) then

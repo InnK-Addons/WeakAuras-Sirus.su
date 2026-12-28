@@ -1,0 +1,30 @@
+WeakAuras for Sirus Reborn (5.4.8 x64)
+
+This package is a modified version of WeakAuras WotLK adapted by InnK Addons
+for Sirus Reborn. Source code and corresponding release tags are available at
+https://github.com/InnK-Addons/WeakAuras-Sirus.su/tree/reborn
+
+The official WeakAuras WotLK 3.3.5a port is maintained at
+https://github.com/NoM0Re/WeakAuras-WotLK
+
+The modified Sirus Reborn version incorporates code, model paths and editor
+assets adapted from WeakAuras MoP 5.22.1 by NoM0Re and contributors.
+https://github.com/NoM0Re/WeakAuras-MoP
+
+WeakAuras WotLK contains code derived from WeakAuras2. Original WeakAuras2
+copyrights belong to the original WeakAuras2 authors and contributors.
+
+WotLK porting work, compatibility changes, packaging changes, documentation,
+and other modifications in this repository are copyrighted by NoM0Re and
+contributors, unless otherwise noted in the relevant file history or source
+file.
+
+This project is distributed under the GNU General Public License version 2,
+as included in the LICENSE file. Copies, forks, modified versions, and
+redistributions are permitted under the GPL, provided the license terms are
+followed.
+
+Redistributors of modified versions should preserve copyright and license
+notices, keep the source code available as required by the GPL, and clearly
+mark their versions as modified so users do not confuse them with the official
+WeakAuras WotLK release from this repository.

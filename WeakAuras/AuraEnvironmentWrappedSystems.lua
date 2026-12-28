@@ -45,7 +45,8 @@ local function Wrap(id, cloneId, system, funcs)
   local wrappedSystem = {}
   for _, data in ipairs(funcs) do
     wrappedSystem[data.name] = function(...)
-      local argIndex = type((...)) == "table" and data.arg + 1 or data.arg
+      local first = (...) == wrappedSystem and 2 or 1
+      local argIndex = data.arg + first - 1
       local packed = SafePack(...)
       local oldArg = select(argIndex, ...)
       if type(oldArg) == "function" then
@@ -63,7 +64,7 @@ local function Wrap(id, cloneId, system, funcs)
           end
         end
       end
-      return system[data.name](SafeUnpack(packed))
+      return system[data.name](SafeUnpack(packed, first))
     end
   end
   setmetatable(wrappedSystem, { __index = system, __metatable = false })
@@ -72,7 +73,7 @@ end
 
 Private.AuraEnvironmentWrappedSystem.Get = function(systemName, id, cloneId)
   local cloneIdKey = cloneId or ""
-  local system = systemName == "C_Timer" and Private.C_Timer or _G[systemName]
+  local system = _G[systemName]
   wrappers[id] = wrappers[id] or {}
   wrappers[id][cloneIdKey] = wrappers[id][cloneIdKey] or {}
   wrappers[id][cloneIdKey][systemName] = wrappers[id][cloneIdKey][systemName]

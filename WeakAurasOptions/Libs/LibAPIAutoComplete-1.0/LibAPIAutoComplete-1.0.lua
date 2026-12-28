@@ -4,8 +4,9 @@
 -- Example: local texturePath = [[Interface\AddOns\YourAddon\Libs\LibAPIAutoComplete-1.0\assets\]]
 -- ===============================================================================
 
-local MAJOR, MINOR = "LibAPIAutoComplete-1.0", 7
+local MAJOR, MINOR = "LibAPIAutoComplete-1.0", 9
 local lib = LibStub:NewLibrary(MAJOR, MINOR)
+local APIAutoCompleteLineMixin = {}
 if not lib then return end
 
 local SharedMedia = LibStub("LibSharedMedia-3.0")
@@ -47,19 +48,46 @@ for k in pairs(skipWords) do
   end
 end
 
-local function LoadBlizzard_APIDocumentation()
-  local apiAddonName = "APIDocumentation" -- https://github.com/NoM0Re/WeakAuras-WotLK/tree/master/APIDocumentation
-  local _, loaded = IsAddOnLoaded(apiAddonName)
-  if not loaded then
-    LoadAddOn(apiAddonName)
+function lib:GetDocumentation()
+  local addon = "APIDocumentation"
+  if not GetAddOnInfo(addon) or GetAddOnMetadata(addon, "X-Flavor") ~= "5.4.8" then
+    return
   end
-  if not APIDocumentation or not APIDocumentation.systems then
-    return false
+  if not IsAddOnLoaded(addon) and not LoadAddOn(addon) then
+    return
   end
-  if #APIDocumentation.systems == 0 then
-    APIDocumentation:OnLoad()
+  local documentation = APIDocumentation
+  if type(documentation) == "table" and type(documentation.systems) == "table" and #documentation.systems > 0 then
+    return documentation
   end
-  return true
+end
+
+function lib:SearchClientFunctions(word, limit)
+  local search = word:lower()
+  local results = {}
+  for name, value in pairs(_G) do
+    if type(name) == "string" then
+      if type(value) == "function" and name:lower():find(search, 1, true) and issecurevariable(name) then
+        tinsert(results, { name = name })
+      elseif type(value) == "table" and name:match("^C_") and issecurevariable(name) then
+        for member, method in pairs(value) do
+          if type(member) == "string" and type(method) == "function" then
+            local fullName = name .. "." .. member
+            if fullName:lower():find(search, 1, true) and issecurevariable(value, member) then
+              tinsert(results, { name = fullName })
+            end
+          end
+        end
+      end
+    end
+  end
+  table.sort(results, function(a, b) return a.name < b.name end)
+  if limit then
+    for i = #results, limit + 1, -1 do
+      results[i] = nil
+    end
+  end
+  return results
 end
 
 local function CreateDataProvider()
@@ -587,7 +615,7 @@ local function CreateLegacyScrollBox()
 end
 
 local function SetPropagateKeyboardInput(propagate)
-  if lib.scrollBox.SetPropagateKeyboardInput then
+  if not InCombatLockdown() and lib.scrollBox.SetPropagateKeyboardInput then
     lib.scrollBox:SetPropagateKeyboardInput(propagate)
   end
 end
@@ -691,76 +719,7 @@ local function HandleArrowKey(key)
   end
 end
 
-local function KeyboardCaptureButton_OnClick(self)
-  if lib.editbox and IsWidgetOpen() then
-    HandleKey(self.key)
-  end
-end
-
-local function KeyboardCapture_OnUpdate(self)
-  local modifierDown = IsShiftKeyDown() or IsControlKeyDown() or IsAltKeyDown()
-  if modifierDown and not self.modifierDown then
-    CloseWidgetFromKey()
-  end
-  self.modifierDown = modifierDown
-end
-
-local function CreateKeyboardCapture()
-  local capture = CreateFrame("Frame", "LibAPIAutoCompleteKeyboardCapture", UIParent)
-  capture:Hide()
-
-  capture.up = CreateFrame("Button", "LibAPIAutoCompleteKeyboardCaptureUp", capture)
-  capture.up.key = "UP"
-  capture.up:SetScript("OnClick", KeyboardCaptureButton_OnClick)
-
-  capture.down = CreateFrame("Button", "LibAPIAutoCompleteKeyboardCaptureDown", capture)
-  capture.down.key = "DOWN"
-  capture.down:SetScript("OnClick", KeyboardCaptureButton_OnClick)
-
-  capture.left = CreateFrame("Button", "LibAPIAutoCompleteKeyboardCaptureLeft", capture)
-  capture.left.key = "LEFT"
-  capture.left:SetScript("OnClick", KeyboardCaptureButton_OnClick)
-
-  capture.right = CreateFrame("Button", "LibAPIAutoCompleteKeyboardCaptureRight", capture)
-  capture.right.key = "RIGHT"
-  capture.right:SetScript("OnClick", KeyboardCaptureButton_OnClick)
-
-  capture.enter = CreateFrame("Button", "LibAPIAutoCompleteKeyboardCaptureEnter", capture)
-  capture.enter.key = "ENTER"
-  capture.enter:SetScript("OnClick", KeyboardCaptureButton_OnClick)
-
-  capture:SetScript("OnUpdate", KeyboardCapture_OnUpdate)
-  return capture
-end
-
-local function EnableKeyboardCapture()
-  if not SetOverrideBindingClick then
-    return
-  end
-
-  lib.keyboardCapture = lib.keyboardCapture or CreateKeyboardCapture()
-  local capture = lib.keyboardCapture
-  capture.modifierDown = IsShiftKeyDown() or IsControlKeyDown() or IsAltKeyDown()
-  capture:Show()
-  ClearOverrideBindings(capture)
-  SetOverrideBindingClick(capture, true, "UP", capture.up:GetName())
-  SetOverrideBindingClick(capture, true, "DOWN", capture.down:GetName())
-  SetOverrideBindingClick(capture, true, "LEFT", capture.left:GetName())
-  SetOverrideBindingClick(capture, true, "RIGHT", capture.right:GetName())
-  SetOverrideBindingClick(capture, true, "ENTER", capture.enter:GetName())
-end
-
-local function DisableKeyboardCapture()
-  local capture = lib.keyboardCapture
-  if capture then
-    if ClearOverrideBindings then
-      ClearOverrideBindings(capture)
-    end
-    capture:Hide()
-    capture.modifierDown = nil
-  end
-end
-
+-- Keep navigation on the active editor. Override bindings can outlive it in combat.
 local function EnableEditBoxArrowKeyCapture(editbox)
   if editbox.SetAltArrowKeyMode then
     if editbox.APIDoc_oldAltArrowKeyMode == nil then
@@ -813,11 +772,9 @@ end
 local function EnableActiveInputCapture(editbox)
   EnableEditBoxArrowKeyCapture(editbox)
   EnableEditBoxEnterCapture(editbox)
-  EnableKeyboardCapture()
 end
 
 local function DisableActiveInputCapture(editbox)
-  DisableKeyboardCapture()
   DisableEditBoxArrowKeyCapture(editbox)
   DisableEditBoxEnterCapture(editbox)
 end
@@ -831,16 +788,13 @@ function lib:Hide()
   end
 end
 
----Create APIDoc widget and ensure Blizzard_APIDocumentation is loaded
+---Create the API autocomplete widget
 local isInit = false
 local function Init()
   if isInit then
     return
   end
   isInit = true
-
-  -- load Blizzard_APIDocumentation
-  LoadBlizzard_APIDocumentation()
 
   local scrollBox, scrollBar = CreateLegacyScrollBox()
   scrollBar:SetPoint("TOPLEFT", scrollBox, "TOPRIGHT")
@@ -972,16 +926,18 @@ function lib:enable(editbox, params)
       OnTextChanged(editbox, info.x, info.y, info.w, info.h)
     end
   end)
-  editbox.APIDoc_oldOnKeyDown = editbox:GetScript("OnKeyDown")
-  editbox:SetScript("OnKeyDown", function(...)
-    local _, key = ...
-    if lib.editbox == editbox and IsWidgetOpen() and HandleKey(key) then
-      return
-    end
-    if editbox.APIDoc_oldOnKeyDown then
-      editbox.APIDoc_oldOnKeyDown(...)
-    end
-  end)
+  if editbox:HasScript("OnKeyDown") then
+    editbox.APIDoc_oldOnKeyDown = editbox:GetScript("OnKeyDown")
+    editbox:SetScript("OnKeyDown", function(...)
+      local _, key = ...
+      if lib.editbox == editbox and IsWidgetOpen() and HandleKey(key) then
+        return
+      end
+      if editbox.APIDoc_oldOnKeyDown then
+        editbox.APIDoc_oldOnKeyDown(...)
+      end
+    end)
+  end
   if editbox.HasScript and editbox:HasScript("OnArrowPressed") then
     editbox.APIDoc_oldOnArrowPressed = editbox:GetScript("OnArrowPressed")
     editbox:SetScript("OnArrowPressed", function(...)
@@ -994,6 +950,7 @@ function lib:enable(editbox, params)
       end
     end)
   end
+  editbox.APIDoc_oldKeyboard = editbox:IsKeyboardEnabled()
   editbox:EnableKeyboard(true)
   editbox.APIDoc_oldOnHide = editbox:GetScript("OnHide")
   editbox:SetScript("OnHide", function(...)
@@ -1013,13 +970,17 @@ function lib:disable(editbox)
   end
   DisableActiveInputCapture(editbox)
   config[editbox] = nil
+  editbox:EnableKeyboard(not not editbox.APIDoc_oldKeyboard)
+  editbox.APIDoc_oldKeyboard = nil
   editbox:SetScript("OnCursorChanged", editbox.APIDoc_oldOnCursorChanged)
   editbox.APIDoc_oldOnCursorChanged = nil
   editbox:SetScript("OnTextChanged", editbox.APIDoc_oldOnTextChanged)
   editbox.APIDoc_oldOnTextChanged = nil
-  editbox:SetScript("OnKeyDown", editbox.APIDoc_oldOnKeyDown)
-  editbox.APIDoc_oldOnKeyDown = nil
-  if editbox.APIDoc_oldOnArrowPressed then
+  if editbox:HasScript("OnKeyDown") then
+    editbox:SetScript("OnKeyDown", editbox.APIDoc_oldOnKeyDown)
+    editbox.APIDoc_oldOnKeyDown = nil
+  end
+  if editbox:HasScript("OnArrowPressed") then
     editbox:SetScript("OnArrowPressed", editbox.APIDoc_oldOnArrowPressed)
     editbox.APIDoc_oldOnArrowPressed = nil
   end
@@ -1034,7 +995,7 @@ function lib:addLine(lines, apiInfo)
   elseif apiInfo.Type == "ScriptObject" then
     name = apiInfo.Name
   elseif apiInfo.Type == "Function" then
-    name = apiInfo:GetFullName()
+    name = apiInfo:GetFullName(false, false)
   elseif apiInfo.Type == "Event" then
     name = apiInfo.LiteralName
   elseif apiInfo.Type == "CVar" then
@@ -1048,15 +1009,20 @@ end
 ---@param config Params
 function lib:Search(word, config)
   self.data:Flush()
-  if not APIDocumentation or not APIDocumentation.systems then
-    return
-  end
-  local lines = {}
   if word and #word > 3 then
+    local documentation = self:GetDocumentation()
+    if not documentation then
+      if not config.disableFunctions then
+        self.data:InsertTable(self:SearchClientFunctions(word, maxMatches))
+      end
+      return
+    end
+    local lines = {}
     local lowerWord = word:lower();
     local nsName, rest = lowerWord:match("^([%w%_]+)(.*)")
     local funcName = rest and rest:match("^[%.:]([%w%_]+)")
-    for _, systemInfo in ipairs(APIDocumentation.systems) do
+    lowerWord = lowerWord:gsub("(%W)", "%%%1")
+    for _, systemInfo in ipairs(documentation.systems) do
       local systemName = systemInfo.Namespace or (systemInfo.Type == "ScriptObject" and systemInfo.Name)
       local systemMatch = (not config.disableSystems)
         and (nsName and #nsName >= 4)
@@ -1120,11 +1086,12 @@ end
 ---set in lib.data the list of systems
 function lib:ListSystems()
   self.data:Flush()
-  if not APIDocumentation or not APIDocumentation.systems then
+  local documentation = self:GetDocumentation()
+  if not documentation then
     return
   end
   local lines = {}
-  for i, systemInfo in ipairs(APIDocumentation.systems) do
+  for i, systemInfo in ipairs(documentation.systems) do
     if (systemInfo.Namespace or systemInfo.Type == "ScriptObject") and #systemInfo.Functions > 0 then
       self:addLine(lines, systemInfo)
     end
@@ -1167,11 +1134,7 @@ function lib:UpdateWidget(editbox)
     self.editbox = editbox
     self.scrollBox:Show()
     EnableActiveInputCapture(editbox)
-    if lines > maxLinesShown then
-      self.scrollBar:Show()
-    else
-      self.scrollBar:Hide()
-    end
+    if lines > maxLinesShown then self.scrollBar:Show() else self.scrollBar:Hide() end
   end
 end
 
@@ -1187,30 +1150,33 @@ local function OnClickCallback(self)
   lib.editbox:SetFocus()
 end
 
+local function getWordBounds(editbox)
+  local text = editbox:APIDoc_originalGetText()
+  local cursorPosition = editbox:GetCursorPosition()
+  if IndentationLib then
+    text, cursorPosition = IndentationLib.stripWowColorsWithPos(text, cursorPosition)
+  else
+    cursorPosition = cursorPosition + 1
+  end
+
+  local startPosition = cursorPosition
+  while startPosition > 1 and text:sub(startPosition - 1, startPosition - 1):find("[%w._:]") do
+    startPosition = startPosition - 1
+  end
+
+  local endPosition = cursorPosition - 1
+  while endPosition < #text and text:sub(endPosition + 1, endPosition + 1):find("[%w._:]") do
+    endPosition = endPosition + 1
+  end
+  return text, startPosition, endPosition, cursorPosition
+end
+
 ---@param editbox EditBox
 ---@return string currentWord
 ---@return integer startPosition
 ---@return integer endPosition
 function lib:GetWord(editbox)
-  -- get cursor position
-  local cursorPosition = editbox:GetCursorPosition()
-  local text = editbox:APIDoc_originalGetText()
-  if IndentationLib then
-    text, cursorPosition = IndentationLib.stripWowColorsWithPos(text, cursorPosition)
-  end
-
-  -- get start position of current word
-  local startPosition = cursorPosition
-  while startPosition - 1 > 0 and text:sub(startPosition - 1, startPosition - 1):find("[%w%.%_]") do
-    startPosition = startPosition - 1
-  end
-
-  -- get end position of current word
-  local endPosition = startPosition
-  while endPosition < #text and text:sub(endPosition + 1, endPosition + 1):find("[%w%.%_]") do
-    endPosition = endPosition + 1
-  end
-
+  local text, startPosition, endPosition, cursorPosition = getWordBounds(editbox)
   local nextChar = text:sub(cursorPosition, cursorPosition)
   if nextChar ~= "" and nextChar ~= " " and nextChar ~= "\n" then
     return "", nil, nil
@@ -1223,27 +1189,10 @@ end
 ---@param editbox EditBox
 ---@param word string
 function lib:SetWord(editbox, word)
-  -- get cursor position
-  local cursorPosition = editbox:GetCursorPosition()
-  local text = editbox:APIDoc_originalGetText()
-  if IndentationLib then
-    text, cursorPosition = IndentationLib.stripWowColorsWithPos(text, cursorPosition)
-  end
-
-  -- get start position of current word
-  local startPosition = cursorPosition
-  while startPosition > 0 and text:sub(startPosition - 1, startPosition - 1):find("[%w%.%_]") do
-    startPosition = startPosition - 1
-  end
-
-  -- get end position of current word
-  local endPosition = startPosition
-  while endPosition < #text and text:sub(endPosition + 1, endPosition + 1):find("[%w%.%_]") do
-    endPosition = endPosition + 1
-  end
+  local text, startPosition, endPosition = getWordBounds(editbox)
 
   -- check if replacement word looks like a function and has args
-  local funcName, argsString = word:match("([%w%.%_]+)%(([%w%.%_,\"%s]*)%)")
+  local funcName, argsString = word:match("([%w%.%_:]+)%(([%w%.%_,\"%s]*)%)")
   local funcArgs = {}
   if funcName and argsString then
     for arg in argsString:gmatch("([%w%.%_\"]+),?") do
@@ -1303,7 +1252,6 @@ local function hideTooltip(self)
   GameTooltip:ClearLines()
 end
 
-APIAutoCompleteLineMixin = {}
 function APIAutoCompleteLineMixin:Init(elementData)
   self.name = elementData.name
   self.apiInfo = elementData.apiInfo

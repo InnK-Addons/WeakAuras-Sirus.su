@@ -102,13 +102,12 @@ local function createControlPoint(self)
 end
 
 local function releaseControlPoint(self, controlPoint)
+  Private.CancelAnimation(controlPoint, true)
   controlPoint:Hide()
   controlPoint:SetAnchorPoint(self.parent.selfPoint)
   local regionData = controlPoint.regionData
   if regionData then
-    if self.parent.anchorPerUnit == "UNITFRAME" then
-      Private.dyngroup_unitframe_monitor[regionData] = nil
-    end
+    Private.dyngroup_unitframe_monitor[regionData] = nil
     controlPoint.regionData = nil
     regionData.controlPoint = nil
   end
@@ -384,13 +383,6 @@ end
 local anchorers = {
   ["NAMEPLATE"] = function(data)
     return function(frames, activeRegions)
-      if not WeakAuras.IsAwesomeEnabled() and not WeakAuras.IsOptionsOpen() then
-        frames[WeakAuras.HiddenFrames] = frames[WeakAuras.HiddenFrames] or {}
-        for _, regionData in ipairs(activeRegions) do
-          tinsert(frames[WeakAuras.HiddenFrames], regionData)
-        end
-        return
-      end
       for _, regionData in ipairs(activeRegions) do
         local unit = regionData.region.state and regionData.region.state.unit
         local found
@@ -1070,9 +1062,24 @@ local function clearCache(cache, id, cloneId)
   end
 end
 
+local function ResumeLayout(group)
+  if WeakAuras.GetRegion(group.id) == group then
+    group:RunDelayedActions()
+  end
+end
+
+local function ApplyScale(region, data)
+  data = data or WeakAuras.GetData(region.id)
+  if data then
+    region:SetScale(data.scale and data.scale > 0 and data.scale <= 10 and data.scale or 1)
+  end
+end
+
 local function modify(parent, region, data)
   Private.FixGroupChildrenOrderForGroup(data)
-  region:SetScale(data.scale and data.scale > 0 and data.scale <= 10 and data.scale or 1)
+  if not Private.DeferProtectedFrame(region, ApplyScale) then
+    ApplyScale(region, data)
+  end
   Private.regionPrototype.modify(parent, region, data)
 
   if data.border and not data.useAnchorPerUnit then
@@ -1142,7 +1149,12 @@ local function modify(parent, region, data)
 
   local function createRegionData(childData, childRegion, childID, cloneID, dataIndex)
     cloneID = cloneID or ""
-    local controlPoint = region.controlPoints:Acquire()
+    local controlPoint, created = region.controlPoints:Acquire()
+    -- Keep protected points out of the free list until the next full layout.
+    while not created and Private.DeferProtectedFrame(controlPoint, ResumeLayout, region) do
+      region.needToReload = true
+      controlPoint, created = region.controlPoints:Acquire()
+    end
     controlPoint:SetWidth(childRegion:GetWidth())
     controlPoint:SetHeight(childRegion:GetHeight())
     local regionData = {
@@ -1162,10 +1174,14 @@ local function modify(parent, region, data)
     end
 
     controlPoint.regionData = regionData
-    childRegion:SetParent(controlPoint)
     region.controlledChildren[childID] = region.controlledChildren[childID] or {}
     region.controlledChildren[childID][cloneID] = controlPoint
-    childRegion:SetAnchor(data.selfPoint, controlPoint, data.selfPoint)
+    if Private.DeferProtectedFrame(childRegion, ResumeLayout, region) then
+      region.needToReload = true
+    else
+      childRegion:SetParent(controlPoint)
+      childRegion:SetAnchor(data.selfPoint, controlPoint, data.selfPoint)
+    end
     return regionData
   end
 
@@ -1181,12 +1197,24 @@ local function modify(parent, region, data)
     if region.controlledChildren[regionData.id] then
       region.controlledChildren[regionData.id][regionData.cloneId] = nil
     end
-    region.controlPoints:Release(regionData.controlPoint)
+    if Private.DeferProtectedFrame(regionData.controlPoint, ResumeLayout, region) then
+      region.needToReload = true
+    else
+      region.controlPoints:Release(regionData.controlPoint)
+    end
   end
 
   function region:ReloadControlledChildren()
     -- 'forgets' about regions it controls and starts from scratch. Mostly useful when Add()ing the group
     if not self:IsSuspended() then
+      if InCombatLockdown() then
+        for point in self.controlPoints:EnumerateActive() do
+          if Private.DeferProtectedFrame(point, ResumeLayout, self) then
+            self.needToReload = true
+            return
+          end
+        end
+      end
       Private.StartProfileSystem("dynamicgroup")
       Private.StartProfileAura(data.id)
       self.needToReload = false
@@ -1230,7 +1258,7 @@ local function modify(parent, region, data)
     if self.controlledChildren[childID] and self.controlledChildren[childID][cloneID] then
       return
     end
-    local dataIndex = Private.tIndexOf(data.controlledChildren, childID)
+    local dataIndex = tIndexOf(data.controlledChildren, childID)
     if not dataIndex then return end
     local childData = WeakAuras.GetData(childID)
     local childRegion = WeakAuras.GetRegion(childID, cloneID)
@@ -1358,12 +1386,8 @@ local function modify(parent, region, data)
     end
   end
 
-  function region:DoPositionChildrenPerFrame(frame, positions, handledRegionData)
-    for regionData, pos in pairs(positions) do
-      if type(regionData) ~= "table" then
-        break;
-      end
-      handledRegionData[regionData] = true
+  do
+    local function positionChild(self, frame, regionData, pos)
       local x, y, show =  type(pos[1]) == "number" and pos[1] or 0,
                           type(pos[2]) == "number" and pos[2] or 0,
                           type(pos[3]) ~= "boolean" and true or pos[3]
@@ -1512,6 +1536,21 @@ local function modify(parent, region, data)
       regionData.yOffset = y
       regionData.shown = show
     end
+
+    function region:DoPositionChildrenPerFrame(frame, positions, handledRegionData)
+      local inCombat = InCombatLockdown()
+      for regionData, pos in pairs(positions) do
+        if type(regionData) ~= "table" then break end
+        handledRegionData[regionData] = true
+        if inCombat and (Private.DeferProtectedFrame(regionData.controlPoint, ResumeLayout, self)
+          or Private.DeferProtectedFrame(regionData.region, ResumeLayout, self))
+        then
+          self.needToPosition = true
+        else
+          positionChild(self, frame, regionData, pos)
+        end
+      end
+    end
   end
 
   function region:DoPositionChildren()
@@ -1543,7 +1582,11 @@ local function modify(parent, region, data)
 
     for index, child in ipairs(self.sortedChildren) do
       if not handledRegionData[child] then
-        child.controlPoint:Hide()
+        if Private.DeferProtectedFrame(child.controlPoint, ResumeLayout, self) then
+          self.needToPosition = true
+        else
+          child.controlPoint:Hide()
+        end
       end
     end
 
@@ -1555,7 +1598,7 @@ local function modify(parent, region, data)
 
   function region:Resize(isRetry)
     -- Resizes the dynamic group, for background and border purposes
-    if not self:IsSuspended() then
+    if not self:IsSuspended() and not Private.DeferProtectedFrame(self, ResumeLayout) then
       self.needToResize = false
       -- if self.dynamicAnchor then self:UpdateBorder(); return end
       Private.StartProfileSystem("dynamicgroup")
@@ -1589,7 +1632,7 @@ local function modify(parent, region, data)
         self.needToResize = true
         if not isRetry and not self.resizeRetryScheduled then
           self.resizeRetryScheduled = true
-          Private.C_Timer.After(0, function()
+          C_Timer.After(0, function()
             self.resizeRetryScheduled = nil
             if self.needToResize then
               self:Resize(true)

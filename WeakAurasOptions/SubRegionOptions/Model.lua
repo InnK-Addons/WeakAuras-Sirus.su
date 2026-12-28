@@ -6,8 +6,6 @@ local OptionsPrivate = select(2, ...)
 
 local L = WeakAuras.L;
 
-local compatibilityNote = L["|cFFff0000Note:|r This option is kept for compatibility with auras from other WoW versions.\nIt has no effect in WotLK 3.3.5a."]
-
 local function createOptions(parentData, data, index, subIndex)
   local options = {
     __title = L["Model %s"]:format(subIndex),
@@ -94,13 +92,6 @@ local function createOptions(parentData, data, index, subIndex)
       max = 1,
       bigStep = 0.1
     },
-    api = {
-      type = "toggle",
-      name = OptionsPrivate.SetOptionTextDisabled(L["Use SetTransform"]),
-      desc = compatibilityNote,
-      order = 14,
-      width = WeakAuras.normalWidth,
-    },
     model_z = {
       type = "range",
       control = "WeakAurasSpinBox",
@@ -111,7 +102,6 @@ local function createOptions(parentData, data, index, subIndex)
       step = .001,
       bigStep = 0.05,
       order = 20,
-      hidden = function() return data.api end
     },
     model_x = {
       type = "range",
@@ -123,7 +113,6 @@ local function createOptions(parentData, data, index, subIndex)
       step = .001,
       bigStep = 0.05,
       order = 30,
-      hidden = function() return data.api end
     },
     model_y = {
       type = "range",
@@ -135,7 +124,6 @@ local function createOptions(parentData, data, index, subIndex)
       step = .001,
       bigStep = 0.05,
       order = 40,
-      hidden = function() return data.api end
     },
     rotation = {
       type = "range",
@@ -147,99 +135,6 @@ local function createOptions(parentData, data, index, subIndex)
       step = 1,
       bigStep = 3,
       order = 45,
-      hidden = function() return data.api end
-    },
-    -- New Settings
-    model_st_tx = {
-      type = "range",
-      control = "WeakAurasSpinBox",
-      width = WeakAuras.normalWidth,
-      name = OptionsPrivate.SetOptionTextDisabled(L["X Offset"]),
-      desc = compatibilityNote,
-      softMin = -1000,
-      softMax = 1000,
-      step = 1,
-      bigStep = 5,
-      order = 20,
-      hidden = function() return not data.api end
-    },
-    model_st_ty = {
-      type = "range",
-      control = "WeakAurasSpinBox",
-      width = WeakAuras.normalWidth,
-      name = OptionsPrivate.SetOptionTextDisabled(L["Y Offset"]),
-      desc = compatibilityNote,
-      softMin = -1000,
-      softMax = 1000,
-      step = 1,
-      bigStep = 5,
-      order = 21,
-      hidden = function() return not data.api end
-    },
-    model_st_tz = {
-      type = "range",
-      control = "WeakAurasSpinBox",
-      width = WeakAuras.normalWidth,
-      name = OptionsPrivate.SetOptionTextDisabled(L["Z Offset"]),
-      desc = compatibilityNote,
-      softMin = -1000,
-      softMax = 1000,
-      step = 1,
-      bigStep = 5,
-      order = 22,
-      hidden = function() return not data.api end
-    },
-    model_st_rx = {
-      type = "range",
-      control = "WeakAurasSpinBox",
-      width = WeakAuras.normalWidth,
-      name = OptionsPrivate.SetOptionTextDisabled(L["X Rotation"]),
-      desc = compatibilityNote,
-      min = 0,
-      max = 360,
-      step = 1,
-      bigStep = 3,
-      order = 23,
-      hidden = function() return not data.api end
-    },
-    model_st_ry = {
-      type = "range",
-      control = "WeakAurasSpinBox",
-      width = WeakAuras.normalWidth,
-      name = OptionsPrivate.SetOptionTextDisabled(L["Y Rotation"]),
-      desc = compatibilityNote,
-      min = 0,
-      max = 360,
-      step = 1,
-      bigStep = 3,
-      order = 24,
-      hidden = function() return not data.api end
-    },
-    model_st_rz = {
-      type = "range",
-      control = "WeakAurasSpinBox",
-      width = WeakAuras.normalWidth,
-      name = OptionsPrivate.SetOptionTextDisabled(L["Z Rotation"]),
-      desc = compatibilityNote,
-      min = 0,
-      max = 360,
-      step = 1,
-      bigStep = 3,
-      order = 25,
-      hidden = function() return not data.api end
-    },
-    model_st_us = {
-      type = "range",
-      control = "WeakAurasSpinBox",
-      width = WeakAuras.normalWidth,
-      name = OptionsPrivate.SetOptionTextDisabled(L["Scale"]),
-      desc = compatibilityNote,
-      min = 5,
-      max = 1000,
-      step = 0.1,
-      bigStep = 5,
-      order = 26,
-      hidden = function() return not data.api end
     },
   }
 

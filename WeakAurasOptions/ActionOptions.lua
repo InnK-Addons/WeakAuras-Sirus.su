@@ -408,9 +408,6 @@ function OptionsPrivate.GetActionOptions(data)
             or data.actions.start.glow_frame_type == "NAMEPLATE"
           )
           and L["Require unit from trigger"] or nil
-          if data.actions.start.glow_frame_type == "NAMEPLATE" and not WeakAuras.IsAwesomeEnabled() then
-            desc = OptionsPrivate.AddCompatibilityNote(desc, false, L["|cFFff0000Note:|r Nameplate anchoring requires Awesome WotLK and is kept only for compatibility.\nIt has no effect without Awesome WotLK."])
-          end
           return desc
         end,
         name = L["Glow Frame Type"],
@@ -971,9 +968,6 @@ function OptionsPrivate.GetActionOptions(data)
             or data.actions.finish.glow_frame_type == "NAMEPLATE"
           )
           and L["Require unit from trigger"] or nil
-          if data.actions.finish.glow_frame_type == "NAMEPLATE" and not WeakAuras.IsAwesomeEnabled() then
-            desc = OptionsPrivate.AddCompatibilityNote(desc, false, L["|cFFff0000Note:|r Nameplate anchoring requires Awesome WotLK and is kept only for compatibility.\nIt has no effect without Awesome WotLK."])
-          end
           return desc
         end,
         name = L["Glow Frame Type"],

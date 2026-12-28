@@ -114,77 +114,52 @@ local function CreateModel()
   return frame
 end
 
--- Keep the two model apis separate
 local pool = CreateObjectPool(CreateModel)
 
-local function ConfigureModel(region, model, data)
-  model:ClearAllPoints()
-  model:SetAllPoints(region)
-  model:SetParent(region)
-  -- model:SetKeepModelOnHide(true)
-  model:Show()
+-- Reborn uses depth, horizontal offset, vertical offset in that order.
+function Private.PositionModel(model, data, rotation)
+  model:SetPosition(data.model_z or 0, data.model_x or 0, data.model_y or 0)
+  model:SetFacing(rad(rotation or data.rotation or 0))
+end
 
-  -- Adjust model
+function Private.UpdateModel(model, data, rotation)
+  model:ClearModel()
+  if not data.model_fileId or data.model_fileId == "" then return end
   WeakAuras.SetModel(model, nil, data.model_fileId, data.modelIsUnit, data.modelDisplayInfo)
-  -- model:SetPortraitZoom(data.portraitZoom and 1 or 0);
-  -- model:ClearTransform()
-  model:SetPosition(data.model_x, data.model_y, data.model_z);
-  model:SetFacing(rad(region.rotation));
+  model:SetPortraitZoom(data.portraitZoom and 1 or 0)
+  Private.PositionModel(model, data, rotation)
+  local sequence = data.advance and WeakAuras.SafeToNumber(data.sequence)
+  model:SetAnimation(sequence and sequence >= 0 and sequence or 0, -1)
+end
 
-  model:SetScript("OnShow", function()
-    WeakAuras.SetModel(model, nil, data.model_fileId, data.modelIsUnit, data.modelDisplayInfo)
-    -- model:ClearTransform()
-    model:SetPosition(data.model_x, data.model_y, data.model_z);
-    model:SetFacing(rad(region.rotation));
-  end)
-
-  if data.modelIsUnit then
-    model:RegisterEvent("UNIT_MODEL_CHANGED");
-
-    local unit = data.model_fileId
-
-    if (unit == "target") then
-      model:RegisterEvent("PLAYER_TARGET_CHANGED");
-    elseif (unit == "focus") then
-      model:RegisterEvent("PLAYER_FOCUS_CHANGED");
-    end
-    model:SetScript("OnEvent", function(self, event, unitId)
-      Private.StartProfileSystem("model");
-      if (event ~= "UNIT_MODEL_CHANGED" or UnitIsUnit(unitId, unit)) then
-        WeakAuras.SetModel(model, nil, data.model_fileId, data.modelIsUnit, data.modelDisplayInfo)
-        if data.advance then
-          local elapsed = 0;
-          model:SetScript("OnUpdate", function(self, elaps)
-            Private.StartProfileSystem("model");
-            elapsed = elapsed + (elaps * 1000);
-            model:SetSequenceTime(data.sequence, elapsed);
-            Private.StopProfileSystem("model");
-          end)
-        else
-          model:SetScript("OnUpdate", nil)
-        end
-      end
-      Private.StopProfileSystem("model");
-    end
-    );
-  else
-    model:UnregisterEvent("UNIT_MODEL_CHANGED");
-    model:UnregisterEvent("PLAYER_TARGET_CHANGED");
-    model:UnregisterEvent("PLAYER_FOCUS_CHANGED");
-    model:SetScript("OnEvent", nil);
+local function ConfigureModel(region, model, data)
+  local function UpdateModel()
+    Private.UpdateModel(model, data, region.effectiveRotation)
   end
 
-  -- Enable model animation
-  if data.advance then
-    local elapsed = 0;
-    model:SetScript("OnUpdate", function(self, elaps)
-      Private.StartProfileSystem("model");
-      elapsed = elapsed + (elaps * 1000);
-      model:SetSequenceTime(data.sequence, elapsed);
-      Private.StopProfileSystem("model");
+  model:SetScript("OnShow", nil)
+  model:ClearAllPoints()
+  model:SetParent(region)
+  model:SetAllPoints(region)
+  model:Show()
+  UpdateModel()
+  model:SetScript("OnShow", UpdateModel)
+
+  if data.modelIsUnit then
+    local unit = data.model_fileId
+    model:RegisterEvent("UNIT_MODEL_CHANGED")
+    if unit == "target" then
+      model:RegisterEvent("PLAYER_TARGET_CHANGED")
+    elseif unit == "focus" then
+      model:RegisterEvent("PLAYER_FOCUS_CHANGED")
+    end
+    model:SetScript("OnEvent", function(_, event, unitId)
+      if event ~= "UNIT_MODEL_CHANGED" or UnitIsUnit(unitId, unit) then
+        Private.StartProfileSystem("model")
+        UpdateModel()
+        Private.StopProfileSystem("model")
+      end
     end)
-  else
-    model:SetScript("OnUpdate", nil)
   end
 end
 
@@ -196,8 +171,10 @@ end
 
 local function ReleaseModel(model)
   model:SetAlpha(1)
-  -- model:SetKeepModelOnHide(false)
+  model:SetScript("OnShow", nil)
   model:Hide()
+  model:ClearModel()
+  model:ClearAllPoints()
   model:UnregisterEvent("UNIT_MODEL_CHANGED");
   model:UnregisterEvent("PLAYER_TARGET_CHANGED");
   model:UnregisterEvent("PLAYER_FOCUS_CHANGED");
@@ -249,6 +226,7 @@ local function modify(parent, region, data)
   end
   -- Rescale model display
   function region:Scale(scalex, scaley)
+    region.scalex, region.scaley = scalex, scaley
     if(scalex < 0) then
       region.mirror_h = true;
       scalex = scalex * -1;

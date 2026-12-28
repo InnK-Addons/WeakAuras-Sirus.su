@@ -88,7 +88,7 @@ local methods = {
         end
         table.sort(secondList)
 
-        local oldValueIndex = OptionsPrivate.tIndexOf(secondList, oldValue)
+        local oldValueIndex = tIndexOf(secondList, oldValue)
         widget.userdata.secondList = secondList
         widget.secondDropDown:SetList(secondList)
         widget:DoLayout("two")
@@ -103,7 +103,7 @@ local methods = {
         else
           local default = widget.secondDropDown.userdata.defaultSelection[displayName]
           if default then
-            local index = OptionsPrivate.tIndexOf(secondList, default)
+            local index = tIndexOf(secondList, default)
             widget.secondDropDown:SetValue(index)
             local v = widget:GetValue()
             if (v) then
@@ -169,16 +169,16 @@ local methods = {
     for displayName, treeValue in pairs(self.userdata.tree) do
       if CompareValues(treeValue, value) then
         self:DoLayout("one")
-        self.firstDropdown:SetValue(OptionsPrivate.tIndexOf(self.userdata.firstList, displayName))
+        self.firstDropdown:SetValue(tIndexOf(self.userdata.firstList, displayName))
         return
       elseif IsSecondLevelTable(treeValue) then
         for displayName2, key in pairs(treeValue) do
           if CompareValues(key, value) then
             self:DoLayout("two")
-            local index = OptionsPrivate.tIndexOf(self.userdata.firstList, displayName);
+            local index = tIndexOf(self.userdata.firstList, displayName);
             self.firstDropdown:SetValue(index)
             self.firstDropdown:OnFirstDropdownValueChanged("", index)
-            self.secondDropDown:SetValue(OptionsPrivate.tIndexOf(self.userdata.secondList, displayName2))
+            self.secondDropDown:SetValue(tIndexOf(self.userdata.secondList, displayName2))
             return
           end
         end

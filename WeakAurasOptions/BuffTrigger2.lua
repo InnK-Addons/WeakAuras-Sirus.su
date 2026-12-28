@@ -320,7 +320,7 @@ local function GetBuffTriggerOptions(data, triggernum)
       values = function()
         return OptionsPrivate.Private.unit_types_bufftrigger_2
       end,
-      desc = OptionsPrivate.AddCompatibilityNote(L["• |cff00ff00Player|r, |cff00ff00Target|r, |cff00ff00Focus|r, and |cff00ff00Pet|r correspond directly to those individual unitIDs.\n• |cff00ff00Specific Unit|r lets you provide a specific valid unitID to watch.\n|cffff0000Note|r: The game will not fire events for all valid unitIDs, making some untrackable by this trigger.\n• |cffffff00Party|r, |cffffff00Raid|r, |cffffff00Boss|r, |cffffff00Arena|r, and |cffffff00Nameplate|r can match multiple corresponding unitIDs.\n• |cffffff00Smart Group|r adjusts to your current group type, matching just the \"player\" when solo, \"party\" units (including \"player\") in a party or \"raid\" units in a raid.\n• |cffffff00Multi-target|r attempts to use the Combat Log events, rather than unitID, to track affected units.\n|cffff0000Note|r: Without a direct relationship to actual unitIDs, results may vary.\n\n|cffffff00*|r Yellow Unit settings can match multiple units and will default to being active even while no affected units are found without a Unit Count or Match Count setting."], WeakAuras.IsAwesomeEnabled(), L["|cFFff0000Note:|r Nameplate units require Awesome WotLK and are kept only for compatibility.\nThey have no effect without Awesome WotLK."]),
+      desc = L["• |cff00ff00Player|r, |cff00ff00Target|r, |cff00ff00Focus|r, and |cff00ff00Pet|r correspond directly to those individual unitIDs.\n• |cff00ff00Specific Unit|r lets you provide a specific valid unitID to watch.\n|cffff0000Note|r: The game will not fire events for all valid unitIDs, making some untrackable by this trigger.\n• |cffffff00Party|r, |cffffff00Raid|r, |cffffff00Boss|r, |cffffff00Arena|r, and |cffffff00Nameplate|r can match multiple corresponding unitIDs.\n• |cffffff00Smart Group|r adjusts to your current group type, matching just the \"player\" when solo, \"party\" units (including \"player\") in a party or \"raid\" units in a raid.\n• |cffffff00Multi-target|r attempts to use the Combat Log events, rather than unitID, to track affected units.\n|cffff0000Note|r: Without a direct relationship to actual unitIDs, results may vary.\n\n|cffffff00*|r Yellow Unit settings can match multiple units and will default to being active even while no affected units are found without a Unit Count or Match Count setting."],
     },
     multiWarning = {
       type = "description",
@@ -668,8 +668,8 @@ local function GetBuffTriggerOptions(data, triggernum)
       name = function()
         local value = trigger.use_castByPlayer
         if value == nil then return L["Cast by a Player Character"]
-        elseif value == false then return "|cFFFF0000 "..L["Negator"].." "..L["Cast by a Player Character"]
-        else return "|cFF00FF00"..L["Cast by a Player Character"] end
+        elseif value == false then return "|cFFFF0000 "..L["Negator"].." "..L["Cast by a Player Character"].."|r"
+        else return "|cFF00FF00"..L["Cast by a Player Character"].."|r" end
       end,
       desc = L["Only Match auras cast by a player (not an npc)"],
       width = WeakAuras.doubleWidth,
@@ -954,6 +954,34 @@ local function GetBuffTriggerOptions(data, triggernum)
       width = WeakAuras.normalWidth,
       hidden = function() return
         not (trigger.type == "aura2" and (trigger.unit == "group" or trigger.unit == "raid" or trigger.unit == "party") and not trigger.useRaidRole)
+      end
+    },
+    useArenaSpec = {
+      type = "toggle",
+      width = WeakAuras.normalWidth,
+      name = L["Filter by Arena Spec"],
+      order = 67.8,
+      hidden = function()
+        return trigger.type ~= "aura2" or trigger.unit ~= "arena"
+      end
+    },
+    arena_spec = {
+      type = "multiselect",
+      width = WeakAuras.normalWidth,
+      name = L["Specialization"],
+      values = OptionsPrivate.Private.spec_types_all,
+      order = 67.9,
+      hidden = function()
+        return trigger.type ~= "aura2" or trigger.unit ~= "arena" or not trigger.useArenaSpec
+      end
+    },
+    arena_specSpace = {
+      type = "description",
+      name = "",
+      width = WeakAuras.normalWidth,
+      order = 67.91,
+      hidden = function()
+        return trigger.type ~= "aura2" or trigger.unit ~= "arena" or trigger.useArenaSpec
       end
     },
     useClass = {

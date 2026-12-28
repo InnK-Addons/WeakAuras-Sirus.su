@@ -14,8 +14,8 @@ local _G = _G
 -- WoW APIs
 local InCombatLockdown = InCombatLockdown
 local CreateFrame, IsAddOnLoaded, LoadAddOn = CreateFrame, IsAddOnLoaded, LoadAddOn
-local tIndexOf = OptionsPrivate.tIndexOf
-local tAppendAll = OptionsPrivate.tAppendAll
+local tIndexOf = tIndexOf
+local tAppendAll = tAppendAll
 
 local AceGUI = LibStub("AceGUI-3.0")
 
@@ -582,6 +582,8 @@ if not WeakAuras.ToggleOptions then
     end
     if not OptionsPrivate.Private then
       OptionsPrivate.Private = Private
+      OptionsPrivate.AddCompatibilityNote = Private.AddCompatibilityNote
+      OptionsPrivate.SetOptionTextDisabled = Private.SetOptionTextDisabled
       Private.OptionsFrame = OptionsFrame
       for _, fn in ipairs(OptionsPrivate.registerRegions) do
         fn()
@@ -684,6 +686,7 @@ local function GetSortedOptionsLists()
 end
 
 local function LayoutDisplayButtons(msg)
+  frame.buildingDisplayButtons = true
   local total = 0;
   for _,_ in pairs(db.displays) do
     total = total + 1;
@@ -739,7 +742,17 @@ local function LayoutDisplayButtons(msg)
     end
     OptionsPrivate.Private.ResumeAllDynamicGroups(suspended)
 
+    frame.buildingDisplayButtons = nil
     frame:SetLoadProgressVisible(false)
+    local pending = frame.pendingPick
+    frame.pendingPick = nil
+    if pending and WeakAuras.IsOptionsOpen() then
+      if pending.rename then
+        OptionsPrivate.PickAndEditDisplay(pending.id)
+      else
+        WeakAuras.PickDisplay(pending.id, pending.tab, pending.noHide)
+      end
+    end
   end
 
   local func1 = function()
@@ -768,11 +781,11 @@ local function LayoutDisplayButtons(msg)
     end
 
     local co2 = coroutine.create(func2);
-    OptionsPrivate.Private.Threads:Add("LayoutDisplayButtons2", co2);
+    OptionsPrivate.Private.Threads:AddOptions("LayoutDisplayButtons2", co2);
   end
 
   local co1 = coroutine.create(func1);
-  OptionsPrivate.Private.Threads:Add("LayoutDisplayButtons1", co1);
+  OptionsPrivate.Private.Threads:AddOptions("LayoutDisplayButtons1", co1);
 end
 
 function OptionsPrivate.DeleteAuras(auras, parents)
@@ -821,7 +834,7 @@ function OptionsPrivate.DeleteAuras(auras, parents)
   end
 
   local co1 = coroutine.create(func1)
-  OptionsPrivate.Private.Threads:Add("Deleting Auras", co1)
+  OptionsPrivate.Private.Threads:AddOptions("Deleting Auras", co1)
 end
 
 function WeakAuras.ShowOptions(msg)
@@ -1298,14 +1311,17 @@ function OptionsPrivate.IsDisplayPicked(id)
 end
 
 function WeakAuras.PickDisplay(id, tab, noHide)
-  frame:PickDisplay(id, tab, noHide)
+  if not frame or not frame:PickDisplay(id, tab, noHide) then return false end
   OptionsPrivate.UpdateButtonsScroll()
+  return true
 end
 
 function OptionsPrivate.PickAndEditDisplay(id)
-  frame:PickDisplay(id);
-  OptionsPrivate.UpdateButtonsScroll()
-  displayButtons[id].callbacks.OnRenameClick();
+  if WeakAuras.PickDisplay(id) then
+    displayButtons[id].callbacks.OnRenameClick()
+  elseif frame and frame.pendingPick and frame.pendingPick.id == id then
+    frame.pendingPick.rename = true
+  end
 end
 
 function OptionsPrivate.ClearPick(id)
@@ -1598,7 +1614,7 @@ function OptionsPrivate.Drop(mainAura, target, action, area)
   end
 
   local co1 = coroutine.create(func1)
-  OptionsPrivate.Private.Threads:Add("Dropping Auras", co1)
+  OptionsPrivate.Private.Threads:AddOptions("Dropping Auras", co1)
 end
 
 function OptionsPrivate.StartDrag(mainAura)
@@ -1724,11 +1740,15 @@ function OptionsPrivate.OpenModelPicker(baseObject, path)
     if not(loaded) then
       reason = string.lower("|cffff2020" .. _G["ADDON_" .. reason] .. "|r.")
       WeakAuras.prettyPrint(string.format(L["ModelPaths could not be loaded, the addon is %s"], reason));
-      WeakAuras.ModelPaths = {};
+      return
     end
-    OptionsPrivate.ModelPicker(frame).modelTree:SetTree(WeakAuras.ModelPaths)
   end
-  OptionsPrivate.ModelPicker(frame):Open(baseObject, path);
+  local picker = OptionsPrivate.ModelPicker(frame)
+  if picker.modelPaths ~= WeakAuras.ModelPaths then
+    picker.modelPaths = WeakAuras.ModelPaths
+    picker.modelTree:SetTree(picker.modelPaths)
+  end
+  picker:Open(baseObject, path)
 end
 
 function OptionsPrivate.OpenCodeReview(data)
@@ -1743,7 +1763,9 @@ function OptionsPrivate.OpenTriggerTemplate(data, targetId)
       WeakAuras.prettyPrint(string.format(L["Templates could not be loaded, the addon is %s"], reason));
       return;
     end
-    frame.newView = WeakAuras.CreateTemplateView(OptionsPrivate.Private, frame);
+  end
+  if not frame.newView then
+    frame.newView = WeakAuras.CreateTemplateView(OptionsPrivate.Private, frame)
   end
   -- This is called multiple times if a group is selected
   if frame.window ~= "newView" then

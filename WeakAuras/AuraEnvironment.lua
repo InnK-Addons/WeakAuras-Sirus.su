@@ -38,8 +38,8 @@ end
 
 -- Function to assist iterating group members whether in a party or raid.
 local WA_IterateGroupMembers = function(reversed, forceParty)
-  local unit = (not forceParty and Private.IsInRaid()) and 'raid' or 'party'
-  local numGroupMembers = unit == 'party' and Private.GetNumSubgroupMembers() or Private.GetNumGroupMembers()
+  local unit = (not forceParty and IsInRaid()) and 'raid' or 'party'
+  local numGroupMembers = unit == 'party' and GetNumSubgroupMembers() or GetNumGroupMembers()
   local i = reversed and numGroupMembers or (unit == 'party' and 0 or 1)
   return function()
     local ret
@@ -570,9 +570,6 @@ local overridden = {
   UnitHasIncomingResurrection = WeakAuras.UnitHasIncomingResurrection,
   WeakAuras = FakeWeakAuras
 }
--- for k, v in pairs(Private.AuraEnvOverrides) do
---   overridden[k] = v
--- end
 
 -- Block global function names in namespace API tables
 for name, functions in pairs(blockedNamespaceFunctions) do
@@ -619,9 +616,7 @@ local exec_env_custom = setmetatable(CopyTable(mixins),
     elseif k == "C_Timer" then
       return current_aura_env and Private.AuraEnvironmentWrappedSystem.Get("C_Timer",
                                       current_aura_env.id, current_aura_env.cloneId)
-                              or Private.C_Timer
-    elseif k == "C_FunctionContainers" then
-      return Private.C_FunctionContainers
+                              or C_Timer
     elseif blockedFunctions[k] then
       blocked(k)
       return function(_) end

@@ -81,6 +81,19 @@ local parsePrefix = function(input, data, create)
   return data, input
 end
 
+function OptionsPrivate.InvalidPaste(data)
+  WeakAuras.prettyPrint(L["Cannot paste into '%s'. Check the referenced triggers and display properties."]:format(data.id))
+end
+
+function OptionsPrivate.ValidProgressSource(data, source)
+  if source == nil then return true end
+  if type(source) ~= "table" then return false end
+  local index = source[1]
+  if type(index) ~= "number" then return false end
+  return index == -2 or index == -1 or index == 0
+    or (data.triggers[index] and OptionsPrivate.Private.GetProgressSourceFor(data, index, source[2]) ~= nil)
+end
+
 local function setFuncs(option, input)
   if type(input) == "function" then
     option.func = input
@@ -100,6 +113,7 @@ local function addCollapsibleHeader(options, key, input, order, isGroupTab)
   local hasUp = input.__up
   local hasDown = input.__down
   local hasDuplicate = input.__duplicate
+  local hasCopy = input.__copy
   local hasApplyTemplate = input.__applyTemplate
   local hasDynamicTextCodes = input.__dynamicTextCodes
   local defaultCollapsed = input.__collapsed
@@ -126,7 +140,7 @@ local function addCollapsibleHeader(options, key, input, order, isGroupTab)
   end
 
   local titleWidth = WeakAuras.doubleWidth - (hasAdd and 0.15 or 0) - (hasDelete and 0.15 or 0)  - (hasUp and 0.15 or 0)
-                     - (hasDown and 0.15 or 0) - (hasDuplicate and 0.15 or 0) - (hasApplyTemplate and 0.15 or 0) - (hasDynamicTextCodes and 0.15 or 0)
+                     - (hasDown and 0.15 or 0) - (hasDuplicate and 0.15 or 0) - (hasCopy and 0.15 or 0) - (hasApplyTemplate and 0.15 or 0) - (hasDynamicTextCodes and 0.15 or 0)
 
   options[key .. "collapseSpacer"] = {
     type = marginTop and "header" or "description",
@@ -214,6 +228,21 @@ local function addCollapsibleHeader(options, key, input, order, isGroupTab)
         hidden = hiddenFunc
       }
       setFuncs(options[key .. "duplicateButton"], input.__duplicate)
+    end
+
+    if hasCopy then
+      options[key .. "copyButton"] = {
+        type = "execute",
+        name = L["Copy"],
+        order = order + 0.55,
+        width = 0.15,
+        image = "Interface\\AddOns\\WeakAuras\\Media\\Textures\\copy",
+        imageWidth = 24,
+        imageHeight = 24,
+        control = "WeakAurasIcon",
+        hidden = hiddenFunc
+      }
+      setFuncs(options[key .. "copyButton"], input.__copy)
     end
 
     if hasDelete then
@@ -1334,11 +1363,6 @@ local function PositionOptions(id, data, _, hideWidthHeight, disableSelfPoint, g
                 (data.regionType == "group" or data.regionType == "dynamicgroup")
                 and OptionsPrivate.Private.anchor_frame_types_group
                 or OptionsPrivate.Private.anchor_frame_types),
-      desc = function()
-        return data.anchorFrameType == "NAMEPLATE" and not WeakAuras.IsAwesomeEnabled()
-          and OptionsPrivate.AddCompatibilityNote(nil, false, L["|cFFff0000Note:|r Nameplate anchoring requires Awesome WotLK and is kept only for compatibility.\nIt has no effect without Awesome WotLK."])
-          or nil
-      end,
     },
     anchorFrameParent = {
       type = "toggle",

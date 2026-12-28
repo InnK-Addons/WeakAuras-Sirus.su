@@ -17,8 +17,7 @@ local GetSpellInfo, GetItemInfo, GetItemIcon = GetSpellInfo, GetItemInfo, GetIte
 local GetShapeshiftFormInfo, GetShapeshiftForm = GetShapeshiftFormInfo, GetShapeshiftForm
 local GetRuneCooldown, UnitCastingInfo, UnitChannelInfo = GetRuneCooldown, UnitCastingInfo, UnitChannelInfo
 local UnitDetailedThreatSituation = UnitDetailedThreatSituation
-local MAX_NUM_TALENTS = MAX_NUM_TALENTS or 40
--- local Round = Private.Round
+local MAX_NUM_TALENTS = MAX_NUM_TALENTS
 
 ---@class WeakAuras
 local WeakAuras = WeakAuras
@@ -97,14 +96,13 @@ local constants = {
   nameRealmFilterDesc = L[" Filter formats: 'Name', 'Name-Realm', '-Realm'. \n\nSupports multiple entries, separated by commas\nCan use \\ to escape -."],
   instanceFilterDeprecated = L["This filter has been moved to the Location trigger. Change your aura to use the new Location trigger or join the WeakAuras Discord server for help."],
   guildFilterDesc = L["Supports multiple entries, separated by commas. Escape with \\. Prefix with '-' for negation."],
-  encounterDBMDesc = (WeakAuras.IsDBMRegistered() and "" or "|cFFFF0000") .. L["Requires Deadly Boss Mods (DBM) to detect encounters."] .. (WeakAuras.IsDBMRegistered() and "" or "|r")
 }
   ---@param unit UnitToken
   ---@return string? role
 WeakAuras.UnitRaidRole = function(unit)
   local raidID = UnitInRaid(unit)
   if raidID then
-    return select(10, GetRaidRosterInfo(raidID + 1)) or "NONE"
+    return select(10, GetRaidRosterInfo(raidID)) or "NONE"
   end
 end
 
@@ -118,6 +116,19 @@ end
 ---@return integer index
 function WeakAuras.RaidFlagToIndex(flag)
   return Private.combatlog_raidFlags[flag] or 0
+end
+
+local function GetLocationDescription()
+  local currentmap_id = GetCurrentMapAreaID()
+  local instanceName, _, _, _, _, _, _, instanceId = GetInstanceInfo()
+  local bottomText = L["Supports multiple entries, separated by commas. Prefix with '-' for negation."] .. "\n" .. L["Prefix instance IDs with 'i'."]
+  if IsInInstance() and instanceId then
+    bottomText = ("|cffffd200%s|r\n%s: i%d\n\n%s"):format(L["Current Instance"], instanceName, instanceId, bottomText)
+  end
+  if not currentmap_id or currentmap_id <= 0 then
+    return bottomText
+  end
+  return ("|cffffd200%s|r\n%s: %d\n\n%s"):format(L["Current Zone"], GetRealZoneText(), currentmap_id, bottomText)
 end
 
 Private.function_strings = {
@@ -702,7 +713,7 @@ Private.tinySecondFormat = function(value)
      end
      local negSign = negative and "-" or ""
      if fraction > 0 then
-        return negSign .. ret .. tostring(Private.Round(fraction * 100) / 100):sub(2)
+        return negSign .. ret .. tostring(Round(fraction * 100) / 100):sub(2)
      else
         return negSign .. ret
      end
@@ -833,11 +844,124 @@ local objectTypeToBit = {
   Player = 1024,
 }
 
+function Private.ExecEnv.NpcId(guid)
+  if not guid or guid == "" then return "" end
+  local id = C_GUID.GetObjectID(guid)
+  if not id and C_GUID.IsPet(guid) then
+    id = tonumber(guid:sub(-13, -9), 16)
+  end
+  return tostring(id or "")
+end
+
+function Private.ExecEnv.CheckRaidFlags(flags, mark)
+  if type(flags) ~= "number" then return false end
+  local index = WeakAuras.RaidFlagToIndex(bit.band(flags, COMBATLOG_OBJECT_RAIDTARGET_MASK))
+  mark = tonumber(mark)
+  return index == mark or (mark == 9 and index > 0)
+end
+
+function Private.ExecEnv.GetControlInfo(kind, school, legacy)
+  local controlled = legacy and not HasFullControl()
+  for i = 1, C_LossOfControl.GetNumEvents() do
+    local locType, spellId, name, icon, start, _, duration, lockout = C_LossOfControl.GetEventInfo(i)
+    if locType and (not kind or kind == locType)
+      and (not school or bit.band(lockout or 0, school) ~= 0)
+    then
+      local spellName, _, texture
+      if spellId then
+        spellName, _, texture = GetSpellInfo(spellId)
+      end
+      return not legacy or controlled, locType, lockout, name, spellId, spellName, icon or texture,
+        duration, start and duration and start + duration
+    end
+  end
+  return controlled or false
+end
+
 function Private.ExecEnv.CheckCombatLogFlagsObjectType(flags, flagToCheck)
   if type(flags) ~= "number" then return end
   local bitToCheck = objectTypeToBit[flagToCheck]
   if not bitToCheck then return end
   return bit.band(flags, bitToCheck) ~= 0;
+end
+
+-- Spellbook slots keep the base spell when the active ability changes.
+-- Cache each book independently. An empty or incomplete book falls back to
+-- the original name/ID used by the Reborn cooldown APIs.
+local playerBook, petBook = {}, {}
+
+local function CacheSpell(book, base, active)
+  if type(base) ~= "number" or base <= 0 then return end
+  local name = GetSpellInfo(base)
+  if name then
+    book.byName[name] = base
+  end
+  if type(active) == "number" and active > 0 and active ~= base and GetSpellInfo(active) then
+    book.overrides[base] = active
+    book.bases[active] = base
+  end
+end
+
+local function ReadSpellSlots(book, bookType, offset, count)
+  for slot = offset + 1, offset + count do
+    local kind, id = GetSpellBookItemInfo(slot, bookType)
+    if kind == "SPELL" and id then
+      local link = GetSpellLink(slot, bookType)
+      CacheSpell(book, id, link and tonumber(link:match("|Hspell:(%d+)")))
+    elseif kind == "FLYOUT" and id then
+      local _, _, numSlots, known = GetFlyoutInfo(id)
+      if known then
+        for index = 1, numSlots or 0 do
+          local base, active, isKnown = GetFlyoutSlotInfo(id, index)
+          if isKnown then CacheSpell(book, base, active) end
+        end
+      end
+    end
+  end
+end
+
+local function GetSpellBook(pet)
+  local book = pet and petBook or playerBook
+  if not book.byName then
+    book.byName, book.overrides, book.bases = {}, {}, {}
+    if pet then
+      ReadSpellSlots(book, "pet", 0, tonumber((HasPetSpells())) or 0)
+    else
+      for tab = 1, GetNumSpellTabs() do
+        local _, _, offset, count, _, offSpec = GetSpellTabInfo(tab)
+        if offset and count and (not offSpec or offSpec == 0) then
+          ReadSpellSlots(book, "spell", offset, count)
+        end
+      end
+    end
+  end
+  return book
+end
+
+do
+  local frame = CreateFrame("Frame")
+  Private.frames["Spellbook Cache"] = frame
+  frame:RegisterEvent("SPELLS_CHANGED")
+  frame:RegisterEvent("PLAYER_ENTERING_WORLD")
+  frame:RegisterEvent("PLAYER_TALENT_UPDATE")
+  frame:RegisterEvent("PLAYER_SPECIALIZATION_CHANGED")
+  frame:RegisterEvent("UPDATE_SHAPESHIFT_FORM")
+  frame:RegisterUnitEvent("UNIT_PET", "player")
+  frame:SetScript("OnEvent", function(_, event, unit)
+    if event == "PLAYER_SPECIALIZATION_CHANGED" and unit and unit ~= "player" then return end
+    if event ~= "UNIT_PET" then wipe(playerBook) end
+    wipe(petBook)
+  end)
+end
+
+function Private.ExecEnv.GetEffectiveSpellId(spell, followOverride)
+  if not spell or spell == 0 or spell == "" then return 0 end
+  local player = GetSpellBook(false)
+  local id = player.byName[spell] or GetSpellBook(true).byName[spell] or spell
+  if followOverride then
+    return player.overrides[id] or GetSpellBook(true).overrides[id] or id
+  end
+  return id
 end
 
 ---@private
@@ -860,7 +984,9 @@ function WeakAuras.IsSpellKnown(spell, pet)
   local id = tonumber(spell)
   if id then
     if id > 0 and id < 2^31 then
-      return IsSpellKnown(id, pet)
+      if IsSpellKnown(id, pet) then return true end
+      local base = GetSpellBook(pet).bases[id]
+      return base and IsSpellKnown(base, pet) or false
     end
     return false
   end
@@ -876,11 +1002,14 @@ function WeakAuras.IsSpellKnownIncludingPet(spell)
   return WeakAuras.IsSpellKnown(spell, false) or WeakAuras.IsSpellKnown(spell, true)
 end
 
-function WeakAuras.IsGlyphActive(glyphID)
-  for slot = 1, GetNumGlyphSockets() or 6 do
-    local enabled, _, glyphId = GetGlyphSocketInfo(slot)
-    if glyphID == glyphId then
-      return enabled == 1
+function WeakAuras.IsGlyphActive(key)
+  local spellID = tonumber(key)
+  local glyphID = type(key) == "string" and tonumber(key:match("^glyph:(%d+)$"))
+  if not spellID and not glyphID then return false end
+  for slot = 1, NUM_GLYPH_SLOTS do
+    local enabled, spell, glyph = Private.GetEquippedGlyph(slot)
+    if enabled and ((glyphID and glyphID == glyph) or (spellID and spellID == spell)) then
+      return true
     end
   end
   return false
@@ -915,7 +1044,7 @@ local function valuesForTalentFunction(trigger)
       single_class = select(2, UnitClass("player"));
     end
 
-    return Private.talentInfo[single_class]
+    return Private.GetTalentInfoForClass(single_class)
   end
 end
 
@@ -1000,12 +1129,11 @@ Private.load_prototype = {
     {
       name = "encounter",
       display = L["In Encounter"],
-      desc = constants.encounterDBMDesc,
       type = "tristate",
       width = WeakAuras.normalWidth,
       init = "arg",
       optional = true,
-      events = {"ENCOUNTER_START", "ENCOUNTER_END"}
+      events = {"ENCOUNTER_START", "ENCOUNTER_END", "ZONE_CHANGED_NEW_AREA", "WA_DELAYED_PLAYER_ENTERING_WORLD", "PLAYER_REGEN_ENABLED"}
     },
     {
       name = "pvpmode",
@@ -1015,6 +1143,15 @@ Private.load_prototype = {
       width = WeakAuras.normalWidth,
       optional = true,
       events = {"PLAYER_FLAGS_CHANGED", "UNIT_FACTION", "ZONE_CHANGED"}
+    },
+    {
+      name = "petbattle",
+      display = L["In Pet Battle"],
+      type = "tristate",
+      init = "arg",
+      width = WeakAuras.normalWidth,
+      optional = true,
+      events = {"PET_BATTLE_OPENING_START", "PET_BATTLE_CLOSE"}
     },
     {
       name = "vehicle",
@@ -1032,7 +1169,7 @@ Private.load_prototype = {
       init = "arg",
       width = WeakAuras.normalWidth,
       optional = true,
-      events = {"VEHICLE_UPDATE", "UNIT_ENTERED_VEHICLE", "UNIT_EXITED_VEHICLE"}
+      events = {"VEHICLE_UPDATE", "UNIT_ENTERED_VEHICLE", "UNIT_EXITED_VEHICLE", "UPDATE_OVERRIDE_ACTIONBAR", "UPDATE_VEHICLE_ACTIONBAR"}
     },
     {
       name = "mounted",
@@ -1061,7 +1198,7 @@ Private.load_prototype = {
       type = "multiselect",
       values = "spec_types_all",
       init = "arg",
-      events = {"UNIT_SPEC_CHANGED_player", "WA_DELAYED_PLAYER_ENTERING_WORLD"},
+      events = {"UNIT_SPEC_CHANGED_player", "PLAYER_SPECIALIZATION_CHANGED", "PLAYER_TALENT_UPDATE_EX", "WA_DELAYED_PLAYER_ENTERING_WORLD"},
       sorted = true,
       sortOrder = Private.specs_sorted,
     },
@@ -1072,7 +1209,7 @@ Private.load_prototype = {
       values = valuesForTalentFunction,
       test = "WeakAuras.CheckTalentByIndex(%d, %d)",
       multiConvertKey = nil,
-      events = {"PLAYER_TALENT_UPDATE", "SPELL_UPDATE_USABLE"},
+      events = {"PLAYER_TALENT_UPDATE", "PLAYER_TALENT_UPDATE_EX", "SPELL_UPDATE_USABLE"},
       inverse = nil,
       extraOption = nil,
       control = "WeakAurasMiniTalent",
@@ -1098,7 +1235,7 @@ Private.load_prototype = {
       values = valuesForTalentFunction,
       test = "WeakAuras.CheckTalentByIndex(%d, %d)",
       multiConvertKey = nil,
-      events = {"PLAYER_TALENT_UPDATE", "SPELL_UPDATE_USABLE"},
+      events = {"PLAYER_TALENT_UPDATE", "PLAYER_TALENT_UPDATE_EX", "SPELL_UPDATE_USABLE"},
       inverse = nil,
       extraOption = nil,
       control = "WeakAurasMiniTalent",
@@ -1127,7 +1264,7 @@ Private.load_prototype = {
       values = valuesForTalentFunction,
       test = "WeakAuras.CheckTalentByIndex(%d, %d)",
       multiConvertKey = nil,
-      events = {"PLAYER_TALENT_UPDATE", "SPELL_UPDATE_USABLE"},
+      events = {"PLAYER_TALENT_UPDATE", "PLAYER_TALENT_UPDATE_EX", "SPELL_UPDATE_USABLE"},
       inverse = nil,
       extraOption = nil,
       control = "WeakAurasMiniTalent",
@@ -1158,9 +1295,9 @@ Private.load_prototype = {
         return Private.glyph_types
       end,
       sorted = true,
-      sortOrder = Private.glyph_sorted or {},
+      sortOrder = Private.glyph_sorted,
       test = "WeakAuras.IsGlyphActive(%s)",
-      events = {"GLYPH_ADDED", "GLYPH_REMOVED", "GLYPH_UPDATED", "USE_GLYPH"},
+      events = {"GLYPH_ADDED", "GLYPH_REMOVED", "GLYPH_UPDATED", "USE_GLYPH", "PLAYER_TALENT_UPDATE", "PLAYER_TALENT_UPDATE_EX"},
     },
     {
       name = "spellknown",
@@ -1238,7 +1375,7 @@ Private.load_prototype = {
       values = "constellation_type",
       init = "arg",
       width = WeakAuras.normalWidth,
-      events = {"PARTY_MEMBERS_CHANGED","RAID_ROSTER_UPDATE"}
+      events = {"GROUP_ROSTER_UPDATE", "UNIT_AURA", "WA_DELAYED_PLAYER_ENTERING_WORLD"}
     },
     {
       name = "faction",
@@ -1264,7 +1401,7 @@ Private.load_prototype = {
       type = "multiselect",
       values = "role_types",
       init = "arg",
-      events = {"PLAYER_ROLES_ASSIGNED", "PLAYER_TALENT_UPDATE", "WA_DELAYED_PLAYER_ENTERING_WORLD"}
+      events = {"PLAYER_ROLES_ASSIGNED", "PLAYER_TALENT_UPDATE", "PLAYER_TALENT_UPDATE_EX", "PLAYER_SPECIALIZATION_CHANGED", "UNIT_SPEC_CHANGED_player", "WA_DELAYED_PLAYER_ENTERING_WORLD"}
     },
     {
       name = "spec_position",
@@ -1272,7 +1409,7 @@ Private.load_prototype = {
       type = "multiselect",
       values = "spec_position_types",
       init = "arg",
-      events = {"PLAYER_ROLES_ASSIGNED", "PLAYER_TALENT_UPDATE", "WA_DELAYED_PLAYER_ENTERING_WORLD"}
+      events = {"PLAYER_ROLES_ASSIGNED", "PLAYER_TALENT_UPDATE", "PLAYER_TALENT_UPDATE_EX", "PLAYER_SPECIALIZATION_CHANGED", "UNIT_SPEC_CHANGED_player", "WA_DELAYED_PLAYER_ENTERING_WORLD"}
     },
     {
       name = "raid_role",
@@ -1280,7 +1417,7 @@ Private.load_prototype = {
       type = "multiselect",
       values = "raid_role_types",
       init = "arg",
-      events = {"PLAYER_ROLES_ASSIGNED"}
+      events = {"PLAYER_ROLES_ASSIGNED", "GROUP_ROSTER_UPDATE"}
     },
     {
       name = "ingroup",
@@ -1289,7 +1426,7 @@ Private.load_prototype = {
       width = WeakAuras.normalWidth,
       init = "arg",
       values = "group_types",
-      events = {"PARTY_MEMBERS_CHANGED", "RAID_ROSTER_UPDATE"},
+      events = {"GROUP_ROSTER_UPDATE"},
       optional = true,
     },
     {
@@ -1297,7 +1434,7 @@ Private.load_prototype = {
       display = L["Group Size"],
       type = "number",
       init = "arg",
-      events = {"PARTY_MEMBERS_CHANGED", "RAID_ROSTER_UPDATE"},
+      events = {"GROUP_ROSTER_UPDATE"},
       multiEntry = {
         operator = "and",
         limit = 2
@@ -1309,7 +1446,7 @@ Private.load_prototype = {
       display = WeakAuras.newFeatureString .. L["Group Leader/Assist"],
       type = "multiselect",
       init = "arg",
-      events = {"PARTY_LEADER_CHANGED", "PLAYER_FLAGS_CHANGED", "RAID_ROSTER_UPDATE"},
+      events = {"PARTY_LEADER_CHANGED", "PLAYER_FLAGS_CHANGED", "GROUP_ROSTER_UPDATE"},
       width = WeakAuras.doubleWidth,
       values = "group_member_types",
       test = "Private.ExecEnv.CheckGroupMemberType(%s, group_leader)",
@@ -1342,16 +1479,21 @@ Private.load_prototype = {
       optional = true,
     },
     {
+      name = "instanceId",
+      enable = false,
+      hidden = true,
+      init = "arg",
+      optional = true,
+    },
+    {
       name = "zoneIds",
       display = L["Player Location ID(s)"],
       type = "string",
       multiline = true,
       events = {"ZONE_CHANGED", "ZONE_CHANGED_INDOORS", "ZONE_CHANGED_NEW_AREA", "VEHICLE_UPDATE", "WA_DELAYED_PLAYER_ENTERING_WORLD" },
-      desc = function()
-	    return ("\n|cffffd200%s|r%s: %d\n\n%s"):format(L["Current Zone"] .. "\n", GetRealZoneText(), GetCurrentMapAreaID(), L["Supports multiple entries, separated by commas. Prefix with '-' for negation."])
-	    end,
+      desc = GetLocationDescription,
       preamble = "local zoneChecker = Private.ExecEnv.ParseZoneCheck(%q)",
-      test = "zoneChecker:Check(zoneId)",
+      test = "zoneChecker:Check(zoneId, instanceId)",
       optional = true,
     },
     {
@@ -1376,7 +1518,7 @@ Private.load_prototype = {
       multiline = true,
       desc = Private.get_encounters_list,
       test = "WeakAuras.CheckNumericIds(%q, encounterid)",
-      events = {"ENCOUNTER_START", "ENCOUNTER_END"},
+      events = {"ENCOUNTER_START", "ENCOUNTER_END", "ZONE_CHANGED_NEW_AREA", "WA_DELAYED_PLAYER_ENTERING_WORLD", "PLAYER_REGEN_ENABLED"},
       optional = true,
     },
     {
@@ -1386,7 +1528,7 @@ Private.load_prototype = {
       values = "instance_types",
       sorted = true,
       init = "arg",
-      events = {"ZONE_CHANGED", "ZONE_CHANGED_INDOORS", "ZONE_CHANGED_NEW_AREA", "WA_DELAYED_PLAYER_ENTERING_WORLD"},
+      events = {"PLAYER_DIFFICULTY_CHANGED", "ZONE_CHANGED", "ZONE_CHANGED_INDOORS", "ZONE_CHANGED_NEW_AREA", "WA_DELAYED_PLAYER_ENTERING_WORLD"},
       optional = true,
     },
     {
@@ -1394,6 +1536,16 @@ Private.load_prototype = {
       display = L["Instance Difficulty"],
       type = "multiselect",
       values = "difficulty_types",
+      init = "arg",
+      events = {"PLAYER_DIFFICULTY_CHANGED", "ZONE_CHANGED", "ZONE_CHANGED_INDOORS", "ZONE_CHANGED_NEW_AREA", "WA_DELAYED_PLAYER_ENTERING_WORLD"},
+      optional = true,
+    },
+    {
+      name = "instance_type",
+      display = L["Instance Type"],
+      type = "multiselect",
+      values = "instance_difficulty_types",
+      sorted = true,
       init = "arg",
       events = {"PLAYER_DIFFICULTY_CHANGED", "ZONE_CHANGED", "ZONE_CHANGED_INDOORS", "ZONE_CHANGED_NEW_AREA", "WA_DELAYED_PLAYER_ENTERING_WORLD"},
       optional = true,
@@ -1560,31 +1712,6 @@ local function AddUnitEventForEvents(result, unit, event)
   end
 end
 
-local powerEvents = {
-  [0] = { "UNIT_MANA", "UNIT_MAXMANA" },
-  [1] = { "UNIT_RAGE", "UNIT_MAXRAGE" },
-  [2] = { "UNIT_FOCUS", "UNIT_MAXFOCUS" },
-  [3] = { "UNIT_ENERGY", "UNIT_MAXENERGY" },
-  [27] = { "UNIT_HAPPINESS", "UNIT_MAXHAPPINESS" },
-  [6] = { "UNIT_RUNIC_POWER", "UNIT_MAXRUNIC_POWER" }
-}
-
-local function AddUnitEventForPowerEvents(result, unit, powerType)
-  if powerType then
-    if powerType == 4 then return end
-    for _, event in ipairs(powerEvents[powerType]) do
-      AddUnitEventForEvents(result, unit, event)
-    end
-  else
-    for _, eventsList in pairs(powerEvents) do
-      for _, event in ipairs(eventsList) do
-        AddUnitEventForEvents(result, unit, event)
-      end
-    end
-  end
-  return result
-end
-
 local function AddTargetConditionEvents(result, useFocus)
   if useFocus then
     tinsert(result, "PLAYER_FOCUS_CHANGED")
@@ -1676,10 +1803,100 @@ Private.event_categories = {
   }
 }
 
-local GetNameAndIconForSpellName = function(trigger)
-  if type(trigger.spellName) == "table" then return end
-  local name, _, icon = GetSpellInfo(trigger.spellName or 0)
+local function TrackedSpell(trigger)
+  local spell = trigger.spellName
+  if type(spell) ~= "string" and type(spell) ~= "number" then return end
+  local id = tonumber(spell)
+  if id then
+    if id <= 0 or id >= 2^31 or id % 1 ~= 0 then return end
+    if trigger.use_exact_spellName then return id end
+    return (GetSpellInfo(id))
+  end
+  if spell ~= "" then return spell end
+end
+
+local function EquipmentSlotArgument(trigger)
+  local slot = trigger.use_itemSlot and tonumber(trigger.itemSlot)
+  return slot and Private.item_slot_types[slot] and slot or "nil"
+end
+
+local function SpellArgument(trigger)
+  local spell = TrackedSpell(trigger)
+  return type(spell) == "string" and Private.QuotedString(spell) or spell or 0
+end
+
+local function GetNameAndIconForSpellName(trigger)
+  local spell = Private.ExecEnv.GetEffectiveSpellId(TrackedSpell(trigger), not trigger.use_ignoreoverride)
+  local name, _, icon = GetSpellInfo(spell)
   return name, icon
+end
+
+local function WatchTriggerSpell(trigger)
+  WeakAuras.WatchSpellCooldown(TrackedSpell(trigger), trigger.use_matchedRune, not trigger.use_ignoreoverride)
+end
+
+local function SpellEventInit(trigger)
+  return ([=[
+    local effectiveSpellId = Private.ExecEnv.GetEffectiveSpellId(%s, %s)
+    local name, _, icon = GetSpellInfo(effectiveSpellId)
+  ]=]):format(SpellArgument(trigger), tostring(not trigger.use_ignoreoverride))
+end
+
+local function IgnoreOverrideOption(collapse)
+  return {
+    name = "ignoreoverride",
+    display = L["Ignore Spell Override"],
+    type = "toggle",
+    test = "true",
+    collapse = collapse
+  }
+end
+
+-- Reborn already returns limits in the same units as the displayed amounts.
+function Private.ExecEnv.GetCurrencyInfoByID(id)
+  local name, quantity, icon, week, weeklyMax, max, discovered, quality, today, dailyMax =
+    C_CurrencyInfo.GetCurrencyInfo(id)
+  local totalEarned
+  if id == HONOR_CURRENCY then
+    quantity, totalEarned = GetHonorCurrency()
+  elseif id == CONQUEST_CURRENCY then
+    quantity, totalEarned = GetArenaCurrency()
+  elseif id == 29434 then
+    name, quantity, icon = GetItemInfo(id), GetItemCount(id), GetItemIcon(id)
+    discovered = quantity > 0
+  end
+  return {
+    name = name or UNKNOWN,
+    quantity = quantity or 0,
+    icon = icon or "Interface/Icons/INV_Misc_QuestionMark",
+    discovered = not not discovered,
+    quality = quality,
+    totalEarned = totalEarned or Private.ExecEnv.GetTotalCountCurrencies(id),
+    maxQuantity = max,
+    quantityEarnedThisWeek = week,
+    maxWeeklyQuantity = weeklyMax,
+    quantityEarnedToday = today,
+    maxDailyQuantity = dailyMax,
+    capped = max > 0 and quantity >= max,
+    weeklyCapped = weeklyMax > 0 and week >= weeklyMax,
+    dailyCapped = dailyMax > 0 and today >= dailyMax,
+  }
+end
+
+-- Existing auras can refer to a currency by its item ID.
+local currencyIDByItem = {
+  [43307] = CONQUEST_CURRENCY,
+  [43308] = HONOR_CURRENCY,
+  [40752] = 101,
+  [40753] = 102,
+  [45624] = 221,
+  [47241] = 301,
+  [49426] = 341,
+}
+
+local function hasFriendshipReputation(trigger)
+  local id = tonumber(trigger.factionID)
+  return trigger.use_watched or (id and id > 0 and (GetFriendshipReputation(id) or 0) > 0)
 end
 
 Private.event_prototypes = {
@@ -1984,7 +2201,7 @@ Private.event_prototypes = {
         type = "string",
         multiline = true,
         store = true,
-        init = "tostring(tonumber(string.sub(UnitGUID(unit) or '', 8, 12), 16) or '')",
+        init = "Private.ExecEnv.NpcId(UnitGUID(unit))",
         conditionType = "string",
         preamble = "local npcIdChecker = Private.ExecEnv.ParseStringCheck(%q)",
         test = "npcIdChecker:Check(npcId)",
@@ -2053,24 +2270,33 @@ Private.event_prototypes = {
     init = function(trigger)
       local ret = [=[
         local useWatched = %s
-        local factionID = useWatched and Private.ExecEnv.GetWatchedFactionId() or %q
-        local minValue, maxValue, currentValue
+        local factionID = useWatched and Private.ExecEnv.GetWatchedFactionId() or %d
         local factionData = Private.ExecEnv.GetFactionDataByID(factionID)
         if not factionData then return end;
 
-        local name, description = factionData.name, factionData.description
+        local name = factionData.name
         local standingID = factionData.reaction
-        local hasRep = factionData.isHeaderWithRep
-        local barMin, barMax, barValue = factionData.currentReactionThreshold, factionData.nextReactionThreshold, factionData.currentStanding
-        local atWarWith, canToggleAtWar, isHeader, isCollapsed, isWatched, isChild = factionData.atWarWith, factionData. canToggleAtWar, factionData.isHeader, factionData.isCollapsed, factionData.isWatched, factionData.isChild
-        minValue, maxValue, currentValue = barMin, barMax, barValue
+        local minValue, maxValue, currentValue = factionData.currentReactionThreshold, factionData.nextReactionThreshold, factionData.currentStanding
+        local atWarWith, hasBonusRepGain = factionData.atWarWith, factionData.hasBonusRepGain
         local standing
         if tonumber(standingID) then
            standing = GetText("FACTION_STANDING_LABEL"..standingID, UnitSex("player"))
         end
         local isCapped = standingID == 8 and currentValue >= 42999
+        local friendshipRank, friendshipMaxRank
+        local friendID, rep, _, _, _, _, reaction, threshold, nextThreshold = GetFriendshipReputation(factionID)
+        if friendID and friendID > 0 then
+          standing = reaction or standing
+          isCapped = not nextThreshold
+          if isCapped then
+            minValue, maxValue, currentValue = 0, 1, 1
+          else
+            minValue, maxValue, currentValue = threshold, nextThreshold, rep
+          end
+          friendshipRank, friendshipMaxRank = GetFriendshipReputationRanks(friendID)
+        end
       ]=]
-      return ret:format(trigger.use_watched and "true" or "false", trigger.factionID or 0)
+      return ret:format(trigger.use_watched and "true" or "false", not trigger.use_watched and tonumber(trigger.factionID) or 0)
     end,
     args = {
       {
@@ -2090,10 +2316,18 @@ Private.event_prototypes = {
       {
         name = "factionID",
         display = L["Faction"],
+        store = true,
         required = true,
         type = "select",
         itemControl = "Dropdown-Currency",
-        values = Private.GetReputations,
+        values = function(trigger)
+          if trigger then return Private.GetReputations() end
+          local values = CopyTable(Private.GetReputations())
+          for header in pairs(Private.GetReputationsHeaders()) do
+            values[header] = nil
+          end
+          return values
+        end,
         headers = Private.GetReputationsHeaders,
         sorted = true,
         sortOrder = function()
@@ -2205,6 +2439,40 @@ Private.event_prototypes = {
         conditionType = "bool",
         store = true,
       },
+      {
+        name = "hasBonusRepGain",
+        display = L["Bonus Reputation Gain"],
+        type = "tristate",
+        init = "hasBonusRepGain",
+        store = true,
+        conditionType = "bool",
+      },
+      {
+        type = "header",
+        name = "friendshipReputationHeader",
+        display = L["Friendship Reputation"],
+        enable = hasFriendshipReputation,
+      },
+      {
+        name = "friendshipRank",
+        display = L["Friendship Rank"],
+        type = "number",
+        init = "friendshipRank",
+        store = true,
+        conditionType = "number",
+        enable = hasFriendshipReputation,
+        progressTotal = "friendshipMaxRank",
+      },
+      {
+        name = "friendshipMaxRank",
+        display = L["Friendship Max Rank"],
+        type = "number",
+        init = "friendshipMaxRank",
+        store = true,
+        conditionType = "number",
+        enable = hasFriendshipReputation,
+        noProgressSource = true,
+      },
     }
   },
   ["Experience"] = {
@@ -2212,7 +2480,7 @@ Private.event_prototypes = {
     progressType = "static",
     events = {
       ["events"] = {
-        "PLAYER_XP_UPDATE",
+        "PLAYER_XP_UPDATE", "UPDATE_EXHAUSTION", "PLAYER_LEVEL_UP",
       }
     },
     internal_events = {"WA_DELAYED_PLAYER_ENTERING_WORLD"},
@@ -2571,7 +2839,7 @@ Private.event_prototypes = {
         name = "healprediction",
         type = "number",
         display = L["Incoming Heal"],
-        init = "Private.ExecEnv.UnitGetIncomingHeals(unit)",
+        init = "UnitGetIncomingHeals(unit) or 0",
         store = true,
         conditionType = "number",
         enable = function(trigger) return trigger.use_showIncomingHeal end,
@@ -2624,7 +2892,7 @@ Private.event_prototypes = {
         type = "string",
         multiline = true,
         store = true,
-        init = "tostring(tonumber(string.sub(UnitGUID(unit) or '', 8, 12), 16) or '')",
+        init = "Private.ExecEnv.NpcId(UnitGUID(unit))",
         conditionType = "string",
         preamble = "local npcIdChecker = Private.ExecEnv.ParseStringCheck(%q)",
         test = "npcIdChecker:Check(npcId)",
@@ -2864,32 +3132,28 @@ Private.event_prototypes = {
         if class == "DRUID" then
           AddUnitEventForEvents(result, unit, "UNIT_MODEL_CHANGED")
         end
-      -- For units not in multiUnitUnits, add FRAME_UPDATE to ensure smooth power updates
-      elseif unit and not Private.multiUnitUnits[unit] then
-        result.events = result.events or {}
-        tinsert(result.events, "FRAME_UPDATE")
+      elseif powerType == 99 then
+        AddUnitEventForEvents(result, unit, "UNIT_MAXHEALTH")
       else
-        AddUnitEventForPowerEvents(result, unit, powerType)
+        AddUnitEventForEvents(result, unit, unit == "player" and "UNIT_POWER_FREQUENT" or "UNIT_POWER")
+        AddUnitEventForEvents(result, unit, "UNIT_MAXPOWER")
       end
 
       -- The api for spell power costs is not meant to be for other units
-      if trigger.use_showCost and unit == "player" then
+      if trigger.use_showCost and not trigger.use_powertype and unit == "player" then
         AddUnitEventForEvents(result, unit, "UNIT_SPELLCAST_START")
         AddUnitEventForEvents(result, unit, "UNIT_SPELLCAST_STOP")
         AddUnitEventForEvents(result, unit, "UNIT_SPELLCAST_FAILED")
         AddUnitEventForEvents(result, unit, "UNIT_SPELLCAST_SUCCEEDED")
       end
 
-      -- Register shared events unless we're in the FRAME_UPDATE case
-      if (not (unit and not Private.multiUnitUnits[unit])) or (powerType == 4) then
-        AddUnitEventForEvents(result, unit, "UNIT_DISPLAYPOWER")
-        AddUnitEventForEvents(result, unit, "UNIT_NAME_UPDATE")
-        if trigger.use_ignoreDead or trigger.use_ignoreDisconnected then
-          AddUnitEventForEvents(result, unit, "UNIT_FLAGS")
-        end
-        if trigger.use_inRange then
-          AddUnitEventForEvents(result, unit, "UNIT_IN_RANGE_UPDATE")
-        end
+      AddUnitEventForEvents(result, unit, "UNIT_DISPLAYPOWER")
+      AddUnitEventForEvents(result, unit, "UNIT_NAME_UPDATE")
+      if trigger.use_ignoreDead or trigger.use_ignoreDisconnected then
+        AddUnitEventForEvents(result, unit, "UNIT_FLAGS")
+      end
+      if trigger.use_inRange then
+        AddUnitEventForEvents(result, unit, "UNIT_IN_RANGE_UPDATE")
       end
       return result;
     end,
@@ -2902,13 +3166,18 @@ Private.event_prototypes = {
         AddUnitRoleChangeInternalEvents(unit, result)
       end
       AddUnitSpecChangeInternalEvents(unit, result)
-      if trigger.use_showCost and trigger.unit == "player" then
+      if trigger.use_powertype and trigger.powertype == 4 then
+        tinsert(result, "WA_COMBO_TARGET_CHANGED")
+      elseif trigger.use_powertype and trigger.powertype == 99 and unit == "player" then
+        tinsert(result, "WA_UNIT_STAGGER_CHANGED")
+      end
+      if trigger.use_showCost and not trigger.use_powertype and trigger.unit == "player" then
         tinsert(result, "WA_UNIT_QUEUED_SPELL_CHANGED");
       end
       return result
     end,
     loadFunc = function(trigger)
-      if trigger.use_showCost and trigger.unit == "player" then
+      if trigger.use_showCost and not trigger.use_powertype and trigger.unit == "player" then
         WeakAuras.WatchForQueuedSpell()
       end
       local includePets = trigger.use_includePets == true and trigger.includePets or nil
@@ -2954,6 +3223,12 @@ Private.event_prototypes = {
           ]]):format(formName))
         end
       -- Happiness
+      elseif powerType == 99 then
+        local scale = trigger.use_scaleStagger and tonumber(trigger.scaleStagger)
+        table.insert(ret, ([[
+          local power = UnitStagger(unit) or 0
+          local total = math.max(1, UnitHealthMax(unit) * %s)
+        ]]):format(scale and scale > 0 and scale or 1))
       elseif powerType == 27 then
         table.insert(ret, [[
           local power = UnitPower(unit, 4)
@@ -3030,8 +3305,18 @@ Private.event_prototypes = {
         type = "toggle",
         test = "unitPowerType == powerType",
         enable = function(trigger)
-          return trigger.use_powertype
+          return trigger.use_powertype and trigger.powertype ~= 99
         end,
+      },
+      {
+        name = "scaleStagger",
+        display = L["Stagger Scale"],
+        type = "string",
+        validate = WeakAuras.ValidateNumeric,
+        enable = function(trigger)
+          return trigger.use_powertype and trigger.powertype == 99
+        end,
+        test = "true"
       },
       {
         name = "showCost",
@@ -3166,7 +3451,7 @@ Private.event_prototypes = {
         type = "string",
         multiline = true,
         store = true,
-        init = "tostring(tonumber(string.sub(UnitGUID(unit) or '', 8, 12), 16) or '')",
+        init = "Private.ExecEnv.NpcId(UnitGUID(unit))",
         conditionType = "string",
         preamble = "local npcIdChecker = Private.ExecEnv.ParseStringCheck(%q)",
         test = "npcIdChecker:Check(npcId)",
@@ -3337,6 +3622,295 @@ Private.event_prototypes = {
     },
     automaticrequired = true
   },
+  ["Alternate Power"] = {
+    type = "unit",
+    progressType = "static",
+    events = function(trigger)
+      local unit = trigger.unit
+      local result = {}
+      AddUnitEventForEvents(result, unit, unit == "player" and "UNIT_POWER_FREQUENT" or "UNIT_POWER")
+      AddUnitEventForEvents(result, unit, "UNIT_MAXPOWER")
+      AddUnitEventForEvents(result, unit, "UNIT_NAME_UPDATE")
+      if trigger.use_ignoreDead or trigger.use_ignoreDisconnected then
+        AddUnitEventForEvents(result, unit, "UNIT_FLAGS")
+      end
+      AddUnitEventForEvents(result, unit, "UNIT_POWER_BAR_SHOW")
+      AddUnitEventForEvents(result, unit, "UNIT_POWER_BAR_HIDE")
+      if trigger.use_inRange then
+        AddUnitEventForEvents(result, unit, "UNIT_IN_RANGE_UPDATE")
+      end
+      return result
+    end,
+    internal_events = function(trigger)
+      local unit = trigger.unit
+      local result = { }
+      AddUnitChangeInternalEvents(unit, result)
+      AddUnitRoleChangeInternalEvents(unit, result)
+      AddUnitSpecChangeInternalEvents(unit, result)
+      return result
+    end,
+    loadFunc = function(trigger)
+      AddWatchedUnits(trigger.unit)
+      if trigger.use_inRange then
+        WeakAuras.WatchForPlayerInRange()
+      end
+    end,
+    force_events = unitHelperFunctions.UnitChangedForceEvents,
+    name = L["Alternate Power"],
+    init = function(trigger)
+      trigger.unit = trigger.unit or "player";
+      local ret = [=[
+        unit = string.lower(unit)
+        local barType, minPower, _, _, _, _, _, _, _, barName = UnitAlternatePowerInfo(unit)
+        if not barType then return false end
+        minPower = minPower or 0
+        local unitname, unitrealm = WeakAuras.UnitNameWithRealm(unit)
+        local smart = %s
+      ]=]
+
+      ret = ret .. unitHelperFunctions.SpecificUnitCheck(trigger)
+
+      return ret:format(trigger.unit == "group" and "true" or "false");
+    end,
+    statesParameter = "unit",
+    args = {
+      {
+        name = "unit",
+        required = true,
+        display = L["Unit"],
+        type = "unit",
+        init = "arg",
+        values = "actual_unit_types_cast",
+        desc = Private.actual_unit_types_cast_tooltip,
+        test = "true",
+        store = true
+      },
+      {
+        name = "power",
+        display = L["Alternate Power"],
+        type = "number",
+        init = "UnitPower(unit, SPELL_POWER_ALTERNATE_POWER)",
+        store = true,
+        conditionType = "number",
+        multiEntry = {
+          operator = "and",
+          limit = 2
+        },
+        noProgressSource = true
+      },
+      {
+        name = "value",
+        hidden = true,
+        init = "power - minPower",
+        conditionType = "number",
+        progressTotal = "total",
+        store = true,
+        test = "true"
+      },
+      {
+        name = "total",
+        hidden = true,
+        init = "UnitPowerMax(unit, SPELL_POWER_ALTERNATE_POWER) - minPower",
+        store = true,
+        test = "true"
+      },
+      {
+        name = "percentpower",
+        display = L["Power (%)"],
+        type = "number",
+        init = "total ~= 0 and (value / total) * 100 or nil",
+        store = true,
+        conditionType = "number",
+        multiEntry = {
+          operator = "and",
+          limit = 2
+        },
+        formatter = "Number",
+      },
+      {
+        name = "progressType",
+        hidden = true,
+        init = "'static'",
+        store = true,
+        test = "true"
+      },
+      {
+        name = "name",
+        hidden = true,
+        init = "barName",
+        store = true,
+        test = "true"
+      },
+      {
+        name = "unitname",
+        display = L["Unit Name"],
+        type = "string",
+        store = true,
+        hidden = true,
+        test = "true"
+      },
+      {
+        name = "unitrealm",
+        display = L["Realm"],
+        type = "string",
+        store = true,
+        hidden = true,
+        test = "true"
+      },
+      {
+        name = "namerealm",
+        display = L["Unit Name/Realm"],
+        type = "string",
+        multiline = true,
+        preamble = "local nameRealmChecker = Private.ExecEnv.ParseNameCheck(%q)",
+        test = "nameRealmChecker:Check(unitname, unitrealm)",
+        conditionType = "string",
+        conditionPreamble = function(input)
+          return Private.ExecEnv.ParseNameCheck(input)
+        end,
+        conditionTest = function(state, needle, op, preamble)
+          return preamble:Check(state.unitname, state.unitrealm)
+        end,
+        operator_types = "none",
+        desc = constants.nameRealmFilterDesc,
+      },
+      {
+        name = "icon",
+        hidden = true,
+        init = "UnitAlternatePowerTextureInfo(unit, 1)",
+        store = true,
+        test = "true"
+      },
+      {
+        name = "class",
+        display = L["Class"],
+        type = "select",
+        init = "select(2, UnitClassBase(unit))",
+        values = "class_types",
+        store = true,
+        conditionType = "select"
+      },
+      {
+        name = "specId",
+        display = L["Specialization"],
+        type = "multiselect",
+        init = "WeakAuras.SpecForUnit(unit)",
+        values = "spec_types_all",
+        store = true,
+        conditionType = "select",
+        enable = function(trigger)
+          return trigger.unit == "group" or trigger.unit == "raid" or trigger.unit == "party" or trigger.unit == "player"
+        end,
+        desc = L["Requires syncing the specialization via LibGroupTalents."],
+        sorted = true,
+        sortOrder = Private.specs_sorted,
+      },
+      {
+        name = "role",
+        display = L["Assigned Role"],
+        type = "select",
+        init = "select(2, WeakAuras.SpecRolePositionForUnit(unit))",
+        values = "role_types",
+        store = true,
+        conditionType = "select",
+        enable = function(trigger)
+          return trigger.unit == "group" or trigger.unit == "raid" or trigger.unit == "party" or trigger.unit == "player"
+        end
+      },
+      {
+        name = "raid_role",
+        display = L["Raid Role"],
+        type = "select",
+        init = "WeakAuras.UnitRaidRole(unit)",
+        values = "raid_role_types",
+        store = true,
+        conditionType = "select",
+        enable = function(trigger)
+          return trigger.unit == "group" or trigger.unit == "raid" or trigger.unit == "party"
+        end
+      },
+      {
+        name = "raidMarkIndex",
+        display = L["Raid Mark"],
+        type = "multiselect",
+        values = "raid_mark_check_type",
+        store = true,
+        conditionType = "select",
+        init = "GetRaidTargetIndex(unit) or 0"
+      },
+      {
+        name = "raidMark",
+        display = L["Raid Mark Icon"],
+        store = true,
+        hidden = true,
+        test = "true",
+        init = "raidMarkIndex > 0 and '{rt'..raidMarkIndex..'}' or ''"
+      },
+      {
+        type = "header",
+        name = "miscellaneousHeader",
+        display = L["Miscellaneous"],
+        enable = function(trigger)
+          return trigger.unit == "nameplate" or trigger.unit == "group" or trigger.unit == "raid" or trigger.unit == "party"
+        end,
+      },
+      {
+        name = "ignoreSelf",
+        display = L["Ignore Self"],
+        type = "toggle",
+        width = WeakAuras.doubleWidth,
+        enable = function(trigger)
+          return trigger.unit == "nameplate" or trigger.unit == "group" or trigger.unit == "raid" or trigger.unit == "party"
+        end,
+        init = "not UnitIsUnit(\"player\", unit)"
+      },
+      {
+        name = "ignoreDead",
+        display = L["Ignore Dead"],
+        type = "toggle",
+        width = WeakAuras.doubleWidth,
+        enable = function(trigger)
+          return trigger.unit == "group" or trigger.unit == "raid" or trigger.unit == "party"
+        end,
+        init = "not UnitIsDeadOrGhost(unit)"
+      },
+      {
+        name = "ignoreDisconnected",
+        display = L["Ignore Disconnected"],
+        type = "toggle",
+        width = WeakAuras.doubleWidth,
+        enable = function(trigger)
+          return trigger.unit == "group" or trigger.unit == "raid" or trigger.unit == "party"
+        end,
+        init = "UnitIsConnected(unit)"
+      },
+      {
+        name = "inRange",
+        display = L["In Range"],
+        desc = L["Uses UnitInRange() to check if in range. Matches default raid frames out of range behavior, which is between 25 to 40 yards depending on your class and spec."],
+        type = "toggle",
+        width = WeakAuras.doubleWidth,
+        enable = function(trigger)
+          return trigger.unit == "group" or trigger.unit == "raid" or trigger.unit == "party"
+        end,
+        init = "Private.ExecEnv.UnitInRangeFixed(unit)"
+      },
+      {
+        name = "nameplateType",
+        display = L["Hostility"],
+        type = "select",
+        init = "WeakAuras.GetPlayerReaction(unit)",
+        values = "hostility_types",
+        store = true,
+        conditionType = "select",
+      },
+      {
+        hidden = true,
+        test = "WeakAuras.UnitExistsFixed(unit, smart) and specificUnitCheck"
+      }
+    },
+    automaticrequired = true
+  },
   ["Combat Log"] = {
     type = "combatlog",
     events = {
@@ -3353,7 +3927,7 @@ Private.event_prototypes = {
     args = {
       {}, -- timestamp ignored with _ argument
       {}, -- messageType ignored with _ argument (it is checked before the dynamic function)
-      -- {}, -- hideCaster ignored with _ argument -- we do not have hideCaster
+      {}, -- hideCaster
       {
         type = "header",
         name = "sourceHeader",
@@ -3401,7 +3975,7 @@ Private.event_prototypes = {
         display = L["Source NPC Id"],
         type = "string",
         multiline = true,
-        init = "tostring(tonumber(string.sub(sourceGUID or '', 8, 12), 16) or '')",
+        init = "Private.ExecEnv.NpcId(sourceGUID)",
         store = true,
         conditionType = "string",
         preamble = "local sourceNpcIdChecker = Private.ExecEnv.ParseStringCheck(%q)",
@@ -3459,7 +4033,37 @@ Private.event_prototypes = {
           end
         end
       },
-      -- we don't have sourceRaidFlags
+      {
+        name = "sourceRaidFlags",
+        display = L["Source Raid Mark"],
+        type = "select",
+        values = "combatlog_raid_mark_check_type",
+        init = "arg",
+        store = true,
+        test = "Private.ExecEnv.CheckRaidFlags(sourceRaidFlags, %q)",
+        conditionType = "select",
+        conditionTest = function(state, needle, op)
+          if state then
+            return Private.ExecEnv.CheckRaidFlags(state.sourceRaidFlags, needle) == (op == "==")
+          end
+        end
+      },
+      {
+        name = "sourceRaidMarkIndex",
+        display = L["Source unit's raid mark index"],
+        init = "WeakAuras.RaidFlagToIndex(sourceRaidFlags)",
+        test = "true",
+        store = true,
+        hidden = true,
+      },
+      {
+        name = "sourceRaidMark",
+        display = L["Source unit's raid mark texture"],
+        test = "true",
+        init = "sourceRaidMarkIndex > 0 and '{rt'..sourceRaidMarkIndex..'}' or ''",
+        store = true,
+        hidden = true,
+      },
       {
         type = "header",
         name = "destHeader",
@@ -3513,7 +4117,7 @@ Private.event_prototypes = {
         display = L["Destination NPC Id"],
         type = "string",
         multiline = true,
-        init = "tostring(tonumber(string.sub(destGUID or '', 8, 12), 16) or '')",
+        init = "Private.ExecEnv.NpcId(destGUID)",
         store = true,
         conditionType = "string",
         preamble = "local destNpcIdChecker = Private.ExecEnv.ParseStringCheck(%q)",
@@ -3590,7 +4194,51 @@ Private.event_prototypes = {
           return (trigger.subeventPrefix == "SPELL" and trigger.subeventSuffix == "_CAST_START");
         end,
       },
-      -- we don't have destRaidFlags
+      {
+        name = "destRaidFlags",
+        display = L["Dest Raid Mark"],
+        type = "select",
+        values = "combatlog_raid_mark_check_type",
+        init = "arg",
+        store = true,
+        test = "Private.ExecEnv.CheckRaidFlags(destRaidFlags, %q)",
+        conditionType = "select",
+        conditionTest = function(state, needle, op)
+          if state then
+            return Private.ExecEnv.CheckRaidFlags(state.destRaidFlags, needle) == (op == "==")
+          end
+        end,
+        enable = function(trigger)
+          return not (trigger.subeventPrefix == "SPELL" and trigger.subeventSuffix == "_CAST_START");
+        end,
+      },
+      { -- destRaidFlags ignore for SPELL_CAST_START
+        enable = function(trigger)
+          return (trigger.subeventPrefix == "SPELL" and trigger.subeventSuffix == "_CAST_START");
+        end
+      },
+      {
+        name = "destRaidMarkIndex",
+        display = L["Destination unit's raid mark index"],
+        init = "WeakAuras.RaidFlagToIndex(destRaidFlags)",
+        test = "true",
+        store = true,
+        hidden = true,
+        enable = function(trigger)
+          return not (trigger.subeventPrefix == "SPELL" and trigger.subeventSuffix == "_CAST_START");
+        end,
+      },
+      {
+        name = "destRaidMark",
+        display = L["Destination unit's raid mark texture"],
+        test = "true",
+        init = "destRaidMarkIndex > 0 and '{rt'..destRaidMarkIndex..'}' or ''",
+        store = true,
+        hidden = true,
+        enable = function(trigger)
+          return not (trigger.subeventPrefix == "SPELL" and trigger.subeventSuffix == "_CAST_START");
+        end,
+      },
       {
         type = "header",
         name = "subeventHeader",
@@ -3699,7 +4347,17 @@ Private.event_prototypes = {
         conditionType = "select",
         store = true
       },
-      -- we dont have SPELL_ABSORBED
+      {
+        name = "isOffHand",
+        display = L["Is Off Hand"],
+        type = "tristate",
+        init = "arg",
+        enable = function(trigger)
+          return trigger.subeventSuffix == "_MISSED" or trigger.subeventPrefix == "DAMAGE_SHIELD_MISSED"
+        end,
+        store = true,
+        conditionType = "bool"
+      },
       {
         name = "extraSpellId",
         display = WeakAuras.newFeatureString .. L["Extra Spell Id"],
@@ -3748,7 +4406,7 @@ Private.event_prototypes = {
         type = "number",
         init = "arg",
         enable = function(trigger)
-          return trigger.subeventSuffix and trigger.subeventPrefix and (trigger.subeventSuffix == "_DAMAGE" or trigger.subeventSuffix == "_HEAL" or trigger.subeventSuffix == "_ENERGIZE" or trigger.subeventSuffix == "_DRAIN" or trigger.subeventSuffix == "_LEECH" or trigger.subeventPrefix:find("DAMAGE"))
+          return trigger.subeventSuffix and trigger.subeventPrefix and (trigger.subeventSuffix == "_DAMAGE" or trigger.subeventSuffix == "_MISSED" or trigger.subeventSuffix == "_HEAL" or trigger.subeventSuffix == "_ENERGIZE" or trigger.subeventSuffix == "_DRAIN" or trigger.subeventSuffix == "_LEECH" or trigger.subeventPrefix:find("DAMAGE"))
         end,
         store = true,
         conditionType = "number"
@@ -3855,7 +4513,6 @@ Private.event_prototypes = {
           return state and (state.crushing == 1) == (needle == 1)
         end,
       },
-      -- we don't have isOffHand :(
       {
         name = "number",
         display = L["Number"],
@@ -3920,15 +4577,57 @@ Private.event_prototypes = {
     timedrequired = true,
     progressType = "timed"
   },
-  ["Cooldown Progress (Spell)"] = {
+  ["Spell Activation Overlay"] = {
     type = "spell",
     events = {},
-    loadInternalEventFunc = function(trigger, untrigger)
-      local spellName = type(trigger.spellName) ~= "table" and trigger.spellName or 0;
-      if not trigger.use_exact_spellName then
-        spellName = type(spellName) == "number" and GetSpellInfo(spellName) or spellName;
+    loadInternalEventFunc = function(trigger)
+      local spell = TrackedSpell(trigger)
+      return spell and { "WA_UPDATE_OVERLAY_GLOW:" .. spell } or {}
+    end,
+    force_events = "WA_UPDATE_OVERLAY_GLOW",
+    name = L["Spell Activation Overlay Glow"],
+    loadFunc = function(trigger)
+      WeakAuras.WatchSpellActivation(TrackedSpell(trigger), tonumber(trigger.spellName))
+    end,
+    init = function(trigger)
+      return ([=[
+        local spellName = %s
+        local active, effectiveSpellId = WeakAuras.SpellActivationActive(spellName)
+        local name, _, icon = GetSpellInfo(effectiveSpellId or spellName)
+      ]=]):format(SpellArgument(trigger))
+    end,
+    GetNameAndIcon = GetNameAndIconForSpellName,
+    statesParameter = "one",
+    args = {
+      {
+        name = "spellName",
+        required = true,
+        display = L["Spell"],
+        type = "spell",
+        test = "true",
+        showExactOption = true
+      },
+      { name = "name", hidden = true, init = "name", test = "true", store = true },
+      { name = "icon", hidden = true, init = "icon", test = "true", store = true },
+      { hidden = true, test = "active" }
+    },
+    automaticrequired = true,
+    progressType = "static"
+  },
+  ["Cooldown Progress (Spell)"] = {
+    type = "spell",
+    events = function(trigger)
+      if trigger.use_showlossofcontrol then
+        return { events = {
+          "LOSS_OF_CONTROL_UPDATE", "LOSS_OF_CONTROL_ADDED",
+          "LOSS_OF_CONTROL_EX_UPDATE", "LOSS_OF_CONTROL_EX_ADDED"
+        } }
       end
-      if spellName == nil then return {} end
+      return {}
+    end,
+    loadInternalEventFunc = function(trigger)
+      local spellName = TrackedSpell(trigger)
+      if not spellName then return {} end
       local events = {
         "SPELL_COOLDOWN_CHANGED:" .. spellName,
         "COOLDOWN_REMAINING_CHECK:" .. spellName,
@@ -3944,23 +4643,13 @@ Private.event_prototypes = {
     force_events = "SPELL_COOLDOWN_FORCE",
     name = L["Cooldown/Charges/Count"],
     loadFunc = function(trigger)
-      local spellName = type(trigger.spellName) ~= "table" and trigger.spellName or 0;
-      if not trigger.use_exact_spellName then
-        spellName = type(spellName) == "number" and GetSpellInfo(spellName) or spellName;
-      end
-      WeakAuras.WatchSpellCooldown(spellName, trigger.use_matchedRune)
+      WatchTriggerSpell(trigger)
       if (trigger.use_showgcd) then
         WeakAuras.WatchGCD();
       end
     end,
     init = function(trigger)
-      local spellName = type(trigger.spellName) ~= "table" and trigger.spellName or 0
-      if not trigger.use_exact_spellName then
-        spellName = type(spellName) == "number" and GetSpellInfo(spellName) or spellName;
-      end
-      if (type(spellName) == "string") then
-        spellName = "[[" .. spellName .. "]]";
-      end
+      local spellName = SpellArgument(trigger)
       local ret = {}
 
       local showOnCheck = "false";
@@ -3984,24 +4673,34 @@ Private.event_prototypes = {
         local showgcd = %s;
         local ignoreSpellKnown = %s;
         local track = %q
-        local effectiveSpellId = spellname
+        local effectiveSpellId = Private.ExecEnv.GetEffectiveSpellId(spellname, %s)
+        local showLossOfControl = %s
         local name, _, icon = GetSpellInfo(effectiveSpellId)
         local startTime, duration, gcdCooldown, readyTime, paused = WeakAuras.GetSpellCooldown(effectiveSpellId, ignoreRuneCD, showgcd, ignoreSpellKnown, track)
         local charges, maxCharges, spellCount, chargeGainTime, chargeLostTime = WeakAuras.GetSpellCharges(effectiveSpellId, ignoreSpellKnown)
-        local stacks = spellCount and spellCount > 0 and spellCount or nil;
+        local stacks = charges or (spellCount and spellCount > 0 and spellCount or nil)
+        if showLossOfControl and type(effectiveSpellId) == "number" and startTime and duration and not paused then
+          local locStart, locDuration = GetSpellLossOfControlCooldown(effectiveSpellId)
+          if locStart and locDuration and locDuration > 0 and locStart + locDuration > startTime + duration then
+            startTime, duration, gcdCooldown, readyTime = locStart, locDuration, false, nil
+            Private.ExecEnv.ScheduleScan(locStart + locDuration, "COOLDOWN_REMAINING_CHECK:" .. spellname)
+          end
+        end
         if (charges == nil) then
           -- Use fake charges for spells that use GetSpellCooldown
           charges = (duration == 0 or gcdCooldown) and 1 or 0;
         end
         local genericShowOn = %s
         local expirationTime = startTime and duration and startTime + duration
-        state.spellname = spellname;
+        state.spellname = effectiveSpellId;
       ]=]):format(
         spellName,
         (trigger.use_matchedRune and "true" or "false"),
         (trigger.use_showgcd and "true" or "false"),
         (trigger.use_ignoreSpellKnown and "true" or "false"),
         track,
+        tostring(not trigger.use_ignoreoverride),
+        tostring(not not trigger.use_showlossofcontrol),
         showOnCheck
       ))
 
@@ -4115,6 +4814,14 @@ Private.event_prototypes = {
               text = text .. L["Show GCD"]
             end
 
+            if trigger.use_ignoreoverride then
+              if text ~= "" then text = text .. "; " end
+              text = text .. L["Ignore Spell Override"]
+            end
+            if trigger.use_showlossofcontrol then
+              if text ~= "" then text = text .. "; " end
+              text = text .. L["Show Loss of Control"]
+            end
             if trigger.use_matchedRune then
               if text ~= "" then text = text .. "; " end
               text = text ..L["Ignore Rune CDs"]
@@ -4152,6 +4859,14 @@ Private.event_prototypes = {
       {
         name = "showgcd",
         display = L["Show Global Cooldown"],
+        type = "toggle",
+        test = "true",
+        collapse = "extra Cooldown Progress (Spell)"
+      },
+      IgnoreOverrideOption("extra Cooldown Progress (Spell)"),
+      {
+        name = "showlossofcontrol",
+        display = L["Show Loss of Control"],
         type = "toggle",
         test = "true",
         collapse = "extra Cooldown Progress (Spell)"
@@ -4287,7 +5002,7 @@ Private.event_prototypes = {
         end,
         conditionEvents = AddTargetConditionEvents({
           "SPELL_UPDATE_USABLE",
-          "UNIT_MANA:player", "UNIT_RAGE:player", "UNIT_FOCUS:player", "UNIT_ENERGY:player", "UNIT_RUNIC_POWER:player"
+          "UNIT_POWER:player"
         }),
       },
       {
@@ -4302,7 +5017,7 @@ Private.event_prototypes = {
         end,
         conditionEvents = AddTargetConditionEvents({
           "SPELL_UPDATE_USABLE",
-          "UNIT_MANA:player", "UNIT_RAGE:player", "UNIT_FOCUS:player", "UNIT_ENERGY:player", "UNIT_RUNIC_POWER:player"
+          "UNIT_POWER:player"
         }),
       },
       {
@@ -4345,37 +5060,14 @@ Private.event_prototypes = {
   ["Cooldown Ready (Spell)"] = {
     type = "spell",
     events = {},
-    loadInternalEventFunc = function(trigger, untrigger)
-      local spellName = type(trigger.spellName) ~= "table" and trigger.spellName or 0
-      if not trigger.use_exact_spellName then
-        spellName = type(spellName) == "number" and GetSpellInfo(spellName) or spellName;
-      end
-      if spellName == nil then return {} end
+    loadInternalEventFunc = function(trigger)
+      local spellName = TrackedSpell(trigger)
+      if not spellName then return {} end
       return { "SPELL_COOLDOWN_READY:" .. spellName }
     end,
     name = L["Cooldown Ready Event"],
-    loadFunc = function(trigger)
-      local spellName = type(trigger.spellName) ~= "table" and trigger.spellName or 0
-      if not trigger.use_exact_spellName then
-        spellName = type(spellName) == "number" and GetSpellInfo(spellName) or spellName;
-      end
-      WeakAuras.WatchSpellCooldown(spellName, false)
-    end,
-    init = function(trigger)
-      local spellName = type(trigger.spellName) ~= "table" and trigger.spellName or 0
-      if not trigger.use_exact_spellName then
-        spellName = type(spellName) == "number" and GetSpellInfo(spellName) or spellName;
-      end
-      if (type(spellName) == "string") then
-        spellName = "[[" .. spellName .. "]]";
-      end
-
-      local ret = [=[
-        local triggerSpellName = %s
-        local name, _, icon = GetSpellInfo(triggerSpellName)
-      ]=]
-      return ret:format(spellName)
-    end,
+    loadFunc = WatchTriggerSpell,
+    init = SpellEventInit,
     GetNameAndIcon = GetNameAndIconForSpellName,
     statesParameter = "one",
     args = {
@@ -4387,6 +5079,13 @@ Private.event_prototypes = {
         init = "arg",
         showExactOption = true,
         test = "true"
+      },
+      IgnoreOverrideOption(),
+      {
+        name = "eventSpellId",
+        init = "arg",
+        hidden = true,
+        test = "not eventSpellId or eventSpellId == effectiveSpellId"
       },
       {
         name = "name",
@@ -4412,36 +5111,14 @@ Private.event_prototypes = {
   ["Charges Changed"] = {
     type = "spell",
     events = {},
-    loadInternalEventFunc = function(trigger, untrigger)
-      local spellName = type(trigger.spellName) ~= "table" and trigger.spellName or 0
-      if not trigger.use_exact_spellName then
-        spellName = type(spellName) == "number" and GetSpellInfo(spellName) or spellName;
-      end
-      if spellName == nil then return {} end
+    loadInternalEventFunc = function(trigger)
+      local spellName = TrackedSpell(trigger)
+      if not spellName then return {} end
       return { "SPELL_CHARGES_CHANGED:" .. spellName }
     end,
     name = L["Charges Changed Event"],
-    loadFunc = function(trigger)
-      local spellName = type(trigger.spellName) ~= "table" and trigger.spellName or 0
-      if not trigger.use_exact_spellName then
-        spellName = type(spellName) == "number" and GetSpellInfo(spellName) or spellName;
-      end
-      WeakAuras.WatchSpellCooldown(spellName);
-    end,
-    init = function(trigger)
-      local spellName = type(trigger.spellName) ~= "table" and trigger.spellName or 0
-      if not trigger.use_exact_spellName then
-        spellName = type(spellName) == "number" and GetSpellInfo(spellName) or spellName;
-      end
-      if (type(spellName) == "string") then
-        spellName = "[[" .. spellName .. "]]";
-      end
-      local ret = [=[
-        local triggerSpellName = %s
-        local name, _, icon = GetSpellInfo(triggerSpellName)
-      ]=]
-      return ret:format(spellName)
-    end,
+    loadFunc = WatchTriggerSpell,
+    init = SpellEventInit,
     statesParameter = "one",
     GetNameAndIcon = GetNameAndIconForSpellName,
     args = {
@@ -4476,6 +5153,13 @@ Private.event_prototypes = {
         init = "arg",
         store = true,
         conditionType = "number"
+      },
+      IgnoreOverrideOption(),
+      {
+        name = "eventSpellId",
+        init = "arg",
+        hidden = true,
+        test = "not eventSpellId or eventSpellId == effectiveSpellId"
       },
       {
         name = "name",
@@ -5269,64 +5953,43 @@ Private.event_prototypes = {
         "ACTIONBAR_UPDATE_USABLE",
         "PLAYER_TARGET_CHANGED",
       }
-      local unit_events
       if UnitPowerType("player") == 6 then
         tinsert(events, "RUNE_POWER_UPDATE")
         tinsert(events, "RUNE_TYPE_UPDATE")
-        unit_events = {}
       end
       return {
         ["events"] = events,
-        ["unit_events"] = unit_events or {
-          ["player"] = {
-          "UNIT_ENERGY",
-          "UNIT_MANA",
-          "UNIT_RAGE"
-          }
-        }
+        ["unit_events"] = {player = {"UNIT_POWER"}}
       }
     end,
     loadInternalEventFunc = function(trigger)
-      local spellName = type(trigger.spellName) ~= "table" and trigger.spellName or 0
-      if tonumber(spellName) then
-        spellName = GetSpellInfo(tonumber(spellName))
-      end
-      if spellName == nil then return {} end
+      local spellName = TrackedSpell(trigger)
+      if not spellName then return {} end
       return { "SPELL_COOLDOWN_CHANGED:" .. spellName }
     end,
     force_events = "SPELL_UPDATE_USABLE",
     name = L["Spell Usable"],
     statesParameter = "one",
-    loadFunc = function(trigger)
-      local spellName = type(trigger.spellName) ~= "table" and trigger.spellName or 0
-      if tonumber(spellName) then
-        spellName = GetSpellInfo(tonumber(spellName))
-      end
-      WeakAuras.WatchSpellCooldown(spellName, false);
-    end,
+    loadFunc = WatchTriggerSpell,
     init = function(trigger)
-      local spellName = type(trigger.spellName) ~= "table" and trigger.spellName or 0
-      if tonumber(spellName) then
-        spellName = GetSpellInfo(tonumber(spellName)) or ""
-      end
       local ret = [=[
-        local spellName = %s
-        local effectiveSpellId = spellName
+        local effectiveSpellId = Private.ExecEnv.GetEffectiveSpellId(%s, %s)
         local name, _, icon = GetSpellInfo(effectiveSpellId)
+        local spellName = name or ""
       ]=]
 
       if trigger.use_ignoreSpellCooldown then
-        ret = ret .. [=[local active = IsUsableSpell(spellName or "")]=]
+        ret = ret .. [=[local active = IsUsableSpell(spellName)]=]
       else
         ret = ret .. [=[
         local startTime, duration, gcdCooldown, readyTime, paused = WeakAuras.GetSpellCooldown(effectiveSpellId)
         local charges, maxCharges, spellCount, chargeGainTime, chargeLostTime = WeakAuras.GetSpellCharges(effectiveSpellId)
-        local stacks = spellCount and spellCount > 0 and spellCount or nil
+        local stacks = charges or (spellCount and spellCount > 0 and spellCount or nil)
         if (charges == nil) then
           charges = (duration == 0 or gcdCooldown) and 1 or 0;
         end
-        local ready = (startTime == 0 and not paused) or charges > 0
-        local active = IsUsableSpell(spellName or "") and ready
+        local ready = not paused and (startTime == 0 or charges > 0)
+        local active = IsUsableSpell(spellName) and ready
         ]=]
       end
       if(trigger.use_targetRequired) then
@@ -5336,11 +5999,7 @@ Private.event_prototypes = {
         ret = ret.."active = not active\n";
       end
 
-      if (type(spellName) == "string") then
-        spellName = string.format("%q", spellName)
-      end
-
-      return ret:format(spellName)
+      return ret:format(SpellArgument(trigger), tostring(not trigger.use_ignoreoverride))
     end,
     GetNameAndIcon = GetNameAndIconForSpellName,
     args = {
@@ -5355,6 +6014,7 @@ Private.event_prototypes = {
       },
       -- This parameter uses the IsSpellInRange API function, but it does not check spell range at all
       -- IsSpellInRange returns nil for invalid targets, 0 for out of range, 1 for in range (0 and 1 are both "positive" values)
+      IgnoreOverrideOption(),
       {
         name = "targetRequired",
         display = L["Require Valid Target"],
@@ -5468,7 +6128,7 @@ Private.event_prototypes = {
   ["Talent Known"] = {
     type = "unit",
     events = {
-      ["events"] = {"PLAYER_TALENT_UPDATE", "SPELL_UPDATE_USABLE"}
+      ["events"] = {"PLAYER_TALENT_UPDATE", "PLAYER_TALENT_UPDATE_EX", "SPELL_UPDATE_USABLE"}
     },
     force_events = "PLAYER_TALENT_UPDATE",
     name = L["Talent Known"],
@@ -5525,7 +6185,7 @@ Private.event_prototypes = {
         type = "multiselect",
         values = function()
           local class = select(2, UnitClass("player"));
-          return Private.talentInfo[class]
+          return Private.GetTalentInfoForClass(class)
         end,
         multiUseControlWhenFalse = true,
         multiAll = true,
@@ -5556,7 +6216,7 @@ Private.event_prototypes = {
   },
   ["Class/Spec"] = {
     type = "unit",
-    events = {},
+    events = {events = {"PLAYER_SPECIALIZATION_CHANGED", "PLAYER_TALENT_UPDATE_EX"}},
     internal_events = {"UNIT_SPEC_CHANGED_player", "WA_DELAYED_PLAYER_ENTERING_WORLD"},
     force_events = "UNIT_SPEC_CHANGED_player",
     name = L["Class and Specialization"],
@@ -5589,6 +6249,64 @@ Private.event_prototypes = {
         init = "specName",
         store = "true",
         test = "true"
+      },
+    },
+    automaticrequired = true,
+    statesParameter = "one",
+    progressType = "none"
+  },
+  ["Loot Specialization"] = {
+    type = "unit",
+    events = { events = {"PLAYER_LOOT_SPEC_UPDATED", "PLAYER_SPECIALIZATION_CHANGED", "PLAYER_TALENT_UPDATE_EX"} },
+    internal_events = {"UNIT_SPEC_CHANGED_player", "WA_DELAYED_PLAYER_ENTERING_WORLD"},
+    force_events = "PLAYER_LOOT_SPEC_UPDATED",
+    name = L["Loot Specialization"],
+    init = function()
+      return [[
+        local lootSpecId, lootRole = GetLootSpecialization()
+        local currentSpecId = Private.ExecEnv.GetSpecialization()
+        if not lootSpecId or lootSpecId == 0 then
+          lootSpecId = currentSpecId
+        elseif lootSpecId == 103 and lootRole == "TANK" then
+          lootSpecId = 104
+        end
+        if not lootSpecId then return false end
+        local _, lootSpecName, _, lootSpecIcon = Private.ExecEnv.GetSpecializationInfo(lootSpecId)
+      ]]
+    end,
+    args = {
+      {
+        name = "lootSpecId",
+        display = L["Loot Specialization Id"],
+        type = "multiselect",
+        values = "spec_types_all",
+        conditionType = "select",
+        store = true,
+        sorted = true,
+        sortOrder = Private.specs_sorted,
+      },
+      {
+        name = "name",
+        display = L["Loot Specialization Name"],
+        init = "lootSpecName",
+        hidden = true,
+        store = true,
+        test = "true",
+      },
+      {
+        name = "isCurrentSpec",
+        display = L["Is Current Specialization"],
+        init = "lootSpecId == currentSpecId",
+        type = "tristate",
+        conditionType = "bool",
+        store = true,
+      },
+      {
+        hidden = true,
+        name = "icon",
+        init = "lootSpecIcon",
+        store = true,
+        test = "true",
       },
     },
     automaticrequired = true,
@@ -6198,6 +6916,8 @@ Private.event_prototypes = {
       ["events"] = {
         "CHAT_MSG_BATTLEGROUND",
         "CHAT_MSG_BATTLEGROUND_LEADER",
+        "CHAT_MSG_INSTANCE_CHAT",
+        "CHAT_MSG_INSTANCE_CHAT_LEADER",
         "CHAT_MSG_BG_SYSTEM_ALLIANCE",
         "CHAT_MSG_BG_SYSTEM_HORDE",
         "CHAT_MSG_BG_SYSTEM_NEUTRAL",
@@ -6444,12 +7164,6 @@ Private.event_prototypes = {
     },
     name = WeakAuras.newFeatureString..L["Entering/Leaving Encounter"],
     args = {
-      {
-        name = "note",
-        type = "description",
-        display = "",
-        text = constants.encounterDBMDesc
-      },
       {
         name = "eventtype",
         required = true,
@@ -6756,13 +7470,10 @@ Private.event_prototypes = {
         local itemId = tonumber(triggerItemName) or (itemLink and tonumber(itemLink:match("item:(%%d+)")))
         local icon = GetItemIcon(triggerItemName) or ""
         local itemSlot = %s
+        local equipped = WeakAuras.CheckForItemEquipped(itemSlot and itemId or triggerItemName, itemSlot)
       ]]
 
-      ret = ret ..[[
-        local equipped = WeakAuras.CheckForItemEquipped(triggerItemName, itemSlot)
-      ]]
-
-      return ret:format(trigger.use_inverse and "true" or "false", itemName, trigger.use_itemSlot and trigger.itemSlot or "nil");
+      return ret:format(trigger.use_inverse and "true" or "false", itemName, EquipmentSlotArgument(trigger))
     end,
     GetNameAndIcon = function(trigger)
       local name = GetItemInfo(trigger.itemName or 0)
@@ -6840,14 +7551,24 @@ Private.event_prototypes = {
     internal_events = { "WA_DELAYED_PLAYER_ENTERING_WORLD", },
     force_events = "UNIT_INVENTORY_CHANGED",
     name = L["Item Type Equipped"],
+    init = function(trigger)
+      return ("local itemSlot = %s\n"):format(EquipmentSlotArgument(trigger))
+    end,
     args = {
+      {
+        name = "itemSlot",
+        display = L["Equipment Slot"],
+        type = "select",
+        values = "item_slot_types",
+        test = "true"
+      },
       {
         name = "itemTypeName",
         display = L["Item Type"],
         type = "multiselect",
         values = "item_weapon_types",
         required = true,
-        test = "Private.ExecEnv.IsEquippedItemType(%s)",
+        test = "Private.ExecEnv.IsEquippedItemType(%s, itemSlot)",
         multiNoSingle = true
       },
     },
@@ -7100,7 +7821,7 @@ Private.event_prototypes = {
         type = "string",
         multiline = true,
         store = true,
-        init = "tostring(tonumber(string.sub(UnitGUID(unit) or '', 8, 12), 16) or '')",
+        init = "Private.ExecEnv.NpcId(UnitGUID(unit))",
         conditionType = "string",
         preamble = "local npcIdChecker = Private.ExecEnv.ParseStringCheck(%q)",
         test = "npcIdChecker:Check(npcId)",
@@ -7148,22 +7869,129 @@ Private.event_prototypes = {
   ["Crowd Controlled"] = {
     type = "unit",
     events = {
-      ["events"] = {"PLAYER_CONTROL_LOST", "PLAYER_CONTROL_GAINED"},
-      ["unit_events"] = {
-        ["player"] = {"UNIT_AURA"}
-      }
+      events = {
+        "PLAYER_CONTROL_LOST", "PLAYER_CONTROL_GAINED", "PLAYER_ENTERING_WORLD",
+        "LOSS_OF_CONTROL_ADDED", "LOSS_OF_CONTROL_UPDATE", "LOSS_OF_CONTROL_EX_ADDED", "LOSS_OF_CONTROL_EX_UPDATE"
+      },
+      unit_events = { player = { "UNIT_AURA" } },
     },
-    force_events = "UNIT_AURA",
+    force_events = "LOSS_OF_CONTROL_UPDATE",
     name = L["Crowd Controlled"],
+    statesParameter = "one",
+    init = function(trigger)
+      local kind = trigger.use_controlType and trigger.controlType or nil
+      local school = kind == "SCHOOL_INTERRUPT" and trigger.use_interruptSchool and tonumber(trigger.interruptSchool)
+      local legacy = not kind and trigger.use_controlled ~= nil
+      return ([=[
+        local controlled, locType, lockoutSchool, name, spellId, spellName, icon, duration, expirationTime =
+          Private.ExecEnv.GetControlInfo(%s, %s, %s)
+        local inverse = %s
+      ]=]):format(kind and ("%q"):format(kind) or "nil", school or "nil", tostring(legacy),
+        tostring(trigger.use_inverse and trigger.use_controlled == nil or false))
+    end,
     args = {
       {
         name = "controlled",
         display = L["Crowd Controlled"],
         type = "tristate",
-        init = "not HasFullControl()"
-      }
+      },
+      {
+        name = "controlType",
+        display = L["Specific Type"],
+        type = "select",
+        values = "loss_of_control_types",
+        conditionType = "select",
+        test = "true",
+        default = "STUN",
+        init = "locType",
+        store = true,
+      },
+      {
+        name = "interruptSchool",
+        display = L["Interrupt School"],
+        type = "select",
+        values = "main_spell_schools",
+        conditionType = "select",
+        default = 1,
+        test = "true",
+        enable = function(trigger) return trigger.use_controlType and trigger.controlType == "SCHOOL_INTERRUPT" end,
+        init = "lockoutSchool",
+        store = true,
+      },
+      {
+        name = "inverse",
+        display = L["Inverse"],
+        type = "toggle",
+        enable = function(trigger) return trigger.use_controlled == nil end,
+        test = "true",
+      },
+      {
+        name = "name",
+        display = L["Name"],
+        hidden = true,
+        conditionType = "string",
+        store = true,
+        test = "true",
+      },
+      {
+        name = "spellName",
+        display = L["Spell Name"],
+        hidden = true,
+        conditionType = "string",
+        store = true,
+        test = "true",
+      },
+      {
+        name = "spellId",
+        display = L["Spell Id"],
+        hidden = true,
+        conditionType = "number",
+        operator_types = "only_equal",
+        store = true,
+        test = "true",
+        noProgressSource = true
+      },
+      {
+        name = "lockoutSchool",
+        display = L["Interrupted School Text"],
+        hidden = true,
+        init = "lockoutSchool and lockoutSchool > 0 and GetSchoolString(lockoutSchool) or nil",
+        store = true,
+        test = "true",
+      },
+      {
+        name = "icon",
+        hidden = true,
+        store = true,
+        test = "true",
+      },
+      {
+        name = "duration",
+        hidden = true,
+        store = true,
+        test = "true",
+      },
+      {
+        name = "expirationTime",
+        hidden = true,
+        store = true,
+        test = "true",
+      },
+      {
+        name = "progressType",
+        hidden = true,
+        init = "'timed'",
+        store = true,
+        test = "true",
+      },
+      {
+        hidden = true,
+        enable = function(trigger) return trigger.use_controlled == nil end,
+        test = "inverse ~= controlled",
+      },
     },
     automaticrequired = true,
+    progressType = "timed",
   },
   ["Cast"] = {
     type = "unit",
@@ -7401,7 +8229,7 @@ Private.event_prototypes = {
         type = "string",
         multiline = true,
         store = true,
-        init = "tostring(tonumber(string.sub(UnitGUID(unit) or '', 8, 12), 16) or '')",
+        init = "Private.ExecEnv.NpcId(UnitGUID(unit))",
         conditionType = "string",
         preamble = "local npcIdChecker = Private.ExecEnv.ParseStringCheck(%q)",
         test = "npcIdChecker:Check(npcId)",
@@ -7618,8 +8446,8 @@ Private.event_prototypes = {
       },
       {
         name = "onUpdateUnitTarget",
-        display = WeakAuras.newFeatureString .. Private.SetOptionTextDisabled(L["Advanced Caster's Target Check"], WeakAuras.IsAwesomeEnabled()),
-        desc = Private.AddCompatibilityNote(L["Check nameplate's target every 0.2s"], WeakAuras.IsAwesomeEnabled(), L["|cFFff0000Note:|r This option requires Awesome WotLK and is kept only for compatibility.\nIt has no effect without Awesome WotLK."]),
+        display = WeakAuras.newFeatureString .. L["Advanced Caster's Target Check"],
+        desc = L["Check nameplate's target every 0.2s"],
         type = "toggle",
         test = "true",
         enable = function(trigger)
@@ -7689,21 +8517,24 @@ Private.event_prototypes = {
     events = {
       ["events"] = {
         "COMBAT_RATING_UPDATE",
-        "PLAYER_TARGET_CHANGED"
+        "MASTERY_UPDATE",
+        "PLAYER_DAMAGE_DONE_MODS",
+        "PLAYER_TARGET_CHANGED",
+        "SPELL_POWER_CHANGED"
       },
       ["unit_events"] = {
-        ["player"] = {"UNIT_STATS", "UNIT_ATTACK_POWER", "UNIT_ATTACK_SPEED", "UNIT_AURA", "PLAYER_DAMAGE_DONE_MODS", "UNIT_RESISTANCES", "UNIT_DEFENSE"}
+        ["player"] = {"UNIT_STATS", "UNIT_ATTACK_POWER", "UNIT_RANGED_ATTACK_POWER", "UNIT_ATTACK_SPEED", "UNIT_SPELL_HASTE", "UNIT_AURA", "UNIT_RESISTANCES", "UNIT_DEFENSE", "UNIT_LEVEL", "UNIT_MAXHEALTH"}
       }
     },
     internal_events = function(trigger, untrigger)
       local events = { "WA_DELAYED_PLAYER_ENTERING_WORLD" }
-      if trigger.use_moveSpeed then
+      if trigger.use_moveSpeed or trigger.use_runspeedpercent then
         tinsert(events, "PLAYER_MOVE_SPEED_UPDATE")
       end
       return events
     end,
     loadFunc = function(trigger)
-      if trigger.use_moveSpeed then
+      if trigger.use_moveSpeed or trigger.use_runspeedpercent then
         WeakAuras.WatchForPlayerMoving()
       end
     end,
@@ -7856,6 +8687,32 @@ Private.event_prototypes = {
         formatter = "Number",
       },
       {
+        name = "meleehastepercent",
+        display = L["Melee Haste (%)"],
+        type = "number",
+        init = "GetMeleeHaste()",
+        store = true,
+        conditionType = "number",
+        multiEntry = {
+          operator = "and",
+          limit = 2
+        },
+        formatter = "Number",
+      },
+      {
+        name = "spellhastepercent",
+        display = SPELL_HASTE .. " (%)",
+        type = "number",
+        init = "UnitSpellHaste('player')",
+        store = true,
+        conditionType = "number",
+        multiEntry = {
+          operator = "and",
+          limit = 2
+        },
+        formatter = "Number",
+      },
+      {
         name = "expertiserating",
         display = L["Expertise Rating"],
         type = "number",
@@ -7941,6 +8798,31 @@ Private.event_prototypes = {
         },
         formatter = "Number",
       },
+      {
+        name = "masteryrating",
+        display = L["Mastery Rating"],
+        type = "number",
+        init = "GetCombatRating(CR_MASTERY)",
+        store = true,
+        conditionType = "number",
+        multiEntry = {
+          operator = "and",
+          limit = 2
+        },
+      },
+      {
+        name = "masterypercent",
+        display = L["Mastery (%)"],
+        type = "number",
+        init = "GetMasteryEffect()",
+        store = true,
+        conditionType = "number",
+        multiEntry = {
+          operator = "and",
+          limit = 2
+        },
+        formatter = "Number",
+      },
             {
         name = "attackpower",
         display = L["Attack Power"],
@@ -7981,6 +8863,18 @@ Private.event_prototypes = {
         type = "header",
         name = "resistanceHeader",
         display = L["Resistances"],
+      },
+      {
+        name = "resistanceholy",
+        display = L["Holy Resistance"],
+        type = "number",
+        init = "select(2, UnitResistance('player', 1))",
+        store = true,
+        conditionType = "number",
+        multiEntry = {
+          operator = "and",
+          limit = 2
+        },
       },
       {
         name = "resistancefire",
@@ -8059,6 +8953,19 @@ Private.event_prototypes = {
         display = L["Current Movement Speed (%)"],
         type = "number",
         init = "GetUnitSpeed('player') / 7 * 100",
+        store = true,
+        conditionType = "number",
+        multiEntry = {
+          operator = "and",
+          limit = 2
+        },
+        formatter = "Number",
+      },
+      {
+        name = "runspeedpercent",
+        display = L["Run Speed (%)"],
+        type = "number",
+        init = "select(2, GetUnitSpeed('player')) / 7 * 100",
         store = true,
         conditionType = "number",
         multiEntry = {
@@ -8230,10 +9137,9 @@ Private.event_prototypes = {
         tinsert(pet_unit_events, "UNIT_HEALTH")
       end
       if trigger.use_ingroup ~= nil then
-        tinsert(events, "PARTY_MEMBERS_CHANGED")
-        tinsert(events, "RAID_ROSTER_UPDATE")
+        tinsert(events, "GROUP_ROSTER_UPDATE")
       end
-      if trigger.use_instance_difficulty ~= nil
+      if trigger.use_instance_type ~= nil or trigger.use_instance_difficulty ~= nil
          or trigger.use_instance_size ~= nil
       then
         tinsert(events, "PLAYER_DIFFICULTY_CHANGED")
@@ -8254,7 +9160,7 @@ Private.event_prototypes = {
         tinsert(events, "PLAYER_MOVING_UPDATE");
       end
 
-      if trigger.use_instance_difficulty ~= nil
+      if trigger.use_instance_type ~= nil or trigger.use_instance_difficulty ~= nil
           or trigger.use_instance_size ~= nil
           or trigger.use_pvpflagged ~= nil
       then
@@ -8365,6 +9271,14 @@ Private.event_prototypes = {
         values = "difficulty_types",
         init = "WeakAuras.InstanceDifficulty()"
       },
+      {
+        name = "instance_type",
+        display = L["Instance Type"].." "..L["|cffff0000deprecated|r"],
+        desc = constants.instanceFilterDeprecated,
+        type = "multiselect",
+        values = "instance_difficulty_types",
+        init = "WeakAuras.InstanceTypeRaw()",
+      },
     },
     automaticrequired = true,
     progressType = "none"
@@ -8398,12 +9312,12 @@ Private.event_prototypes = {
       if (trigger.use_inverse) then
         table.insert(ret, ([[
           local usePet = %s;
-          local active = %s and IsSpellKnown(spellName, usePet) or false
+          local active = %s and WeakAuras.IsSpellKnown(spellName, usePet) or false
         ]]):format(trigger.use_petspell and "true" or "false", spellCheck))
       else
         table.insert(ret, ([[
           local usePet = %s;
-          local active = %s and IsSpellKnown(spellName, usePet)
+          local active = %s and WeakAuras.IsSpellKnown(spellName, usePet)
         ]]):format(trigger.use_petspell and "true" or "false", spellCheck))
       end
       return table.concat(ret)
@@ -8739,37 +9653,18 @@ Private.event_prototypes = {
     type = "unit",
     progressType = "static",
     events = {
-      ["events"] = {
-        "CURRENCY_DISPLAY_UPDATE",
-      }
+      events = { "CURRENCY_DISPLAY_UPDATE", "CHAT_MSG_CURRENCY", "CURRENCY_WEEK_LIMIT_UPDATE" }
     },
-    force_events = "CURRENCY_DISPLAY_UPDATE",
-    name = WeakAuras.newFeatureString..L["Currency"],
+    internal_events = { "WA_DELAYED_PLAYER_ENTERING_WORLD" },
+    force_events = "WA_DELAYED_PLAYER_ENTERING_WORLD",
+    name = L["Currency"],
     init = function(trigger)
-      if type(trigger.value) ~= "string" then trigger.value = "" end
-      if type(trigger.value_operator) ~= "string" then trigger.value_operator = "" end
-      local ret = [=[
-        local currencyID = %d
-        local quantity, totalEarned, icon
-        if currencyID == 43308 then
-          quantity, totalEarned = GetHonorCurrency()
-          icon = UnitFactionGroup("player") == "Alliance" and
-            "Interface/Icons/inv_misc_tournaments_symbol_human" or
-            "Interface/Icons/Achievement_PVP_H_16"
-        elseif currencyID == 43307 then
-          quantity, totalEarned = GetArenaCurrency()
-          icon = "Interface/PVPFrame/PVP-ArenaPoints-Icon"
-        end
-        local name = GetItemInfo(currencyID)
-        local currencyInfo = {
-          name = name or "Unknown Currency",
-          quantity = quantity or GetItemCount(currencyID) or 0,
-          icon = icon or GetItemIcon(currencyID) or "Interface/Icons/INV_Misc_QuestionMark",
-          totalEarned = totalEarned or Private.ExecEnv.GetTotalCountCurrencies(currencyID) or 0,
-          discovered = ((Private.ExecEnv.GetDiscoveredCurrencies() or {})[currencyID]) and true or false
-        }
-      ]=]
-      return ret:format(tonumber(trigger.currencyId) or 0)
+      if trigger.value_operator == "" then trigger.value_operator = nil end
+      local id = tonumber(trigger.currencyId) or 0
+      return ([=[
+        local currencyId = %d
+        local currencyInfo = Private.ExecEnv.GetCurrencyInfoByID(currencyId)
+      ]=]):format(currencyIDByItem[id] or id)
     end,
     statesParameter = "one",
     args = {
@@ -8812,6 +9707,90 @@ Private.event_prototypes = {
         display = L["Quantity"],
         store = true,
         conditionType = "number",
+        progressTotal = "total",
+      },
+      {
+        name = "total",
+        init = "currencyInfo.maxQuantity",
+        type = "number",
+        hidden = true,
+        store = true,
+        test = "true",
+      },
+      {
+        name = "maxQuantity",
+        init = "currencyInfo.maxQuantity",
+        type = "number",
+        display = L["Max Quantity"],
+        store = true,
+        conditionType = "number",
+      },
+      {
+        name = "quantityEarnedThisWeek",
+        init = "currencyInfo.quantityEarnedThisWeek",
+        type = "number",
+        display = L["Quantity earned this week"],
+        progressTotal = "maxWeeklyQuantity",
+        store = true,
+        conditionType = "number",
+      },
+      {
+        name = "maxWeeklyQuantity",
+        init = "currencyInfo.maxWeeklyQuantity",
+        type = "number",
+        display = L["Weekly Maximum"],
+        store = true,
+        conditionType = "number",
+      },
+      {
+        name = "quantityEarnedToday",
+        init = "currencyInfo.quantityEarnedToday",
+        type = "number",
+        display = L["Quantity earned today"],
+        store = true,
+        conditionType = "number",
+        progressTotal = "maxDailyQuantity",
+      },
+      {
+        name = "maxDailyQuantity",
+        init = "currencyInfo.maxDailyQuantity",
+        type = "number",
+        display = L["Daily Maximum"],
+        store = true,
+        conditionType = "number",
+      },
+      {
+        name = "capped",
+        init = "currencyInfo.capped",
+        type = "tristate",
+        display = L["Capped"],
+        store = true,
+        conditionType = "bool",
+      },
+      {
+        name = "weeklyCapped",
+        init = "currencyInfo.weeklyCapped",
+        type = "tristate",
+        display = L["Capped at Weekly Max"],
+        store = true,
+        conditionType = "bool",
+      },
+      {
+        name = "dailyCapped",
+        init = "currencyInfo.dailyCapped",
+        type = "tristate",
+        display = L["Capped at Daily Max"],
+        store = true,
+        conditionType = "bool",
+      },
+      {
+        name = "quality",
+        init = "currencyInfo.quality",
+        type = "number",
+        display = L["Quality Id"],
+        hidden = true,
+        test = "true",
+        store = true
       },
       {
         name = "totalEarned",
@@ -8854,16 +9833,11 @@ Private.event_prototypes = {
       },
     },
     GetNameAndIcon = function(trigger)
-      local id = trigger.currencyId or 0
-      local name = GetItemInfo(id)
-      local icon = GetItemIcon(id)
-      if id == 43308 then
-        icon = UnitFactionGroup("player") == "Alliance" and
-          "Interface/Icons/inv_misc_tournaments_symbol_human" or
-          "Interface/Icons/Achievement_PVP_H_16"
-      elseif id == 43307 then
-        icon = "Interface/PVPFrame/PVP-ArenaPoints-Icon"
+      local id = tonumber(trigger.currencyId) or 0
+      if id == 29434 then
+        return GetItemInfo(id), GetItemIcon(id)
       end
+      local name, _, icon = GetCurrencyInfo(currencyIDByItem[id] or id)
       return name, icon
     end,
     automaticrequired = true
@@ -8875,17 +9849,17 @@ Private.event_prototypes = {
         "ZONE_CHANGED",
         "ZONE_CHANGED_INDOORS",
         "ZONE_CHANGED_NEW_AREA",
-        "PLAYER_DIFFICULTY_CHANGED",
-        "WA_DELAYED_PLAYER_ENTERING_WORLD"
+        "PLAYER_DIFFICULTY_CHANGED"
       }
     },
-    internal_events = {"INSTANCE_LOCATION_CHECK"},
+    internal_events = {"INSTANCE_LOCATION_CHECK", "WA_DELAYED_PLAYER_ENTERING_WORLD"},
     force_events = "INSTANCE_LOCATION_CHECK",
     name = WeakAuras.newFeatureString..L["Location"],
     init = function(trigger)
       local ret = [=[
         local uiMapId = GetCurrentMapAreaID()
-        local instanceName, instanceType, difficultyID = GetInstanceInfo()
+        local instance, _, _, _, _, _, _, instanceId = GetInstanceInfo()
+        instanceId = IsInInstance() and instanceId or nil
         local minimapZoneText = GetMinimapZoneText()
         local zoneText = GetZoneText()
       ]=]
@@ -8896,19 +9870,17 @@ Private.event_prototypes = {
       {
         name = "zoneIds",
         display = L["Player Location ID(s)"],
-        desc = function()
-          return ("\n|cffffd200%s|r%s: %d\n\n%s"):format(L["Current Zone"] .. "\n", GetRealZoneText(), GetCurrentMapAreaID(), L["Supports multiple entries, separated by commas. Prefix with '-' for negation."])
-        end,
+        desc = GetLocationDescription,
         type = "string",
         multiline = true,
         preamble = "local zoneChecker = Private.ExecEnv.ParseZoneCheck(%q)",
-        test = "zoneChecker:Check(uiMapId)",
+        test = "zoneChecker:Check(uiMapId, instanceId)",
         conditionType = "string",
         conditionPreamble = function(input)
           return Private.ExecEnv.ParseZoneCheck(input)
         end,
         conditionTest = function(state, needle, op, preamble)
-          return preamble:Check(state.zoneId)
+          return state and preamble:Check(state.zoneId, state.instanceId)
         end,
         operator_types = "none",
       },
@@ -8954,10 +9926,18 @@ Private.event_prototypes = {
         display = L["Instance Info"],
       },
       {
+        name = "instanceId",
+        display = L["Instance ID"],
+        init = "instanceId",
+        store = true,
+        hidden = true,
+        test = "true",
+      },
+      {
         name = "instance",
         display = L["Instance Name"],
         test = "true",
-        hidden = "true",
+        hidden = true,
         store = true,
       },
       {
@@ -8976,6 +9956,15 @@ Private.event_prototypes = {
         type = "multiselect",
         values = "difficulty_types",
         init = "WeakAuras.InstanceDifficulty()",
+        conditionType = "select",
+        store = true,
+      },
+      {
+        name = "instanceType",
+        display = L["Instance Type"],
+        type = "multiselect",
+        values = "instance_difficulty_types",
+        init = "WeakAuras.InstanceTypeRaw()",
         conditionType = "select",
         store = true,
       },

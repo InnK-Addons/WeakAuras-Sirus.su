@@ -4,8 +4,6 @@ local AddonName = ...
 ---@class Private
 local Private = select(2, ...)
 
--- local FrameDeltaLerp = Private.FrameDeltaLerp
-
 -- This is a more or less 1:1 copy of SmoothStatusBarMixin except that it
 -- doesn't clamp the targetValue in ProcessSmoothStatusBars, because that's incorrect for us
 local g_updatingBars = {};
@@ -23,9 +21,9 @@ end
 local smoothFrame = CreateFrame("Frame")
 smoothFrame:Hide()
 
-local function ProcessSmoothStatusBars(self, elapsed)
+local function ProcessSmoothStatusBars(self)
   for bar, targetValue in pairs(g_updatingBars) do
-    local newValue = FrameDeltaLerp(bar:GetValue(), targetValue, 0.25, elapsed);
+    local newValue = FrameDeltaLerp(bar:GetValue(), targetValue, 0.25);
 
     if IsCloseEnough(bar, newValue, targetValue) then
       g_updatingBars[bar] = nil;

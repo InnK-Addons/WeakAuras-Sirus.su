@@ -325,8 +325,8 @@ local methods = {
 	end,
 
 	["CreateButton"] = function(self)
-		local num = AceGUI:GetNextWidgetNum("TreeGroupButton")
-		local button = CreateFrame("Button", ("AceGUI30TreeButton%d"):format(num), self.treeframe, "OptionsListButtonTemplate")
+		local button = CreateFrame("Button", nil, self.treeframe)
+		WeakAuras.XMLTemplates["OptionsListButtonTemplate"](button, true)
 		button.obj = self
 
 		local icon = button:CreateTexture(nil, "OVERLAY")

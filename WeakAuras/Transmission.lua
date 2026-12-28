@@ -143,6 +143,15 @@ function CompressDisplay(data, version)
   return copiedData;
 end
 
+local function WhisperName(characterName)
+  -- Reborn may report different realm suffixes in chat and UnitFullName.
+  local name, realm = strsplit("-", characterName, 2)
+  if realm and realm == GetRealmName():gsub("[%s%-]", "") then
+    return name
+  end
+  return Ambiguate(characterName, "none")
+end
+
 local function filterFunc(_, event, msg, player, l, cs, t, flag, channelId, ...)
   if flag == "GM" or flag == "DEV" or (event == "CHAT_MSG_CHANNEL" and type(channelId) == "number" and channelId > 0) then
     return
@@ -167,21 +176,24 @@ local function filterFunc(_, event, msg, player, l, cs, t, flag, channelId, ...)
     end
   until(done)
   if anyLinkFound then
-    if event == "CHAT_MSG_WHISPER" and not UnitInRaid(player) and not UnitInParty(player) then -- XXX: Need a guild check
+    local trimmedPlayer = event == "CHAT_MSG_WHISPER" and WhisperName(player)
+    if event == "CHAT_MSG_WHISPER" and not UnitInRaid(trimmedPlayer) and not UnitInParty(trimmedPlayer) and not UnitIsInMyGuild(trimmedPlayer) then
       local _, num = BNGetNumFriends()
-      for i=1, num do
+      for i = 1, num do
         local toon = BNGetNumFriendToons(i)
-        for j=1, toon do
-          local _, rName, rGame = BNGetFriendToonInfo(i, j)
-          if rName == player and rGame == "WoW" then
-            return false, newMsg, player, l, cs, t, flag, channelId, ...; -- Player is a real id friend, allow it
+        for j = 1, toon do
+          local _, rName, rGame, realm = BNGetFriendToonInfo(i, j)
+          if rName and realm and realm ~= "" then
+            rName = WhisperName(rName .. "-" .. realm:gsub("[%s%-]", ""))
+          end
+          if rName == trimmedPlayer and rGame == "WoW" then
+            return false, newMsg, player, l, cs, t, flag, channelId, ...
           end
         end
       end
       return true -- Filter strangers
-    else
-      return false, newMsg, player, l, cs, t, flag, channelId, ...;
     end
+    return false, newMsg, player, l, cs, t, flag, channelId, ...;
   end
 end
 
@@ -198,6 +210,8 @@ ChatFrame_AddMessageEventFilter("CHAT_MSG_WHISPER", filterFunc)
 ChatFrame_AddMessageEventFilter("CHAT_MSG_WHISPER_INFORM", filterFunc)
 ChatFrame_AddMessageEventFilter("CHAT_MSG_BN_WHISPER", filterFunc)
 ChatFrame_AddMessageEventFilter("CHAT_MSG_BN_WHISPER_INFORM", filterFunc)
+ChatFrame_AddMessageEventFilter("CHAT_MSG_INSTANCE_CHAT", filterFunc)
+ChatFrame_AddMessageEventFilter("CHAT_MSG_INSTANCE_CHAT_LEADER", filterFunc)
 ChatFrame_AddMessageEventFilter("CHAT_MSG_BATTLEGROUND", filterFunc)
 ChatFrame_AddMessageEventFilter("CHAT_MSG_BATTLEGROUND_LEADER", filterFunc)
 
@@ -469,26 +483,52 @@ function ShowTooltip(lines)
   ItemRefTooltip:Show()
 end
 
+-- One confirmation window at a time. Never replace a pending import in combat.
 local delayedImport = CreateFrame("Frame")
+local importQueue = {}
+local reviewing
 
-local function ImportNow(data, children, target, linkedAuras, sender, callbackFunc)
+function Private.ProcessPendingImports()
+  if reviewing or not importQueue[1] or not WeakAuras.IsLoginFinished() then return end
   if InCombatLockdown() then
-    WeakAuras.prettyPrint(L["Importing will start after combat ends."])
-
     delayedImport:RegisterEvent("PLAYER_REGEN_ENABLED")
-    delayedImport:SetScript("OnEvent", function()
-      delayedImport:UnregisterEvent("PLAYER_REGEN_ENABLED")
-      ImportNow(data, children, target, linkedAuras, sender, callbackFunc)
-    end)
     return
   end
-
-  if Private.LoadOptions() then
-    if not WeakAuras.IsOptionsOpen() then
-      WeakAuras.OpenOptions()
+  delayedImport:UnregisterEvent("PLAYER_REGEN_ENABLED")
+  local request = table.remove(importQueue, 1)
+  reviewing = request
+  local function finished(success, id)
+    if reviewing ~= request then return end
+    reviewing = nil
+    if importQueue[1] then
+      -- Let Close finish the last selection before the next preview is built.
+      C_Timer.After(0, Private.ProcessPendingImports)
     end
-    Private.OpenUpdate(data, children, target, linkedAuras, sender, callbackFunc)
+    if request.callback then request.callback(success, id) end
   end
+
+  local function preview()
+    if not Private.LoadOptions() then return false end
+    if not WeakAuras.IsOptionsOpen() then WeakAuras.OpenOptions() end
+    if not WeakAuras.IsOptionsOpen() or not Private.OpenUpdate then return false end
+    Private.OpenUpdate(request.data, request.children, request.target, request.linkedAuras, request.sender, finished)
+    return true
+  end
+  local ok, opened = xpcall(preview, geterrorhandler())
+  if not ok or not opened then finished(false) end
+end
+
+delayedImport:SetScript("OnEvent", Private.ProcessPendingImports)
+
+local function ImportNow(data, children, target, linkedAuras, sender, callbackFunc)
+  if InCombatLockdown() and not importQueue[1] then
+    WeakAuras.prettyPrint(L["Importing will start after combat ends."])
+  end
+  tinsert(importQueue, {
+    data = data, children = children, target = target, linkedAuras = linkedAuras,
+    sender = sender, callback = callbackFunc,
+  })
+  Private.ProcessPendingImports()
 end
 
 function WeakAuras.Import(inData, target, callbackFunc, linkedAuras)
@@ -564,6 +604,7 @@ end
 
 local safeSenders = {}
 function RequestDisplay(characterName, displayName)
+  characterName = WhisperName(characterName)
   safeSenders[characterName] = true
   local version = nil
   local transmit = {
@@ -595,6 +636,7 @@ function TransmitDisplay(id, characterName, version)
 end
 
 local function HandleProgressComm(prefix, message, distribution, sender)
+  sender = WhisperName(sender)
   if tooltipLoading and ItemRefTooltip:IsVisible() and safeSenders[sender] then
     receivedData = true;
     local done, total, displayName = strsplit(" ", message, 3)
@@ -622,6 +664,7 @@ local function HandleProgressComm(prefix, message, distribution, sender)
 end
 
 local function HandleComm(prefix, message, distribution, sender)
+  sender = WhisperName(sender)
   local linkValidityDuration = 60 * 5
   local safeSender = safeSenders[sender]
   local validLink = false

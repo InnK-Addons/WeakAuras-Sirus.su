@@ -49,19 +49,8 @@ local properties = {
 }
 
 local function PreShow(self)
-  local data = self.data
-  -- self:SetKeepModelOnHide(true)
   self:Show()
-
-  -- Adjust model
-  local modelId = data.model_fileId
-  if modelId then
-    WeakAuras.SetModel(self, nil, modelId)
-  end
-
-  -- self:ClearTransform()
-  self:SetPosition(data.model_x, data.model_y, data.model_z);
-  self:SetFacing(rad(data.rotation))
+  Private.UpdateModel(self, self.data)
   self:SetAlpha(self.region.alpha)
 end
 
@@ -71,12 +60,12 @@ local function CreateModel()
   return model
 end
 
--- Keep the two model apis separate
 local pool = CreateObjectPool(CreateModel)
 
 local function AcquireModel(region, data)
   local model = pool:Acquire()
   model.data = data
+  model.region = region
   Private.barmodels[model] = true
 
   local anchor
@@ -106,26 +95,17 @@ local function AcquireModel(region, data)
   model:SetPoint("BOTTOMRIGHT", anchor ,"BOTTOMRIGHT", extra_width/2, -extra_height/2)
 
   model:SetParent(region)
-  -- model:SetKeepModelOnHide(true)
-  model:Show()
-
-  -- Adjust model
-  local modelId = data.model_fileId
-  if modelId then
-    WeakAuras.SetModel(model, nil, modelId)
-  end
-
-  -- model:ClearTransform()
-  model:SetPosition(data.model_x, data.model_y, data.model_z);
-  model:SetFacing(rad(data.rotation))
+  model:PreShow()
   return model
 end
 
 local function ReleaseModel(model)
-  -- model:SetKeepModelOnHide(false)
-  model:Hide()
-  pool:Release(model)
   Private.barmodels[model] = nil
+  model:Hide()
+  model:ClearModel()
+  model:ClearAllPoints()
+  model.data, model.region = nil, nil
+  pool:Release(model)
 end
 
 local funcs = {
@@ -147,8 +127,6 @@ local funcs = {
     if effectiveVisible then
       if not self.model then
         self.model = AcquireModel(self, self.data)
-        self.model:SetAlpha(self.alpha)
-        self.model.region = self
       end
     else
       if self.model then
@@ -194,6 +172,7 @@ local function onAcquire(subRegion)
 end
 
 local function onRelease(subRegion)
+  subRegion:PreHide()
   subRegion:Hide()
 end
 

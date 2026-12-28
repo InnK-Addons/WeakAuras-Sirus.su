@@ -4,6 +4,37 @@ end
 
 local L = WeakAuras.L
 
+L["Affliction"] = "Колдовство"
+L["Arcane"] = "Тайная магия"
+L["Arms"] = "Оружие"
+L["Assassination"] = "Ликвидация"
+L["Balance"] = "Баланс"
+L["Beast Mastery"] = "Повелитель зверей"
+L["Capped at Daily Max"] = "Достигнут дневной лимит"
+L["Combat"] = "Бой"
+L["Daily Maximum"] = "Дневной лимит"
+L["Demonology"] = "Демонология"
+L["Destruction"] = "Разрушение"
+L["Discipline"] = "Послушание"
+L["ElementalShaman"] = "Стихии"
+L["Enhancement"] = "Совершенствование"
+L["Feral Combat"] = "Сила зверя"
+L["Fire"] = "Огонь"
+L["Fury"] = "Неистовство"
+L["Holy"] = "Свет"
+L["Marksmanship"] = "Стрельба"
+L["Prefix instance IDs with 'i'."] = "Перед ID подземелья добавьте i. Например, i777 или -i777."
+L["Protection"] = "Защита"
+L["Quantity earned today"] = "Получено сегодня"
+L["Ranged Attack Power"] = "Сила атаки дальнего боя"
+L["Requires syncing the specialization via LibGroupTalents."] = "Требуется синхронизация специализации через LibGroupTalents."
+L["Restoration"] = "Исцеление"
+L["Retribution"] = "Воздаяние"
+L["Shadow"] = "Тьма"
+L["Subtlety"] = "Скрытность"
+L["Survival"] = "Выживание"
+L["Weekly Maximum"] = "Недельный лимит"
+
 -- WeakAuras
 L[ [=[ Filter formats: 'Name', 'Name-Realm', '-Realm'. 
 
@@ -686,7 +717,7 @@ L["Glow"] = "Свечение"
 L["Glow External Element"] = "Свечение внешнего элемента"
 L["Gluth"] = "Глут"
 --[[Translation missing --]]
-L["Glyph"] = "Glyph"
+L["Glyph"] = "Символ"
 L["Gold"] = "Золото"
 L["Golemagg the Incinerator"] = "Големагг Испепелитель"
 L["Gothik the Harvester"] = "Готик Жнец"
@@ -812,7 +843,8 @@ L["Increases by one per stage or intermission."] = "Увеличивается �
 L["Information"] = "Сообщение"
 L["Inherited"] = "Наследуемый атрибут"
 L["Instakill"] = "Моментальное убийство"
-L["Install the addons BugSack and BugGrabber for detailed error logs."] = "Установите аддоны BugSack и BugGrabber для получения подробных записей об ошибках."
+L["Open Bugsworth with /bugs or right-click the error icon."] = "Чтобы открыть Bugsworth, введите /bugs или нажмите правой кнопкой на значок ошибки."
+L["For detailed error logs, enable Bugsworth or BugSack with BugGrabber."] = "Для подробного журнала ошибок включите Bugsworth или связку BugSack и BugGrabber."
 L["Instance"] = "Подземелье"
 L["Instance Difficulty"] = "Сложность подземелья"
 L["Instance Id"] = "ID подземелья"
@@ -1494,7 +1526,7 @@ L["Stacks Function (fallback state)"] = "Функция стаков (резер
 L["Stage"] = "Фаза"
 L["Stage Counter"] = "Счетчик фаз"
 --[[Translation missing --]]
-L["Stagger"] = "Stagger"
+L["Stagger"] = "Пошатывание"
 L["Stagger (%)"] = "Пошатывание (%)"
 L["Stagger against Target (%)"] = "Пошатывание против текущей цели (%)"
 L["Stagger Scale"] = [=[Масштаб пошатывания

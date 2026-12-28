@@ -96,7 +96,7 @@ local minHeight = 240
 
 
 function OptionsPrivate.CreateFrame()
-  CreateFrame("Frame", "WeakAuras_DropDownMenu", nil, "UIDropDownMenuTemplate")
+  CreateFrame("Frame", "WeakAuras_DropDownMenu", nil, "L_UIDropDownMenuTemplate")
   local frame
   local db = OptionsPrivate.savedVars.db
   local odb = OptionsPrivate.savedVars.odb
@@ -150,6 +150,7 @@ function OptionsPrivate.CreateFrame()
   frame:Hide()
 
   frame:SetScript("OnHide", function()
+    frame.pendingPick = nil
     local suspended = OptionsPrivate.Private.PauseAllDynamicGroups()
 
     OptionsPrivate.Private.ClearFakeStates()
@@ -514,14 +515,14 @@ function OptionsPrivate.CreateFrame()
   discordButton:SetFrameLevel(tipFrame:GetFrameLevel() + 1)
   discordButton:SetPoint("LEFT", tipFrame, "LEFT")
 
-  local documentationButton = addFooter(L["Documentation"], [[Interface\AddOns\WeakAuras\Media\Textures\GitHub.tga]], "https://github.com/NoM0Re/WeakAuras-WotLK/wiki",
+  local documentationButton = addFooter(L["Documentation"], [[Interface\AddOns\WeakAuras\Media\Textures\GitHub.tga]], "https://github.com/NoM0Re/WeakAuras-MoP/wiki",
             L["Check out our wiki for a large collection of examples and snippets."], nil, nil, nil, 420)
   documentationButton:SetParent(tipFrame)
   documentationButton:SetFrameLevel(tipFrame:GetFrameLevel() + 1)
   documentationButton:SetPoint("LEFT", discordButton, "RIGHT", footerSpacing, 0)
 
-  local thanksButton = addFooter(L["Thanks"], [[Interface\AddOns\WeakAuras\Media\Textures\waheart.tga]],
-                                 "https://www.patreon.com/WeakAuras", thanksList, thanksListCJ, thanksListK, nil, 800)
+  local thanksButton = addFooter(L["Thanks"], [[Interface\AddOns\WeakAuras\Media\Textures\boosty.tga]],
+                                 "https://boosty.to/accidev", thanksList, thanksListCJ, thanksListK, nil, 800)
   thanksButton:SetParent(tipFrame)
   thanksButton:SetFrameLevel(tipFrame:GetFrameLevel() + 1)
   thanksButton:SetPoint("LEFT", documentationButton, "RIGHT", footerSpacing, 0)
@@ -542,22 +543,13 @@ function OptionsPrivate.CreateFrame()
     changelogButton:SetPoint("LEFT", thanksButton, "RIGHT", footerSpacing, 0)
   end
 
-  local awesomeWotlkButton
-  if not WeakAuras.IsAwesomeEnabled() then
-    awesomeWotlkButton = addFooter("Awesome WotLK", [[Interface\AddOns\WeakAuras\Media\Textures\GitHub.tga]], "https://github.com/NoM0Re/WeakAuras-WotLK/wiki/awesome_wotlk",
-                                    L["Unlock nameplate anchoring & units and Text-to-speech in WeakAuras with the Awesome WotLK client patch."], nil, nil, nil, 670)
-    awesomeWotlkButton:SetParent(tipFrame)
-    awesomeWotlkButton:SetFrameLevel(tipFrame:GetFrameLevel() + 1)
-    awesomeWotlkButton:SetPoint("LEFT", changelogButton or thanksButton, "RIGHT", footerSpacing, 0)
-  end
-
-  local reportbugButton = addFooter(L["Found a Bug?"], [[Interface\AddOns\WeakAuras\Media\Textures\bug_report.tga]], "https://github.com/NoM0Re/WeakAuras-WotLK/issues",
+  local reportbugButton = addFooter(L["Found a Bug?"], [[Interface\AddOns\WeakAuras\Media\Textures\bug_report.tga]], "https://github.com/InnK-Addons/WeakAuras-Sirus.su/issues",
             L["Report bugs on our issue tracker."], nil, nil, true)
   reportbugButton:SetParent(tipFrame)
   reportbugButton:SetFrameLevel(tipFrame:GetFrameLevel() + 1)
   reportbugButton:SetPoint("RIGHT", tipFrame, "RIGHT")
 
-  local wagoButton = addFooter(L["Find Auras"], [[Interface\AddOns\WeakAuras\Media\Textures\wago.tga]], "https://wago.io/search/imports/wow/all?q=3.3.5",
+  local wagoButton = addFooter(L["Find Auras"], [[Interface\AddOns\WeakAuras\Media\Textures\wago.tga]], "https://wago.io/search/imports/wow/all?q=5.4.8",
             L["Browse Wago, the largest collection of auras."], nil, nil, true)
   wagoButton:SetParent(tipFrame)
   wagoButton:SetFrameLevel(tipFrame:GetFrameLevel() + 1)
@@ -570,39 +562,16 @@ function OptionsPrivate.CreateFrame()
     companionButton:SetParent(tipFrame)
     companionButton:SetFrameLevel(tipFrame:GetFrameLevel() + 1)
     companionButton:SetPoint("RIGHT", wagoButton, "LEFT", -footerSpacing, 0)
-  end
-
-  local function UpdateFooterLayout()
-    -- Only hide the Awesome WotLK button when all footer buttons are available
-    if not (awesomeWotlkButton and discordButton
-            and documentationButton and thanksButton
-            and changelogButton and reportbugButton
-            and wagoButton and companionButton) then
-      return
-    end
-
-    local leftWidth = discordButton:GetWidth() + documentationButton:GetWidth() + thanksButton:GetWidth() + footerSpacing * 2
-    leftWidth = leftWidth + changelogButton:GetWidth() + footerSpacing
-    leftWidth = leftWidth + awesomeWotlkButton:GetWidth() + footerSpacing
-
-    local rightWidth = reportbugButton:GetWidth() + wagoButton:GetWidth() + companionButton:GetWidth() + footerSpacing * 2
-    if leftWidth >= tipFrame:GetWidth() - rightWidth then
-      awesomeWotlkButton:Hide()
-    else
-      awesomeWotlkButton:Show()
-    end
+    companionButton:Hide() -- Reborn does not use the Wago Companion.
   end
 
   frame.ShowTip = function(self)
     self.tipFrame:Show()
     self.buttonsContainer.frame:SetPoint("BOTTOMLEFT", self, "BOTTOMLEFT", 17, 30)
     self.container.frame:SetPoint("BOTTOMRIGHT", self, "BOTTOMRIGHT", -17, 28)
-    self.tipFrame:SetScript("OnSizeChanged", UpdateFooterLayout)
-    UpdateFooterLayout()
   end
 
   frame.HideTip = function(self)
-    self.tipFrame:SetScript("OnSizeChanged", nil)
     self.tipFrame:Hide()
     self.buttonsContainer.frame:SetPoint("BOTTOMLEFT", frame, "BOTTOMLEFT", 17, 12)
     self.container.frame:SetPoint("BOTTOMRIGHT", frame, "BOTTOMRIGHT", -17, 10)
@@ -706,7 +675,7 @@ function OptionsPrivate.CreateFrame()
     -- Buttons behave in a strange way if they are disabled inside of the OnClick handler
     -- where the pushed texture refuses to vanish until the button is enabled & user clicks it again
     -- so, just disable the button after next frame draw, so it's imperceptible to the user but we're not in the OnClick handler
-    OptionsPrivate.Private.C_Timer.After(0, function()
+    C_Timer.After(0, function()
       self.undo:SetDisabled(OptionsPrivate.Private.TimeMachine:DescribePrevious() == nil)
       self.redo:SetDisabled(OptionsPrivate.Private.TimeMachine:DescribeNext() == nil)
     end)
@@ -1443,7 +1412,8 @@ function OptionsPrivate.CreateFrame()
     containerScroll:SetLayout("flow")
     border:AddChild(containerScroll)
 
-    if GetAddOnInfo("WeakAurasTemplates") ~= "MISSING" then
+    local _, _, _, templatesEnabled, _, templatesReason = GetAddOnInfo("WeakAurasTemplates")
+    if templatesEnabled and templatesReason ~= "MISSING" then
       local simpleLabel = AceGUI:Create("Label")
       simpleLabel:SetFont(STANDARD_TEXT_FONT, 24, "OUTLINE")
       simpleLabel:SetColor(NORMAL_FONT_COLOR.r, NORMAL_FONT_COLOR.g, NORMAL_FONT_COLOR.b)
@@ -1568,6 +1538,28 @@ function OptionsPrivate.CreateFrame()
     containerScroll:AddChild(importButton)
   end
 
+  local function HasDisplayButtons(data, seen)
+    if not data or not displayButtons[data.id] or seen[data.id] then return false end
+    seen[data.id] = true
+    if data.controlledChildren then
+      for _, childId in ipairs(data.controlledChildren) do
+        if not HasDisplayButtons(WeakAuras.GetData(childId), seen) then return false end
+      end
+    end
+    return true
+  end
+
+  local function CanPickDisplay(data)
+    local seen = {}
+    if not HasDisplayButtons(data, seen) then return false end
+    while data.parent do
+      data = WeakAuras.GetData(data.parent)
+      if not data or not displayButtons[data.id] or seen[data.id] then return false end
+      seen[data.id] = true
+    end
+    return true
+  end
+
   local function ExpandParents(data)
     if data.parent then
       if not displayButtons[data.parent]:GetExpanded() then
@@ -1580,6 +1572,14 @@ function OptionsPrivate.CreateFrame()
 
   frame.PickDisplay = function(self, id, tab, noHide)
     local data = WeakAuras.GetData(id)
+
+    if not data then return false end
+    -- The first layout builds buttons in two coroutines. Only the latest request matters.
+    if self.buildingDisplayButtons then
+      self.pendingPick = {id = id, tab = tab, noHide = noHide}
+      return false
+    end
+    if not CanPickDisplay(data) then return false end
 
     -- Always expand even if already picked
     ExpandParents(data)
@@ -1596,8 +1596,8 @@ function OptionsPrivate.CreateFrame()
       end
     end
 
-    if self.pickedDisplay == id and (self.pickedDisplay == tab or tab == nil) then
-      return
+    if self.pickedDisplay == id and (self.selectedTab == tab or tab == nil) then
+      return true
     end
 
     local suspended = OptionsPrivate.Private.PauseAllDynamicGroups()
@@ -1628,6 +1628,7 @@ function OptionsPrivate.CreateFrame()
     displayButtons[data.id]:RecheckParentVisibility()
 
     OptionsPrivate.Private.ResumeAllDynamicGroups(suspended)
+    return true
   end
 
   frame.CenterOnPicked = function(self)
@@ -1647,6 +1648,7 @@ function OptionsPrivate.CreateFrame()
   end
 
   frame.PickDisplayMultiple = function(self, id)
+    if self.buildingDisplayButtons or not CanPickDisplay(WeakAuras.GetData(id)) then return end
     if not self.pickedDisplay then
       self:PickDisplay(id)
     else
@@ -1671,6 +1673,10 @@ function OptionsPrivate.CreateFrame()
   end
 
   frame.PickDisplayBatch = function(self, batchSelection)
+    if self.buildingDisplayButtons then return end
+    for _, id in ipairs(batchSelection) do
+      if not CanPickDisplay(WeakAuras.GetData(id)) then return end
+    end
     local alreadySelected = {}
     for child in OptionsPrivate.Private.TraverseAllChildren(tempGroup) do
       alreadySelected[child.id] = true

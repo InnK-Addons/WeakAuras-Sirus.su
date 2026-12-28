@@ -3,7 +3,7 @@ if not WeakAuras.IsLibsOK() then return end
 ---@class OptionsPrivate
 local OptionsPrivate = select(2, ...)
 
-local Type, Version = "WeakAurasMultiLineEditBox", 40
+local Type, Version = "WeakAurasMultiLineEditBox", 41
 local AceGUI = LibStub and LibStub("AceGUI-3.0", true)
 if not AceGUI or (AceGUI:GetWidgetVersion(Type) or 0) >= Version then return end
 
@@ -315,7 +315,7 @@ local backdrop = {
 
 local function Constructor()
   local widgetNum = AceGUI:GetNextWidgetNum(Type)
-  local frame = CreateFrame("Frame", ("%s%Frame"):format(Type, widgetNum), UIParent)
+  local frame = CreateFrame("Frame", ("%s%dFrame"):format(Type, widgetNum), UIParent)
   frame:Hide()
 
   frame:SetScript("OnShow", OnFrameShow);

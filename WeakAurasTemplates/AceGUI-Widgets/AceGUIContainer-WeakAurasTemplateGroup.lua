@@ -1,5 +1,3 @@
-if not WeakAuras.IsSirusVersion() then return end
-
 --[[-----------------------------------------------------------------------------
 WeakAurasTemplateGroup Container
 Simple container that is used in the template selection

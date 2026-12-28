@@ -11,7 +11,7 @@ local WeakAuras = WeakAuras
 local L = WeakAuras.L
 
 -- Lua APIs
-local ipairs_reverse = OptionsPrivate.ipairs_reverse
+local ipairs_reverse = ipairs_reverse
 
 -- Scam Check
 local function notEmptyString(str)
@@ -253,7 +253,7 @@ local function DebugPrintDiff(diff, id, uid)
 end
 
 local function Diff(ours, theirs)
-  local ignored = OptionsPrivate.CreateFromMixins(
+  local ignored = CreateFromMixins(
     OptionsPrivate.Private.internal_fields,
     OptionsPrivate.Private.non_transmissable_fields
   )
@@ -815,7 +815,7 @@ local function BuildUidMap(data, children, type)
       local parent = self.map[uid].parent
       if parent then
         local parentChildren = self:GetChildren(parent)
-        local index = OptionsPrivate.tIndexOf(parentChildren, uid)
+        local index = tIndexOf(parentChildren, uid)
 
         if otherList.before then
           for _, otherUid in ipairs(otherList.before) do
@@ -1644,7 +1644,7 @@ local methods = {
           text:SetFontObject(GameFontNormal)
         end,
         OnAccept = function()
-          OptionsPrivate.Private.Threads:Add("import", coroutine.create(function()
+          OptionsPrivate.Private.Threads:AddOptions("import", coroutine.create(function()
             self:ImportImpl()
           end))
         end,
@@ -1652,7 +1652,7 @@ local methods = {
       StaticPopup_Show("WEAKAURAS_CONFIRM_IMPORT_HARDCORE")
       return
     end]]
-    OptionsPrivate.Private.Threads:Add("import", coroutine.create(function()
+    OptionsPrivate.Private.Threads:AddOptions("import", coroutine.create(function()
       self:ImportImpl()
     end))
   end,
@@ -1859,7 +1859,7 @@ local methods = {
       OptionsPrivate.ClearPicks()
       WeakAuras.PickDisplay(pendingPickData.id, pendingPickData.tabToShow)
     end
-    OptionsPrivate.Private.Threads:Add("history_update", coroutine.create(function()
+    OptionsPrivate.Private.Threads:AddOptions("history_update", coroutine.create(function()
       for _, copy in ipairs(copies) do
         OptionsPrivate.Private.SetHistory(copy.uid, copy.data, copy.source)
         coroutine.yield()
@@ -2180,9 +2180,9 @@ local methods = {
   Close = function(self, success, id)
     self.optionsWindow.window = "default";
     self.optionsWindow:UpdateFrameVisible()
-    if self.callbackFunc then
-      self.callbackFunc(success, id)
-    end
+    local callback = self.callbackFunc
+    self.callbackFunc = nil
+    if callback then callback(success, id) end
   end,
   AddBasicInformationWidgets = function(self, data, sender)
     local title = AceGUI:Create("Label")

@@ -57,10 +57,25 @@ do
 end
 
 local barOptions = DBM and type(DBM.ReleaseRevision) == "number" and (
-  DBM.ReleaseRevision >= 20220412000000 and DBT.Options or DBM.Bars.options
+  DBM.ReleaseRevision >= 20220412000000 and DBT and DBT.Options or DBM.Bars and DBM.Bars.options
 )
 
 -- DBM
+-- A paused bar keeps its remaining time even after the original deadline.
+local function GetTimer(self, text, operator, spellId, extendTimer, ...)
+  local now = GetTime()
+  local bestMatch, bestRemaining
+  for timerId, bar in pairs(self.bars) do
+    local remaining = bar.paused and bar.remaining or bar.expirationTime - now
+    if (not bar.expired or extendTimer > 0) and remaining + extendTimer > 0
+      and (not bestRemaining or remaining < bestRemaining)
+      and self:TimerMatches(timerId, text, operator, spellId, ...) then
+      bestMatch, bestRemaining = bar, remaining
+    end
+  end
+  return bestMatch
+end
+
 Private.ExecEnv.BossMods.DBM = {
   registeredEvents = {},
   bars = {},
@@ -86,11 +101,9 @@ Private.ExecEnv.BossMods.DBM = {
     state.dbmColor = bar.dbmColor
     state.extend = extendTimer
     state.isBarEnabled = bar.isBarEnabled
-    if extendTimer ~= 0 then
-      state.autoHide = true
-    end
+    state.autoHide = extendTimer ~= 0
     state.paused = bar.paused
-    state.remaining = bar.remaining
+    state.remaining = bar.remaining and bar.remaining + extendTimer
   end,
 
   TimerMatches = function(self, timerId, message, operator, spellId, counter, triggerId, dbmType, noCastBar, isBarEnabled, isPullTimer, isBreakTimer, isTimer)
@@ -157,7 +170,7 @@ Private.ExecEnv.BossMods.DBM = {
   end,
 
   GetStage = function()
-    if DBM then
+    if DBM and type(DBM.GetStage) == "function" then
       return DBM:GetStage()
     end
     return 0, 0
@@ -171,18 +184,7 @@ Private.ExecEnv.BossMods.DBM = {
     return self.bars[timerId]
   end,
 
-  GetTimer = function(self, message, operator, spellId, extendTimer, count, triggerId, dbmType, noCastBar, isBarEnabled, isPullTimer, isBreakTimer, isTimer)
-    local bestMatch
-    for timerId, bar in pairs(self.bars) do
-      if self:TimerMatches(timerId, message, operator, spellId, count, triggerId, dbmType, noCastBar, isBarEnabled, isPullTimer, isBreakTimer, isTimer)
-      and (bestMatch == nil or bar.expirationTime < bestMatch.expirationTime)
-      and bar.expirationTime + extendTimer > GetTime()
-      then
-        bestMatch = bar
-      end
-    end
-    return bestMatch
-  end,
+  GetTimer = GetTimer,
 
   GetTimerGeneric = function(self, message, operator, spellId, extendTimer, count, isBarEnabled, isPullTimer, isBreakTimer, isTimer)
     return self:GetTimer(message, operator, spellId, extendTimer, count, nil, nil, true, isBarEnabled, isPullTimer, isBreakTimer, isTimer)
@@ -193,7 +195,7 @@ Private.ExecEnv.BossMods.DBM = {
     self.nextExpire = nil
     for timerId, bar in pairs(self.bars) do
       if not bar.paused then
-        if bar.expirationTime < now then
+        if bar.expirationTime <= now then
           if bar.scheduledScanExpireAt == nil or bar.scheduledScanExpireAt <= GetTime() then
             self.bars[timerId] = nil
           else
@@ -232,10 +234,12 @@ Private.ExecEnv.BossMods.DBM = {
       end
     elseif event == "DBM_TimerBegin" or event == "DBM_TimerStart" then
       local timerId, msg, duration, icon, timerType, spellId, dbmType, _, _, _, _, _, timerCount, _, _, _, _, isBarEnabled = ...
+      duration = tonumber(duration)
+      if not timerId or not duration or duration < 0 or duration >= math.huge then return end
       local now = GetTime()
       local expirationTime = now + duration
-      self.bars[timerId] = self.bars[timerId] or {}
-      local bar = self.bars[timerId]
+      local bar = {}
+      self.bars[timerId] = bar
       bar.message = msg
       bar.expirationTime = expirationTime
       bar.duration = duration
@@ -246,14 +250,14 @@ Private.ExecEnv.BossMods.DBM = {
       elseif timerType == "pull" then
         spellId = -2
       end
-      bar.spellId = tostring(spellId)
+      bar.spellId = spellId and tostring(spellId)
       bar.count = timerCount and tostring(timerCount) or "0"
       bar.dbmType = dbmType
       bar.expired = nil
       bar.isBarEnabled = isBarEnabled
 
       local r, g, b = 0, 0, 0
-      if DBT.GetColorForType then
+      if DBT and type(DBT.GetColorForType) == "function" then
         r, g, b = DBT:GetColorForType(dbmType)
         r, g, b = r or 0, g or 0, b or 0
       else
@@ -297,8 +301,8 @@ Private.ExecEnv.BossMods.DBM = {
     elseif event == "DBM_TimerStop" then
       local timerId = ...
       local bar = self.bars[timerId]
-      if bar then
-        if bar.scheduledScanExpireAt == nil or bar.scheduledScanExpireAt <= GetTime() then
+      if bar and not bar.expired then
+        if bar.paused or bar.scheduledScanExpireAt == nil or bar.scheduledScanExpireAt <= GetTime() then
           self.bars[timerId] = nil
         end
         bar.expired = true
@@ -310,7 +314,7 @@ Private.ExecEnv.BossMods.DBM = {
     elseif event == "DBM_TimerPause" then
       local timerId = ...
       local bar = self.bars[timerId]
-      if bar then
+      if bar and not bar.paused and not bar.expired then
         bar.paused = true
         bar.remaining = bar.expirationTime - GetTime()
         Private.ScanEvents("DBM_TimerPause", timerId)
@@ -325,9 +329,10 @@ Private.ExecEnv.BossMods.DBM = {
     elseif event == "DBM_TimerResume" then
       local timerId = ...
       local bar = self.bars[timerId]
-      if bar then
+      if bar and bar.paused then
         bar.paused = nil
-        bar.expirationTime = GetTime() + (bar.remaining or 0)
+        bar.expirationTime = GetTime() + bar.remaining
+        bar.scheduledScanExpireAt = nil
         bar.remaining = nil
         Private.ScanEvents("DBM_TimerResume", timerId)
         if self.isGeneric then
@@ -344,20 +349,22 @@ Private.ExecEnv.BossMods.DBM = {
       end
     elseif event == "DBM_TimerUpdate" then
       local timerId, elapsed, duration = ...
+      local bar = self.bars[timerId]
+      elapsed, duration = tonumber(elapsed), tonumber(duration)
+      if not bar or not elapsed or not duration or duration < 0 or duration >= math.huge or math.abs(elapsed) >= math.huge then return end
       local now = GetTime()
       local expirationTime = now + duration - elapsed
-      local bar = self.bars[timerId]
-      if bar then
-        bar.duration = duration
-        bar.expirationTime = expirationTime
-        if self.nextExpire == nil then
-          self.recheckTimer = timer:ScheduleTimer(self.RecheckTimers, bar.expirationTime - now, self)
-          self.nextExpire = expirationTime
-        elseif self.nextExpire == nil or expirationTime < self.nextExpire then
+      bar.duration = duration
+      bar.expirationTime = expirationTime
+      bar.scheduledScanExpireAt = nil
+      if bar.paused then
+        bar.remaining = duration - elapsed
+      elseif not self.nextExpire or expirationTime < self.nextExpire then
+        if self.recheckTimer then
           timer:CancelTimer(self.recheckTimer)
-          self.recheckTimer = timer:ScheduleTimer(self.RecheckTimers, bar.expirationTime - now, self)
-          self.nextExpire = expirationTime
         end
+        self.recheckTimer = timer:ScheduleTimer(self.RecheckTimers, expirationTime - now, self)
+        self.nextExpire = expirationTime
       end
       Private.ScanEvents("DBM_TimerUpdate", timerId)
       if self.isGeneric then
@@ -385,7 +392,7 @@ Private.ExecEnv.BossMods.DBM = {
     if self.registeredEvents[event] then
       return
     end
-    if DBM then
+    if DBM and type(DBM.RegisterCallback) == "function" then
       DBM:RegisterCallback(event, function(...) self:EventCallback(...) end)
       self.registeredEvents[event] = true
     end
@@ -573,9 +580,16 @@ Private.event_prototypes["DBM Timer"] = {
         local state = states[cloneId]
         local counter = counter
 
-        function copyOrSchedule(bar, cloneId)
+        local function copyOrSchedule(bar, cloneId)
           local remainingTime
           local changed
+          if bar.expired and extendTimer <= 0 then
+            if states[cloneId] then
+              states[cloneId] = nil
+              return true
+            end
+            return
+          end
           if bar.paused then
             remainingTime = bar.remaining + extendTimer
           else
@@ -607,6 +621,9 @@ Private.event_prototypes["DBM Timer"] = {
             if remainingTime > 0 then
               Private.ExecEnv.BossMods.DBM:CopyBarToState(bar, states, cloneId, extendTimer)
               changed = true
+            elseif states[cloneId] then
+              states[cloneId] = nil
+              changed = true
             end
           end
           return changed
@@ -617,28 +634,26 @@ Private.event_prototypes["DBM Timer"] = {
           or event == "DBM_TimerPause"
           or event == "DBM_TimerResume"
           then
-            if Private.ExecEnv.BossMods.DBM:TimerMatches(timerId, triggerText, triggerTextOperator, triggerSpellId, counter, triggerId, triggerDbmType, isBarEnabled) then
+            if Private.ExecEnv.BossMods.DBM:TimerMatches(timerId, triggerText, triggerTextOperator, triggerSpellId, counter, triggerId, triggerDbmType, false, isBarEnabled) then
               local bar = Private.ExecEnv.BossMods.DBM:GetTimerById(timerId)
               if bar then
                 return copyOrSchedule(bar, cloneId)
               end
             end
           elseif event == "DBM_TimerStop" and state then
-            local bar_remainingTime = state.expirationTime - GetTime() + (state.extend or 0)
-            if state.extend == 0 or bar_remainingTime <= 0 then
+            if state.paused or (state.extend or 0) <= 0 or state.expirationTime <= GetTime() then
               states[cloneId] = nil
               return true
             end
           elseif event == "DBM_TimerUpdate" or event == "DBM_TimerUpdateIcon" then
             local changed
             for timerId, bar in pairs(Private.ExecEnv.BossMods.DBM:GetAllTimers()) do
-              if Private.ExecEnv.BossMods.DBM:TimerMatches(timerId, triggerText, triggerTextOperator, triggerSpellId, counter, triggerId, triggerDbmType, isBarEnabled) then
+              if Private.ExecEnv.BossMods.DBM:TimerMatches(timerId, triggerText, triggerTextOperator, triggerSpellId, counter, triggerId, triggerDbmType, false, isBarEnabled) then
                 changed = copyOrSchedule(bar, timerId) or changed
               else
                 local state = states[timerId]
                 if state then
-                  local bar_remainingTime = state.expirationTime - GetTime() + (state.extend or 0)
-                  if state.extend == 0 or bar_remainingTime <= 0 then
+                  if state.paused or (state.extend or 0) <= 0 or state.expirationTime <= GetTime() then
                     states[timerId] = nil
                     changed = true
                   end
@@ -653,33 +668,36 @@ Private.event_prototypes["DBM Timer"] = {
               changed = true
             end
             for timerId, bar in pairs(Private.ExecEnv.BossMods.DBM:GetAllTimers()) do
-              if Private.ExecEnv.BossMods.DBM:TimerMatches(timerId, triggerText, triggerTextOperator, triggerSpellId, counter, triggerId, triggerDbmType, isBarEnabled) then
+              if Private.ExecEnv.BossMods.DBM:TimerMatches(timerId, triggerText, triggerTextOperator, triggerSpellId, counter, triggerId, triggerDbmType, false, isBarEnabled) then
                 changed = copyOrSchedule(bar, timerId) or changed
               end
             end
             return changed
           end
         else
-          if event == "DBM_TimerStart" or event == "DBM_TimerUpdate" then
+          if event == "DBM_TimerStart" or event == "DBM_TimerUpdate" or event == "DBM_TimerResume" then
             if extendTimer ~= 0 then
-              if Private.ExecEnv.BossMods.DBM:TimerMatches(timerId, triggerText, triggerTextOperator, triggerSpellId, counter, triggerId, triggerDbmType, isBarEnabled) then
+              if Private.ExecEnv.BossMods.DBM:TimerMatches(timerId, triggerText, triggerTextOperator, triggerSpellId, counter, triggerId, triggerDbmType, false, isBarEnabled) then
                 local bar = Private.ExecEnv.BossMods.DBM:GetTimerById(timerId)
                 Private.ExecEnv.BossMods.DBM:ScheduleCheck(bar.expirationTime + extendTimer)
               end
             end
           end
-          local bar = Private.ExecEnv.BossMods.DBM:GetTimer(triggerText, triggerTextOperator, triggerSpellId, extendTimer, counter, triggerId, triggerDbmType, isBarEnabled)
+          local bar = Private.ExecEnv.BossMods.DBM:GetTimer(triggerText, triggerTextOperator, triggerSpellId, extendTimer, counter, triggerId, triggerDbmType, false, isBarEnabled)
           if bar then
             if extendTimer == 0
+              or triggerUseRemaining
               or not state
-              or (state and state.expirationTime > (bar.expirationTime + extendTimer))
+              or state.paused ~= bar.paused
+              or state.icon ~= bar.icon
+              or state.duration ~= bar.duration + extendTimer
+              or state.expirationTime ~= bar.expirationTime + extendTimer
             then
               return copyOrSchedule(bar, cloneId)
             end
           else
             if state then
-              local bar_remainingTime = state.expirationTime - GetTime() + (state.extend or 0)
-              if state.extend == 0 or bar_remainingTime <= 0 then
+              if state.paused or (state.extend or 0) <= 0 or state.expirationTime <= GetTime() then
                 states[cloneId] = nil
                 return true
               end
@@ -811,11 +829,9 @@ Private.ExecEnv.BossMods.BigWigs = {
     state.progressType = "timed"
     state.icon = bar.icon
     state.extend = extendTimer
-    if extendTimer ~= 0 then
-      state.autoHide = true
-    end
+    state.autoHide = extendTimer ~= 0
     state.paused = bar.paused
-    state.remaining = bar.remaining
+    state.remaining = bar.remaining and bar.remaining + extendTimer
     state.isCooldown = bar.isCooldown
     state.isBarEnabled = bar.isBarEnabled
   end,
@@ -888,18 +904,7 @@ Private.ExecEnv.BossMods.BigWigs = {
     return self.bars[timerId]
   end,
 
-  GetTimer = function(self, text, operator, spellId, extendTimer, counter, cast, cooldown, isBarEnabled, isPullTimer, isBreakTimer, isTimer)
-    local bestMatch
-    for timerId, bar in pairs(self.bars) do
-      if self:TimerMatches(timerId, text, operator, spellId, counter, cast, cooldown, isBarEnabled, isPullTimer, isBreakTimer, isTimer)
-      and (bestMatch == nil or bar.expirationTime < bestMatch.expirationTime)
-      and bar.expirationTime + extendTimer > GetTime()
-      then
-        bestMatch = bar
-      end
-    end
-    return bestMatch
-  end,
+  GetTimer = GetTimer,
 
   GetTimerGeneric = function(self, text, operator, spellId, extendTimer, counter, isBarEnabled, isPullTimer, isBreakTimer, isTimer)
     return self:GetTimer(text, operator, spellId, extendTimer, counter, false, nil, isBarEnabled, isPullTimer, isBreakTimer, isTimer)
@@ -910,7 +915,7 @@ Private.ExecEnv.BossMods.BigWigs = {
     self.nextExpire = nil
     for timerId, bar in pairs(self.bars) do
       if not bar.paused then
-        if bar.expirationTime < now then
+        if bar.expirationTime <= now then
           if bar.scheduledScanExpireAt == nil or bar.scheduledScanExpireAt <= GetTime() then
             self.bars[timerId] = nil
           else
@@ -945,7 +950,7 @@ Private.ExecEnv.BossMods.BigWigs = {
       Private.ScanEvents("BigWigs_Message", ...)
       if self.isGeneric then
         local _, spellId, text, _, icon = ...
-        local count = text and text:match("%((%d+)%)") or text:match("（(%d+)）") or "0"
+        local count = type(text) == "string" and (text:match("%((%d+)%)") or text:match("（(%d+)）")) or "0"
         Private.ScanEvents("BossMod_Announce", spellId, text, icon, count)
       end
     elseif event == "BigWigs_Timer"
@@ -981,13 +986,14 @@ Private.ExecEnv.BossMods.BigWigs = {
         isBarEnabled = true
         timerType = "pull"
       end
+      duration = tonumber(duration)
+      if type(text) ~= "string" or not duration or duration < 0 or duration >= math.huge then return end
       local now = GetTime()
       local expirationTime = now + duration
-
-      self.bars[text] = self.bars[text] or {}
-      local bar = self.bars[text]
+      local bar = {}
+      self.bars[text] = bar
       bar.addon = addon
-      bar.spellId = tostring(spellId)
+      bar.spellId = spellId and tostring(spellId)
       bar.name = text
       bar.text = text
       bar.duration = duration
@@ -996,10 +1002,12 @@ Private.ExecEnv.BossMods.BigWigs = {
       bar.isCooldown = isCooldown or false
       bar.expired = nil
       bar.timerType = timerType
-      local BWColorModule = BigWigs:GetPlugin("Colors")
-      bar.bwBarColor = BWColorModule:GetColorTable("barColor", addon, spellId)
-      bar.bwTextColor = BWColorModule:GetColorTable("barText", addon, spellId)
-      bar.bwBackgroundColor = BWColorModule:GetColorTable("barBackground", addon, spellId)
+      local colors = BigWigs and type(BigWigs.GetPlugin) == "function" and BigWigs:GetPlugin("Colors", true)
+      if colors and type(colors.GetColorTable) == "function" then
+        bar.bwBarColor = colors:GetColorTable("barColor", addon, spellId)
+        bar.bwTextColor = colors:GetColorTable("barText", addon, spellId)
+        bar.bwBackgroundColor = colors:GetColorTable("barBackground", addon, spellId)
+      end
       bar.count = count or 0
       bar.isBarEnabled = isBarEnabled
       bar.cast = event == "BigWigs_CastTimer"
@@ -1019,10 +1027,11 @@ Private.ExecEnv.BossMods.BigWigs = {
     elseif event == "BigWigs_StopBar" then
       local addon, text = ...
       local bar = self.bars[text]
-      if bar then
-        if bar.scheduledScanExpireAt == nil or bar.scheduledScanExpireAt <= GetTime() then
+      if bar and not bar.expired then
+        if bar.paused or bar.scheduledScanExpireAt == nil or bar.scheduledScanExpireAt <= GetTime() then
           self.bars[text] = nil
         end
+        bar.expired = true
         Private.ScanEvents("BigWigs_StopBar", text)
         if self.isGeneric then
           Private.ScanEvents("BossMod_TimerStop", text)
@@ -1031,7 +1040,7 @@ Private.ExecEnv.BossMods.BigWigs = {
     elseif event == "BigWigs_PauseBar" then
       local addon, text = ...
       local bar = self.bars[text]
-      if bar and not bar.paused then
+      if bar and not bar.paused and not bar.expired then
         bar.paused = true
         bar.remaining = bar.expirationTime - GetTime()
         Private.ScanEvents("BigWigs_PauseBar", text)
@@ -1048,7 +1057,8 @@ Private.ExecEnv.BossMods.BigWigs = {
       local bar = self.bars[text]
       if bar and bar.paused then
         bar.paused = nil
-        bar.expirationTime = GetTime() + (bar.remaining or 0)
+        bar.expirationTime = GetTime() + bar.remaining
+        bar.scheduledScanExpireAt = nil
         bar.remaining = nil
         Private.ScanEvents("BigWigs_ResumeBar", text)
         if self.isGeneric then
@@ -1056,6 +1066,7 @@ Private.ExecEnv.BossMods.BigWigs = {
         end
         if self.nextExpire == nil then
           self.recheckTimer = timer:ScheduleTimer(self.RecheckTimers, bar.expirationTime - GetTime(), self)
+          self.nextExpire = bar.expirationTime
         elseif bar.expirationTime < self.nextExpire then
           timer:CancelTimer(self.recheckTimer)
           self.recheckTimer = timer:ScheduleTimer(self.RecheckTimers, bar.expirationTime - GetTime(), self)
@@ -1096,15 +1107,15 @@ Private.ExecEnv.BossMods.BigWigs = {
     if self.registeredEvents[event] then
       return
     end
-    if BigWigsLoader then
+    if BigWigsLoader and type(BigWigsLoader.RegisterMessage) == "function" then
       BigWigsLoader.RegisterMessage(WeakAuras, event, function(...) self:EventCallback(...) end)
       self.registeredEvents[event] = true
       if event == "BigWigs_SetStage" then
         -- on init of BigWigs_SetStage callback, we want to fetch currentStage in case we are already in an encounter when this is run
-        if BigWigs and BigWigs.IterateBossModules then
+        if BigWigs and type(BigWigs.IterateBossModules) == "function" then
           local stage = 0
           for _, module in BigWigs:IterateBossModules() do
-            if module:IsEngaged() then
+            if type(module.IsEngaged) == "function" and type(module.GetStage) == "function" and module:IsEngaged() then
               stage = math.max(stage, module:GetStage() or 1)
             end
           end
@@ -1122,6 +1133,7 @@ Private.ExecEnv.BossMods.BigWigs = {
     self:RegisterCallback("BigWigs_StopBar")
     self:RegisterCallback("BigWigs_StopBars")
     self:RegisterCallback("BigWigs_OnBossDisable")
+    self:RegisterCallback("BigWigs_OnPluginDisable")
     self:RegisterCallback("BigWigs_PauseBar")
     self:RegisterCallback("BigWigs_ResumeBar")
     self:RegisterCallback("BigWigs_StartPull")
@@ -1281,9 +1293,16 @@ Private.event_prototypes["BigWigs Timer"] = {
         local state = states[cloneId]
         local counter = counter
 
-        function copyOrSchedule(bar, cloneId)
+        local function copyOrSchedule(bar, cloneId)
           local remainingTime
           local changed
+          if bar.expired and extendTimer <= 0 then
+            if states[cloneId] then
+              states[cloneId] = nil
+              return true
+            end
+            return
+          end
           if bar.paused then
             remainingTime = bar.remaining + extendTimer
           else
@@ -1315,6 +1334,9 @@ Private.event_prototypes["BigWigs Timer"] = {
             if remainingTime > 0 then
               Private.ExecEnv.BossMods.BigWigs:CopyBarToState(bar, states, cloneId, extendTimer)
               changed = true
+            elseif states[cloneId] then
+              states[cloneId] = nil
+              changed = true
             end
           end
           return changed
@@ -1332,8 +1354,7 @@ Private.event_prototypes["BigWigs Timer"] = {
               end
             end
           elseif event == "BigWigs_StopBar" and state then
-            local bar_remainingTime = state.expirationTime - GetTime() + (state.extend or 0)
-            if state.extend == 0 or bar_remainingTime <= 0 then
+            if state.paused or (state.extend or 0) <= 0 or state.expirationTime <= GetTime() then
               states[cloneId] = nil
               return true
             end
@@ -1359,7 +1380,7 @@ Private.event_prototypes["BigWigs Timer"] = {
             return changed
           end
         else
-          if event == "BigWigs_StartBar" then
+          if event == "BigWigs_StartBar" or event == "BigWigs_ResumeBar" then
             if extendTimer ~= 0 then
               if Private.ExecEnv.BossMods.BigWigs:TimerMatches(timerId, triggerText, triggerTextOperator, triggerSpellId, counter, triggerCast, triggerIsCooldown, isBarEnabled) then
                 local bar = Private.ExecEnv.BossMods.BigWigs:GetTimerById(timerId)
@@ -1370,15 +1391,18 @@ Private.event_prototypes["BigWigs Timer"] = {
           local bar = Private.ExecEnv.BossMods.BigWigs:GetTimer(triggerText, triggerTextOperator, triggerSpellId, extendTimer, counter, triggerCast, triggerIsCooldown, isBarEnabled)
           if bar then
             if extendTimer == 0
+              or triggerUseRemaining
               or not state
-              or (state and state.expirationTime > (bar.expirationTime + extendTimer))
+              or state.paused ~= bar.paused
+              or state.icon ~= bar.icon
+              or state.duration ~= bar.duration + extendTimer
+              or state.expirationTime ~= bar.expirationTime + extendTimer
             then
               return copyOrSchedule(bar, cloneId)
             end
           else
             if state then
-              local bar_remainingTime = state.expirationTime - GetTime() + (state.extend or 0)
-              if state.extend == 0 or bar_remainingTime <= 0 then
+              if state.paused or (state.extend or 0) <= 0 or state.expirationTime <= GetTime() then
                 states[cloneId] = nil
                 return true
               end
@@ -1699,9 +1723,16 @@ Private.event_prototypes["Boss Mod Timer"] = {
         local state = states[cloneId]
         local counter = counter
 
-        function copyOrSchedule(bar, cloneId)
+        local function copyOrSchedule(bar, cloneId)
           local remainingTime
           local changed
+          if bar.expired and extendTimer <= 0 then
+            if states[cloneId] then
+              states[cloneId] = nil
+              return true
+            end
+            return
+          end
           if bar.paused then
             remainingTime = bar.remaining + extendTimer
           else
@@ -1733,6 +1764,9 @@ Private.event_prototypes["Boss Mod Timer"] = {
             if remainingTime > 0 then
               Private.ExecEnv.BossMods.Generic:CopyBarToState(bar, states, cloneId, extendTimer)
               changed = true
+            elseif states[cloneId] then
+              states[cloneId] = nil
+              changed = true
             end
           end
           return changed
@@ -1750,8 +1784,7 @@ Private.event_prototypes["Boss Mod Timer"] = {
               end
             end
           elseif event == "BossMod_TimerStop" and state then
-            local bar_remainingTime = state.expirationTime - GetTime() + (state.extend or 0)
-            if state.extend == 0 or bar_remainingTime <= 0 then
+            if state.paused or (state.extend or 0) <= 0 or state.expirationTime <= GetTime() then
               states[cloneId] = nil
               return true
             end
@@ -1763,8 +1796,7 @@ Private.event_prototypes["Boss Mod Timer"] = {
               else
                 local state = states[timerId]
                 if state then
-                  local bar_remainingTime = state.expirationTime - GetTime() + (state.extend or 0)
-                  if state.extend == 0 or bar_remainingTime <= 0 then
+                  if state.paused or (state.extend or 0) <= 0 or state.expirationTime <= GetTime() then
                     states[timerId] = nil
                     changed = true
                   end
@@ -1786,7 +1818,7 @@ Private.event_prototypes["Boss Mod Timer"] = {
             return changed
           end
         else
-          if event == "BossMod_TimerStart" or event == "BossMod_TimerUpdate" then
+          if event == "BossMod_TimerStart" or event == "BossMod_TimerUpdate" or event == "BossMod_TimerResume" then
             if extendTimer ~= 0 then
               if Private.ExecEnv.BossMods.Generic:TimerMatchesGeneric(timerId, triggerText, triggerTextOperator, triggerSpellId, counter, isBarEnabled, isPullTimer, isBreakTimer, isTimer) then
                 local bar = Private.ExecEnv.BossMods.Generic:GetTimerById(timerId)
@@ -1797,15 +1829,18 @@ Private.event_prototypes["Boss Mod Timer"] = {
           local bar = Private.ExecEnv.BossMods.Generic:GetTimerGeneric(triggerText, triggerTextOperator, triggerSpellId, extendTimer, counter, isBarEnabled, isPullTimer, isBreakTimer, isTimer)
           if bar then
             if extendTimer == 0
+              or triggerUseRemaining
               or not state
-              or (state and state.expirationTime > (bar.expirationTime + extendTimer))
+              or state.paused ~= bar.paused
+              or state.icon ~= bar.icon
+              or state.duration ~= bar.duration + extendTimer
+              or state.expirationTime ~= bar.expirationTime + extendTimer
             then
               return copyOrSchedule(bar, cloneId)
             end
           else
             if state then
-              local bar_remainingTime = state.expirationTime - GetTime() + (state.extend or 0)
-              if state.extend == 0 or bar_remainingTime <= 0 then
+              if state.paused or (state.extend or 0) <= 0 or state.expirationTime <= GetTime() then
                 states[cloneId] = nil
                 return true
               end

@@ -6,6 +6,13 @@ end
 
 local L = WeakAuras.L
 
+L["Cannot paste into '%s'. Check the referenced triggers and display properties."] = "Не удалось вставить в «%s». Проверьте связанные триггеры и свойства отображения."
+L["Frame levels are limited, so WeakAuras increases them by group depth instead of continuously."] = "Число уровней фреймов ограничено. WeakAuras задаёт уровень по глубине вложенности группы."
+L["Paste Condition"] = "Вставить условие"
+L["Paste Option"] = "Вставить настройку"
+L["Paste Sub Element"] = "Вставить подэлемент"
+L["Paste Trigger"] = "Вставить триггер"
+
 -- WeakAuras/Options
 	L[" and |cFFFF0000mirrored|r"] = "и |cFFFF0000отражать|r"
 	L["-- Do not remove this comment, it is part of this aura: "] = "-- Не удаляйте этот комментарий! Он является частью кода индикации "

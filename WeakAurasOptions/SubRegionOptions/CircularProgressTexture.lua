@@ -10,8 +10,8 @@ local function createOptions(parentData, data, index, subIndex)
   local pointAnchors = {}
   local areaAnchors = {}
   for child in OptionsPrivate.Private.TraverseLeafsOrAura(parentData) do
-    OptionsPrivate.Mixin(pointAnchors, OptionsPrivate.Private.GetAnchorsForData(child, "point"))
-    OptionsPrivate.Mixin(areaAnchors, OptionsPrivate.Private.GetAnchorsForData(child, "area"))
+    Mixin(pointAnchors, OptionsPrivate.Private.GetAnchorsForData(child, "point"))
+    Mixin(areaAnchors, OptionsPrivate.Private.GetAnchorsForData(child, "area"))
   end
 
   local options = {

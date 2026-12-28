@@ -1,9 +1,9 @@
-## Interface: 30300
+## Interface: 50400
 ## Title: APIDocumentation
 ## Author: Blizzard Entertainment
 ## Version: 1.0.3
 ## IconTexture: Interface\Icons\INV_Misc_Book_09.blp
-## X-Flavor: 3.3.5
+## X-Flavor: 5.4.8
 ## Notes: A comprehensive documentation of the Blizzard API, including constants, functions, and events.
 ## Notes-ruRU: Полная документация API Blizzard, включая константы, функции и события.
 ## X-Category: Documentation

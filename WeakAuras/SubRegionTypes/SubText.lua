@@ -111,6 +111,40 @@ local properties = {
   },
 }
 
+-- A Reborn FontString rotates through a held animation. Keep one per pooled text.
+local function RotateText(region, direction, point)
+  if not region.rotationGroup then
+    region.rotationGroup = region.text:CreateAnimationGroup()
+    region.rotation = region.rotationGroup:CreateAnimation("Rotation")
+    region.rotation:SetDuration(0)
+    region.rotation:SetEndDelay(1e9)
+  end
+  region.rotationGroup:Stop()
+  region.rotation:SetOrigin(point, 0, 0)
+  region.rotation:SetDegrees(90 * direction)
+  region.rotationGroup:Play()
+  region.rotation:SetSmoothProgress(1)
+  region.rotationGroup:Pause()
+end
+
+local function RotationOffset(text, direction, point, fixedWidth)
+  -- A quarter turn swaps the extents around the font's baseline.
+  local halfHeight = text:GetStringHeight() / 2
+  local delta = (fixedWidth or text:GetStringWidth()) / 2 - halfHeight
+  local x, y = -direction * halfHeight, -halfHeight
+  if point:find("LEFT", 1, true) then
+    x = x - delta
+  elseif point:find("RIGHT", 1, true) then
+    x = x + delta
+  end
+  if point:find("BOTTOM", 1, true) then
+    y = y + delta
+  elseif point:find("TOP", 1, true) then
+    y = y - delta
+  end
+  return x, y
+end
+
 local fontObjectCounter = 0
 
 local function create()
@@ -143,6 +177,8 @@ local function onAcquire(subRegion)
 end
 
 local function onRelease(subRegion)
+  subRegion:SetScript("OnShow", nil)
+  if subRegion.rotationGroup then subRegion.rotationGroup:Stop() end
   subRegion:Hide()
 end
 
@@ -150,6 +186,9 @@ local function modify(parent, region, parentData, data, first)
   region:SetParent(parent)
   local text = region.text;
   local fontObject = region.fontObject
+  local direction = data.rotateText == "LEFT" and 1 or data.rotateText == "RIGHT" and -1 or 0
+  region:SetScript("OnShow", nil)
+  if region.rotationGroup then region.rotationGroup:Stop() end
 
   local fontPath = SharedMedia:Fetch("font", data.text_font);
   local fontSize = data.text_fontSize < 33 and data.text_fontSize or 33
@@ -269,6 +308,14 @@ local function modify(parent, region, parentData, data, first)
 
   region.subTextFormatters, region.everyFrameFormatters = Private.CreateFormatters(texts, getter, false, parentData)
 
+  local lastText, anchored
+  local function SetText(value)
+    if value == lastText or not text:GetFont() then return end
+    lastText = value
+    text:SetText(WeakAuras.ReplaceRaidMarkerSymbols(value))
+    if direction ~= 0 and anchored then region:Anchor() end
+  end
+
   function region:ConfigureTextUpdate()
     local UpdateText
     if region.text_text and Private.ContainsAnyPlaceHolders(region.text_text) then
@@ -276,10 +323,7 @@ local function modify(parent, region, parentData, data, first)
         local textStr = region.text_text or ""
         textStr = Private.ReplacePlaceHolders(textStr, parent, nil, false, self.subTextFormatters)
 
-        if text:GetFont() then
-          text:SetText(WeakAuras.ReplaceRaidMarkerSymbols(textStr))
-        end
-        region:Anchor()
+        SetText(textStr)
       end
     end
 
@@ -323,11 +367,7 @@ local function modify(parent, region, parentData, data, first)
     region.FrameTick = FrameTick
 
     if not UpdateText then
-      if text:GetFont() then
-        local textStr = region.text_text
-        textStr = textStr:gsub("\\n", "\n");
-        text:SetText(WeakAuras.ReplaceRaidMarkerSymbols(textStr))
-      end
+      SetText((region.text_text or ""):gsub("\\n", "\n"))
     end
   end
 
@@ -358,18 +398,14 @@ local function modify(parent, region, parentData, data, first)
     region:ConfigureSubscribers()
   end
 
-  region.text_text = data.text_text
-  region:ConfigureTextUpdate()
-
   function region:SetTextHeight(size)
     local fontPath = SharedMedia:Fetch("font", data.text_font);
-    if not text:GetFont() then -- Font invalid, set the font but keep the setting
-      text:SetFont(STANDARD_TEXT_FONT, size < 33 and size or 33, data.text_fontType);
-    else
-      region.text:SetFont(fontPath, size < 33 and size or 33, data.text_fontType);
+    text:SetFont(fontPath or STANDARD_TEXT_FONT, math.min(size, 33), fontType)
+    if not text:GetFont() then
+      text:SetFont(STANDARD_TEXT_FONT, math.min(size, 33), fontType)
     end
-    region.text:SetTextHeight(size)
-    region:Anchor();
+    text:SetTextHeight(size)
+    if direction ~= 0 and anchored then region:Anchor() end
   end
 
   function region:SetVisible(visible)
@@ -421,9 +457,16 @@ local function modify(parent, region, parentData, data, first)
   region.text_anchorXOffset = data.text_anchorXOffset
   region.text_anchorYOffset = data.text_anchorYOffset
 
+  selfPoint = Private.point_types[selfPoint] and selfPoint or "CENTER"
+  local fixedWidth = data.text_automaticWidth == "Fixed" and data.text_fixedWidth
   region.Anchor = function(self)
+    anchored = true
+    local x, y = 0, 0
+    if direction ~= 0 then
+      x, y = RotationOffset(text, direction, selfPoint, fixedWidth)
+    end
     parent:AnchorSubRegion(text, "point", data.anchor_point, selfPoint,
-                            self.text_anchorXOffset or 0, self.text_anchorYOffset or 0)
+                           (self.text_anchorXOffset or 0) + x, (self.text_anchorYOffset or 0) + y)
   end
 
   region.SetXOffset = function(self, xOffset)
@@ -442,6 +485,12 @@ local function modify(parent, region, parentData, data, first)
     self:Anchor()
   end
 
+  if direction ~= 0 then
+    region:SetScript("OnShow", function() RotateText(region, direction, selfPoint) end)
+    if region:IsShown() then RotateText(region, direction, selfPoint) end
+  end
+  region.text_text = data.text_text
+  region:ConfigureTextUpdate()
   region:Color(data.text_color[1], data.text_color[2], data.text_color[3], data.text_color[4]);
   region:SetVisible(data.text_visible)
 end

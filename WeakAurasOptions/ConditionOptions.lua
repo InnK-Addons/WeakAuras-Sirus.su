@@ -1371,10 +1371,6 @@ local function addControlsForChange(args, order, data, conditionVariable, totalA
       name = blueIfNoValue2(data, conditions[i].changes[j], "value", "glow_frame_type", L["Glow Frame Type"], L["Glow Frame Type"]),
       desc = function()
         local desc = descIfNoValue2(data, conditions[i].changes[j], "value", "glow_frame_type", propertyType, OptionsPrivate.Private.glow_frame_types) or ""
-        local glowFrameType = type(conditions[i].changes[j].value) == "table" and conditions[i].changes[j].value.glow_frame_type
-        if glowFrameType == "NAMEPLATE" and not WeakAuras.IsAwesomeEnabled() then
-          desc = OptionsPrivate.AddCompatibilityNote(desc, false, L["|cFFff0000Note:|r Nameplate anchoring requires Awesome WotLK and is kept only for compatibility.\nIt has no effect without Awesome WotLK."])
-        end
         return desc
       end,
       order = order,
@@ -2159,12 +2155,10 @@ local function addControlsForIfLine(args, order, data, conditionVariable, totalA
         order = order,
         values = {
           group = L["Group player(s) found"],
-          enemies = OptionsPrivate.SetOptionTextDisabled(L["Enemy nameplate(s) found"], WeakAuras.IsAwesomeEnabled())
+          enemies = L["Enemy nameplate(s) found"]
         },
         desc = function()
-          return check.type == "enemies" and not WeakAuras.IsAwesomeEnabled()
-            and OptionsPrivate.AddCompatibilityNote(nil, false, L["|cFFff0000Note:|r Nameplate units require Awesome WotLK and are kept only for compatibility.\nThey have no effect without Awesome WotLK."])
-            or descIfNoValue(data, conditions[i].check, "type", currentConditionTemplate.type)
+          return descIfNoValue(data, conditions[i].check, "type", currentConditionTemplate.type)
         end,
         get = function()
           return check.type
@@ -2346,6 +2340,53 @@ local function GetConditionTitle(changes, conditionnum, allProperties)
   return L["%i."]:format(conditionnum)
 end
 
+-- Compare the typed fields used by a condition, not merged properties of the group.
+local function conditionReferences(data, condition)
+  local private = OptionsPrivate.Private
+  local templates = private.GetTriggerConditions(data)
+  templates[-1] = private.GetGlobalConditions()
+  local fields = {}
+  local function checkReferences(check)
+    if check.trigger == -2 then
+      if check.variable ~= "AND" and check.variable ~= "OR" then return false end
+      for _, nested in ipairs(check.checks or {}) do
+        if not checkReferences(nested) then return false end
+      end
+    elseif check.trigger or check.variable then
+      local variables = templates[check.trigger]
+      local variable = variables and variables[check.variable]
+      if not variable then return false end
+      fields[#fields + 1] = variable.type
+    end
+    return true
+  end
+  if not checkReferences(condition.check) then return end
+
+  local properties = private.GetProperties(data)
+  local subProperties = {}
+  private.GetSubRegionProperties(data, subProperties)
+  for _, change in ipairs(condition.changes) do
+    local key = change.property
+    if key then
+      local property
+      if key:match("^sub%.") then
+        local index = tonumber(key:match("^sub%.(%d+)%."))
+        if not data.subRegions or not data.subRegions[index] then return end
+        fields[#fields + 1] = data.subRegions[index].type
+        property = subProperties[key]
+      else
+        property = properties[key]
+      end
+      if not property then return end
+      if property.type == "progressSource" and not OptionsPrivate.ValidProgressSource(data, change.value) then
+        return
+      end
+      fields[#fields + 1] = property.type
+    end
+  end
+  return table.concat(fields, ",")
+end
+
 local function addControlsForCondition(args, order, data, conditionVariable, totalAuraCount, conditions, i, conditionTemplates, conditionTemplateWithoutCombinations, allProperties)
   if (not conditions[i].check) then
     return order;
@@ -2369,7 +2410,7 @@ local function addControlsForCondition(args, order, data, conditionVariable, tot
     type = "execute",
     name = GetConditionTitle(conditions[i].changes, i, allProperties),
     order = order,
-    width = WeakAuras.doubleWidth - 0.6,
+    width = WeakAuras.doubleWidth - 0.75,
     func = function()
       if data.controlledChildren then
         for id, reference in pairs(conditions[i].check.references) do
@@ -2531,6 +2572,28 @@ local function addControlsForCondition(args, order, data, conditionVariable, tot
     control = "WeakAurasIcon"
   };
   order = order + 1;
+
+  args["condition" .. i .. "copy"] = {
+    type = "execute",
+    name = L["Copy"],
+    order = order,
+    disabled = data.controlledChildren ~= nil,
+    func = function()
+      local references = conditionReferences(data, conditions[i])
+      if not references then return OptionsPrivate.InvalidPaste(data) end
+      OptionsPrivate.clipboard = {
+        type = "condition",
+        references = references,
+        data = CopyTable(conditions[i])
+      }
+    end,
+    width = 0.15,
+    image = "Interface\\AddOns\\WeakAuras\\Media\\Textures\\copy",
+    imageWidth = 24,
+    imageHeight = 24,
+    control = "WeakAurasIcon"
+  }
+  order = order + 1
 
   args["condition" .. i .. "delete"] = {
     type = "execute",
@@ -3199,6 +3262,43 @@ function OptionsPrivate.GetConditionOptions(data)
     end
   }
   order = order + 1;
+
+  args["pasteCondition"] = {
+    type = "execute",
+    width = WeakAuras.normalWidth,
+    name = L["Paste Condition"],
+    order = order,
+    hidden = function()
+      return not OptionsPrivate.clipboard or OptionsPrivate.clipboard.type ~= "condition"
+    end,
+    func = function()
+      local clipboard = OptionsPrivate.clipboard
+      for child in OptionsPrivate.Private.TraverseLeafsOrAura(data) do
+        if conditionReferences(child, clipboard.data) ~= clipboard.references then
+          return OptionsPrivate.InvalidPaste(child)
+        end
+      end
+      local records = {}
+      for child in OptionsPrivate.Private.TraverseLeafsOrAura(data) do
+        local conditionIndex = #child[conditionVariable] + 1
+        local newCondition = CopyTable(clipboard.data)
+        if conditionIndex == 1 and newCondition.linked then
+          newCondition.linked = false
+        end
+        OptionsPrivate.SetCollapsed(child.id, "condition", conditionIndex, false)
+        tinsert(records, {
+          uid = child.uid,
+          actionType = "insert",
+          path = {conditionVariable},
+          payload = {
+            index = conditionIndex,
+            value = newCondition
+          }
+        })
+      end
+      OptionsPrivate.Private.TimeMachine:AppendMany(records)
+    end
+  }
 
   return options;
 end

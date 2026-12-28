@@ -4,11 +4,6 @@ local AddonName = ...
 ---@class Private
 local Private = select(2, ...)
 
--- Talent Data for normal Wrath Realms
-if not WeakAuras.IsWrath() then
-  return
-end
-
 ---@class WeakAuras
 local WeakAuras = WeakAuras;
 local L = WeakAuras.L;
@@ -140,7 +135,6 @@ function Private.InitializeEncounterAndZoneLists()
       }
     },
   }
-  encounter_list = (WeakAuras.IsDBMRegistered() and "" or "|cFFFF0000") .. L["Requires Deadly Boss Mods (DBM) to detect encounters."] .. (WeakAuras.IsDBMRegistered() and "" or "|r") .. "\n\n"
   for _, raid in ipairs(raids) do
     encounter_list = ("%s|cffffd200%s|r\n"):format(encounter_list, raid[1])
     for _, boss in ipairs(raid[2]) do
@@ -5598,3 +5592,33 @@ Private.talentInfo = {
     }, -- [121]
   },
 }
+
+-- Keep the same tab and index keys used by saved talent conditions.
+function Private.GetTalentInfoForClass(class)
+  local isPlayer = class == select(2, UnitClass("player"))
+  local trees = WeakAuras.LGT.classTalentData and WeakAuras.LGT.classTalentData[class]
+  if not isPlayer and not trees then
+    return Private.talentInfo[class] or {}
+  end
+
+  local talents, backgrounds = {}, {}
+  for tab = 1, MAX_TALENT_TABS do
+    local offset = (tab - 1) * MAX_NUM_TALENTS
+    if isPlayer then
+      backgrounds[tab] = select(4, GetTalentTabInfo(tab))
+      for i = 1, GetNumTalents(tab) do
+        local name, icon, tier, column = GetTalentInfo(tab, i)
+        if name then
+          talents[offset + i] = {icon, tier, column}
+        end
+      end
+    elseif trees[tab] then
+      backgrounds[tab] = trees[tab].background
+      for _, talent in ipairs(trees[tab].list) do
+        talents[offset + talent.index] = {talent.icon, talent.tier, talent.column, name = talent.name}
+      end
+    end
+  end
+  talents[MAX_TALENT_TABS * MAX_NUM_TALENTS + 1] = backgrounds
+  return talents
+end

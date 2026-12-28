@@ -497,6 +497,58 @@ WeakAuras.ModelPaths = {
 					}, -- [1]
 				},
 			}, -- [21]
+			{
+				["value"] = "pandaren",
+				["text"] = "pandaren",
+				["children"] = {
+					{
+						["value"] = "female",
+						["text"] = "female",
+						["children"] = {
+							{
+								["value"] = "pandarenfemale.m2",
+								["text"] = "pandarenfemale.m2",
+							}, -- [1]
+						},
+					}, -- [1]
+					{
+						["value"] = "male",
+						["text"] = "male",
+						["children"] = {
+							{
+								["value"] = "pandarenmale.m2",
+								["text"] = "pandarenmale.m2",
+							}, -- [1]
+						},
+					}, -- [2]
+				},
+			}, -- [22]
+			{
+				["value"] = "worgen",
+				["text"] = "worgen",
+				["children"] = {
+					{
+						["value"] = "female",
+						["text"] = "female",
+						["children"] = {
+							{
+								["value"] = "worgenfemale.m2",
+								["text"] = "worgenfemale.m2",
+							}, -- [1]
+						},
+					}, -- [1]
+					{
+						["value"] = "male",
+						["text"] = "male",
+						["children"] = {
+							{
+								["value"] = "worgenmale.m2",
+								["text"] = "worgenmale.m2",
+							}, -- [1]
+						},
+					}, -- [2]
+				},
+			}, -- [23]
 		},
 	}, -- [1]
 	{
@@ -521,6 +573,10 @@ WeakAuras.ModelPaths = {
 						["value"] = "Abyssal_Outland.m2",
 						["text"] = "Abyssal_Outland.m2",
 					}, -- [1]
+					{
+						["value"] = "abyssal_outland_green.m2",
+						["text"] = "abyssal_outland_green.m2",
+					}, -- [2]
 				},
 			}, -- [2]
 			{
@@ -555,6 +611,10 @@ WeakAuras.ModelPaths = {
 						["value"] = "LadyAlexstrasa.m2",
 						["text"] = "LadyAlexstrasa.m2",
 					}, -- [2]
+					{
+						["value"] = "ladyalexstrasa2.m2",
+						["text"] = "ladyalexstrasa2.m2",
+					}, -- [3]
 				},
 			}, -- [5]
 			{
@@ -585,6 +645,10 @@ WeakAuras.ModelPaths = {
 						["value"] = "AllianceBrassCannon.m2",
 						["text"] = "AllianceBrassCannon.m2",
 					}, -- [1]
+					{
+						["value"] = "alliancebrasscannon_flat.m2",
+						["text"] = "alliancebrasscannon_flat.m2",
+					}, -- [2]
 				},
 			}, -- [8]
 			{
@@ -899,6 +963,10 @@ WeakAuras.ModelPaths = {
 						["value"] = "BearCub.m2",
 						["text"] = "BearCub.m2",
 					}, -- [1]
+					{
+						["value"] = "mechanicalbearcub.m2",
+						["text"] = "mechanicalbearcub.m2",
+					}, -- [2]
 				},
 			}, -- [35]
 			{
@@ -929,6 +997,10 @@ WeakAuras.ModelPaths = {
 						["value"] = "BearMountALT.m2",
 						["text"] = "BearMountALT.m2",
 					}, -- [1]
+					{
+						["value"] = "bearmountalt_darkmoonfaire.m2",
+						["text"] = "bearmountalt_darkmoonfaire.m2",
+					}, -- [2]
 				},
 			}, -- [38]
 			{
@@ -1043,6 +1115,10 @@ WeakAuras.ModelPaths = {
 						["value"] = "BoneGuard.m2",
 						["text"] = "BoneGuard.m2",
 					}, -- [1]
+					{
+						["value"] = "boneguardrock.m2",
+						["text"] = "boneguardrock.m2",
+					}, -- [2]
 				},
 			}, -- [49]
 			{
@@ -1127,6 +1203,10 @@ WeakAuras.ModelPaths = {
 						["value"] = "SpectralCat.m2",
 						["text"] = "SpectralCat.m2",
 					}, -- [2]
+					{
+						["value"] = "cat_hallowsend.m2",
+						["text"] = "cat_hallowsend.m2",
+					}, -- [3]
 				},
 			}, -- [57]
 			{
@@ -1313,6 +1393,10 @@ WeakAuras.ModelPaths = {
 						["value"] = "CloudSwampGas_Shadowmoon_White.m2",
 						["text"] = "CloudSwampGas_Shadowmoon_White.m2",
 					}, -- [2]
+					{
+						["value"] = "cloudswampgas_white_clickable.m2",
+						["text"] = "cloudswampgas_white_clickable.m2",
+					}, -- [3]
 				},
 			}, -- [70]
 			{
@@ -1651,6 +1735,10 @@ WeakAuras.ModelPaths = {
 						["value"] = "DoomGuardOutland.m2",
 						["text"] = "DoomGuardOutland.m2",
 					}, -- [1]
+					{
+						["value"] = "doomguardoutland_low.m2",
+						["text"] = "doomguardoutland_low.m2",
+					}, -- [2]
 				},
 			}, -- [101]
 			{
@@ -1757,6 +1845,14 @@ WeakAuras.ModelPaths = {
 						["value"] = "DragonHawkMount.m2",
 						["text"] = "DragonHawkMount.m2",
 					}, -- [2]
+					{
+						["value"] = "dragonhawkarmormountalliance.m2",
+						["text"] = "dragonhawkarmormountalliance.m2",
+					}, -- [3]
+					{
+						["value"] = "dragonhawkarmormounthorde.m2",
+						["text"] = "dragonhawkarmormounthorde.m2",
+					}, -- [4]
 				},
 			}, -- [108]
 			{
@@ -1777,6 +1873,10 @@ WeakAuras.ModelPaths = {
 						["value"] = "DragonKalecgos.m2",
 						["text"] = "DragonKalecgos.m2",
 					}, -- [1]
+					{
+						["value"] = "dragonkalecgos_flighttier.m2",
+						["text"] = "dragonkalecgos_flighttier.m2",
+					}, -- [2]
 				},
 			}, -- [110]
 			{
@@ -1827,6 +1927,22 @@ WeakAuras.ModelPaths = {
 						["value"] = "DragonSpawnOverlordNexus.m2",
 						["text"] = "DragonSpawnOverlordNexus.m2",
 					}, -- [5]
+					{
+						["value"] = "dragonspawntwilight.m2",
+						["text"] = "dragonspawntwilight.m2",
+					}, -- [6]
+					{
+						["value"] = "dragonspawntwilightarmored.m2",
+						["text"] = "dragonspawntwilightarmored.m2",
+					}, -- [7]
+					{
+						["value"] = "dragonspawntwilightcaster.m2",
+						["text"] = "dragonspawntwilightcaster.m2",
+					}, -- [8]
+					{
+						["value"] = "dragonspawntwilightoverlord.m2",
+						["text"] = "dragonspawntwilightoverlord.m2",
+					}, -- [9]
 				},
 			}, -- [113]
 			{
@@ -1901,6 +2017,10 @@ WeakAuras.ModelPaths = {
 						["value"] = "DragonWhelpOnyxia.m2",
 						["text"] = "DragonWhelpOnyxia.m2",
 					}, -- [2]
+					{
+						["value"] = "dragonwhelptarecgosa.m2",
+						["text"] = "dragonwhelptarecgosa.m2",
+					}, -- [3]
 				},
 			}, -- [120]
 			{
@@ -1979,6 +2099,14 @@ WeakAuras.ModelPaths = {
 						["value"] = "DrakeMount.m2",
 						["text"] = "DrakeMount.m2",
 					}, -- [1]
+					{
+						["value"] = "armoredtwilightdrake.m2",
+						["text"] = "armoredtwilightdrake.m2",
+					}, -- [2]
+					{
+						["value"] = "feldrakemount.m2",
+						["text"] = "feldrakemount.m2",
+					}, -- [3]
 				},
 			}, -- [127]
 			{
@@ -2011,6 +2139,14 @@ WeakAuras.ModelPaths = {
 						["value"] = "DruidBearTauren_Legacy.m2",
 						["text"] = "DruidBearTauren_Legacy.m2",
 					}, -- [4]
+					{
+						["value"] = "druidbearepic.m2",
+						["text"] = "druidbearepic.m2",
+					}, -- [5]
+					{
+						["value"] = "druidbeartaurenepic.m2",
+						["text"] = "druidbeartaurenepic.m2",
+					}, -- [6]
 				},
 			}, -- [129]
 			{
@@ -2025,6 +2161,10 @@ WeakAuras.ModelPaths = {
 						["value"] = "DruidCat_Legacy.m2",
 						["text"] = "DruidCat_Legacy.m2",
 					}, -- [2]
+					{
+						["value"] = "druidcatepic.m2",
+						["text"] = "druidcatepic.m2",
+					}, -- [3]
 				},
 			}, -- [130]
 			{
@@ -2039,6 +2179,10 @@ WeakAuras.ModelPaths = {
 						["value"] = "DruidCatTauren_Legacy.m2",
 						["text"] = "DruidCatTauren_Legacy.m2",
 					}, -- [2]
+					{
+						["value"] = "druidcattaurenepic.m2",
+						["text"] = "druidcattaurenepic.m2",
+					}, -- [3]
 				},
 			}, -- [131]
 			{
@@ -2053,6 +2197,14 @@ WeakAuras.ModelPaths = {
 						["value"] = "DruidOwlBearTauren.m2",
 						["text"] = "DruidOwlBearTauren.m2",
 					}, -- [2]
+					{
+						["value"] = "druidowlbearepic.m2",
+						["text"] = "druidowlbearepic.m2",
+					}, -- [3]
+					{
+						["value"] = "druidowlbeartaurenepic.m2",
+						["text"] = "druidowlbeartaurenepic.m2",
+					}, -- [4]
 				},
 			}, -- [132]
 			{
@@ -2127,6 +2279,10 @@ WeakAuras.ModelPaths = {
 						["value"] = "EggCreature.m2",
 						["text"] = "EggCreature.m2",
 					}, -- [1]
+					{
+						["value"] = "eggcreature_white.m2",
+						["text"] = "eggcreature_white.m2",
+					}, -- [2]
 				},
 			}, -- [139]
 			{
@@ -2405,6 +2561,10 @@ WeakAuras.ModelPaths = {
 						["value"] = "FelGuard.m2",
 						["text"] = "FelGuard.m2",
 					}, -- [1]
+					{
+						["value"] = "felguard_low.m2",
+						["text"] = "felguard_low.m2",
+					}, -- [2]
 				},
 			}, -- [164]
 			{
@@ -2517,6 +2677,10 @@ WeakAuras.ModelPaths = {
 						["value"] = "FelReaver.m2",
 						["text"] = "FelReaver.m2",
 					}, -- [1]
+					{
+						["value"] = "minifelreaver.m2",
+						["text"] = "minifelreaver.m2",
+					}, -- [2]
 				},
 			}, -- [174]
 			{
@@ -2647,6 +2811,10 @@ WeakAuras.ModelPaths = {
 						["value"] = "FlyingBomber_noSmoke.m2",
 						["text"] = "FlyingBomber_noSmoke.m2",
 					}, -- [4]
+					{
+						["value"] = "flyingbomber_02closedcanopy.m2",
+						["text"] = "flyingbomber_02closedcanopy.m2",
+					}, -- [5]
 				},
 			}, -- [185]
 			{
@@ -2803,6 +2971,10 @@ WeakAuras.ModelPaths = {
 						["value"] = "RidingFrostSabre.m2",
 						["text"] = "RidingFrostSabre.m2",
 					}, -- [3]
+					{
+						["value"] = "sabrecub.m2",
+						["text"] = "sabrecub.m2",
+					}, -- [4]
 				},
 			}, -- [199]
 			{
@@ -3099,6 +3271,10 @@ WeakAuras.ModelPaths = {
 						["value"] = "GoblinShredder.m2",
 						["text"] = "GoblinShredder.m2",
 					}, -- [2]
+					{
+						["value"] = "goblinshredder_low.m2",
+						["text"] = "goblinshredder_low.m2",
+					}, -- [3]
 				},
 			}, -- [225]
 			{
@@ -3129,6 +3305,10 @@ WeakAuras.ModelPaths = {
 						["value"] = "GoblinShredderMount.m2",
 						["text"] = "GoblinShredderMount.m2",
 					}, -- [1]
+					{
+						["value"] = "goblinshreddermount_low.m2",
+						["text"] = "goblinshreddermount_low.m2",
+					}, -- [2]
 				},
 			}, -- [228]
 			{
@@ -3259,6 +3439,10 @@ WeakAuras.ModelPaths = {
 						["value"] = "Gryphon_Skeletal_Mount.m2",
 						["text"] = "Gryphon_Skeletal_Mount.m2",
 					}, -- [8]
+					{
+						["value"] = "gryphon_armored_vehicle.m2",
+						["text"] = "gryphon_armored_vehicle.m2",
+					}, -- [9]
 				},
 			}, -- [237]
 			{
@@ -3269,6 +3453,10 @@ WeakAuras.ModelPaths = {
 						["value"] = "GryphonPet.m2",
 						["text"] = "GryphonPet.m2",
 					}, -- [1]
+					{
+						["value"] = "gryphonpetgeneric.m2",
+						["text"] = "gryphonpetgeneric.m2",
+					}, -- [2]
 				},
 			}, -- [238]
 			{
@@ -4079,6 +4267,10 @@ WeakAuras.ModelPaths = {
 						["value"] = "InvisibleStalkerNoName.m2",
 						["text"] = "InvisibleStalkerNoName.m2",
 					}, -- [4]
+					{
+						["value"] = "invisiblestalker_followterrain.m2",
+						["text"] = "invisiblestalker_followterrain.m2",
+					}, -- [5]
 				},
 			}, -- [309]
 			{
@@ -4117,6 +4309,10 @@ WeakAuras.ModelPaths = {
 						["value"] = "Jaina.m2",
 						["text"] = "Jaina.m2",
 					}, -- [1]
+					{
+						["value"] = "jaina2.m2",
+						["text"] = "jaina2.m2",
+					}, -- [2]
 				},
 			}, -- [312]
 			{
@@ -4267,6 +4463,14 @@ WeakAuras.ModelPaths = {
 						["value"] = "RidingKodo.m2",
 						["text"] = "RidingKodo.m2",
 					}, -- [5]
+					{
+						["value"] = "ridingkotobeastsunwalker.m2",
+						["text"] = "ridingkotobeastsunwalker.m2",
+					}, -- [6]
+					{
+						["value"] = "ridingkotobeastsunwalkerelite.m2",
+						["text"] = "ridingkotobeastsunwalkerelite.m2",
+					}, -- [7]
 				},
 			}, -- [325]
 			{
@@ -4315,6 +4519,10 @@ WeakAuras.ModelPaths = {
 						["value"] = "Krakken.m2",
 						["text"] = "Krakken.m2",
 					}, -- [1]
+					{
+						["value"] = "krakkennofx.m2",
+						["text"] = "krakkennofx.m2",
+					}, -- [2]
 				},
 			}, -- [329]
 			{
@@ -4767,6 +4975,10 @@ WeakAuras.ModelPaths = {
 						["value"] = "Moth.m2",
 						["text"] = "Moth.m2",
 					}, -- [1]
+					{
+						["value"] = "moth_low.m2",
+						["text"] = "moth_low.m2",
+					}, -- [2]
 				},
 			}, -- [367]
 			{
@@ -4935,6 +5147,22 @@ WeakAuras.ModelPaths = {
 						["value"] = "Murloc.m2",
 						["text"] = "Murloc.m2",
 					}, -- [4]
+					{
+						["value"] = "deathwingbabymurloc.m2",
+						["text"] = "deathwingbabymurloc.m2",
+					}, -- [5]
+					{
+						["value"] = "diablobabymurloc.m2",
+						["text"] = "diablobabymurloc.m2",
+					}, -- [6]
+					{
+						["value"] = "murloccrusader.m2",
+						["text"] = "murloccrusader.m2",
+					}, -- [7]
+					{
+						["value"] = "murlocdeepsea.m2",
+						["text"] = "murlocdeepsea.m2",
+					}, -- [8]
 				},
 			}, -- [379]
 			{
@@ -5371,6 +5599,14 @@ WeakAuras.ModelPaths = {
 						["value"] = "WoodenDummy.m2",
 						["text"] = "WoodenDummy.m2",
 					}, -- [3]
+					{
+						["value"] = "archerytarget_shield.m2",
+						["text"] = "archerytarget_shield.m2",
+					}, -- [4]
+					{
+						["value"] = "archerytarget_stand.m2",
+						["text"] = "archerytarget_stand.m2",
+					}, -- [5]
 				},
 			}, -- [417]
 			{
@@ -5729,6 +5965,14 @@ WeakAuras.ModelPaths = {
 						["value"] = "ProtoDragonMount.m2",
 						["text"] = "ProtoDragonMount.m2",
 					}, -- [5]
+					{
+						["value"] = "korkronprotodrake.m2",
+						["text"] = "korkronprotodrake.m2",
+					}, -- [6]
+					{
+						["value"] = "korkronprotodrakemount.m2",
+						["text"] = "korkronprotodrakemount.m2",
+					}, -- [7]
 				},
 			}, -- [448]
 			{
@@ -5817,6 +6061,38 @@ WeakAuras.ModelPaths = {
 						["value"] = "Plate_Creature.m2",
 						["text"] = "Plate_Creature.m2",
 					}, -- [13]
+					{
+						["value"] = "blackrockv2_shieldgong_01.m2",
+						["text"] = "blackrockv2_shieldgong_01.m2",
+					}, -- [14]
+					{
+						["value"] = "blackrockv2_shieldgong_02.m2",
+						["text"] = "blackrockv2_shieldgong_02.m2",
+					}, -- [15]
+					{
+						["value"] = "blackrockv2_shieldgong_03.m2",
+						["text"] = "blackrockv2_shieldgong_03.m2",
+					}, -- [16]
+					{
+						["value"] = "blackrockv2_shieldgong_04.m2",
+						["text"] = "blackrockv2_shieldgong_04.m2",
+					}, -- [17]
+					{
+						["value"] = "blackrockv2_shieldgong_05.m2",
+						["text"] = "blackrockv2_shieldgong_05.m2",
+					}, -- [18]
+					{
+						["value"] = "blackrockv2_shieldgong_06.m2",
+						["text"] = "blackrockv2_shieldgong_06.m2",
+					}, -- [19]
+					{
+						["value"] = "blackrockv2_shieldgong_07.m2",
+						["text"] = "blackrockv2_shieldgong_07.m2",
+					}, -- [20]
+					{
+						["value"] = "blackrockv2_shieldgong_08.m2",
+						["text"] = "blackrockv2_shieldgong_08.m2",
+					}, -- [21]
 				},
 			}, -- [452]
 			{
@@ -5931,6 +6207,10 @@ WeakAuras.ModelPaths = {
 						["value"] = "RaptorPet.m2",
 						["text"] = "RaptorPet.m2",
 					}, -- [2]
+					{
+						["value"] = "mechanicalraptorpet.m2",
+						["text"] = "mechanicalraptorpet.m2",
+					}, -- [3]
 				},
 			}, -- [461]
 			{
@@ -6039,6 +6319,14 @@ WeakAuras.ModelPaths = {
 						["value"] = "RidingElekkElite.m2",
 						["text"] = "RidingElekkElite.m2",
 					}, -- [2]
+					{
+						["value"] = "draeneipaladinelekk.m2",
+						["text"] = "draeneipaladinelekk.m2",
+					}, -- [3]
+					{
+						["value"] = "paladinelekkelite.m2",
+						["text"] = "paladinelekkelite.m2",
+					}, -- [4]
 				},
 			}, -- [471]
 			{
@@ -6057,6 +6345,10 @@ WeakAuras.ModelPaths = {
 						["value"] = "RidingHorsePvPT2.m2",
 						["text"] = "RidingHorsePvPT2.m2",
 					}, -- [3]
+					{
+						["value"] = "ridinghorsespectral.m2",
+						["text"] = "ridinghorsespectral.m2",
+					}, -- [4]
 				},
 			}, -- [472]
 			{
@@ -6487,6 +6779,10 @@ WeakAuras.ModelPaths = {
 						["value"] = "SilithidScarab.m2",
 						["text"] = "SilithidScarab.m2",
 					}, -- [1]
+					{
+						["value"] = "scarab_pet.m2",
+						["text"] = "scarab_pet.m2",
+					}, -- [2]
 				},
 			}, -- [509]
 			{
@@ -6599,6 +6895,10 @@ WeakAuras.ModelPaths = {
 						["value"] = "SlimeLesser.m2",
 						["text"] = "SlimeLesser.m2",
 					}, -- [2]
+					{
+						["value"] = "slime_flame.m2",
+						["text"] = "slime_flame.m2",
+					}, -- [3]
 				},
 			}, -- [519]
 			{
@@ -6849,6 +7149,94 @@ WeakAuras.ModelPaths = {
 						["value"] = "WaterElementalTotem.m2",
 						["text"] = "WaterElementalTotem.m2",
 					}, -- [38]
+					{
+						["value"] = "balllightning_creature.m2",
+						["text"] = "balllightning_creature.m2",
+					}, -- [39]
+					{
+						["value"] = "balllightning_creature_corrupted.m2",
+						["text"] = "balllightning_creature_corrupted.m2",
+					}, -- [40]
+					{
+						["value"] = "creature_arcanepower_state_chest.m2",
+						["text"] = "creature_arcanepower_state_chest.m2",
+					}, -- [41]
+					{
+						["value"] = "creature_goo_orb.m2",
+						["text"] = "creature_goo_orb.m2",
+					}, -- [42]
+					{
+						["value"] = "creature_goo_orb_corrupt.m2",
+						["text"] = "creature_goo_orb_corrupt.m2",
+					}, -- [43]
+					{
+						["value"] = "eyeofkilrog_blue.m2",
+						["text"] = "eyeofkilrog_blue.m2",
+					}, -- [44]
+					{
+						["value"] = "goblinshamantotem_air.m2",
+						["text"] = "goblinshamantotem_air.m2",
+					}, -- [45]
+					{
+						["value"] = "goblinshamantotem_earth.m2",
+						["text"] = "goblinshamantotem_earth.m2",
+					}, -- [46]
+					{
+						["value"] = "goblinshamantotem_fire.m2",
+						["text"] = "goblinshamantotem_fire.m2",
+					}, -- [47]
+					{
+						["value"] = "goblinshamantotem_water.m2",
+						["text"] = "goblinshamantotem_water.m2",
+					}, -- [48]
+					{
+						["value"] = "lightningbolt_creature.m2",
+						["text"] = "lightningbolt_creature.m2",
+					}, -- [49]
+					{
+						["value"] = "monk_chiji_low.m2",
+						["text"] = "monk_chiji_low.m2",
+					}, -- [50]
+					{
+						["value"] = "monsterlure_02.m2",
+						["text"] = "monsterlure_02.m2",
+					}, -- [51]
+					{
+						["value"] = "pandarentotem_air.m2",
+						["text"] = "pandarentotem_air.m2",
+					}, -- [52]
+					{
+						["value"] = "pandarentotem_earth.m2",
+						["text"] = "pandarentotem_earth.m2",
+					}, -- [53]
+					{
+						["value"] = "pandarentotem_fire.m2",
+						["text"] = "pandarentotem_fire.m2",
+					}, -- [54]
+					{
+						["value"] = "pandarentotem_water.m2",
+						["text"] = "pandarentotem_water.m2",
+					}, -- [55]
+					{
+						["value"] = "turtle_zone_wind.m2",
+						["text"] = "turtle_zone_wind.m2",
+					}, -- [56]
+					{
+						["value"] = "voljin_serpentward.m2",
+						["text"] = "voljin_serpentward.m2",
+					}, -- [57]
+					{
+						["value"] = "warrior_demobanner_buff.m2",
+						["text"] = "warrior_demobanner_buff.m2",
+					}, -- [58]
+					{
+						["value"] = "warrior_mockbanner_buff.m2",
+						["text"] = "warrior_mockbanner_buff.m2",
+					}, -- [59]
+					{
+						["value"] = "warrior_skullbanner_buff.m2",
+						["text"] = "warrior_skullbanner_buff.m2",
+					}, -- [60]
 				},
 			}, -- [528]
 			{
@@ -7167,6 +7555,10 @@ WeakAuras.ModelPaths = {
 						["value"] = "Thunderaan.m2",
 						["text"] = "Thunderaan.m2",
 					}, -- [1]
+					{
+						["value"] = "thunderaan_stave.m2",
+						["text"] = "thunderaan_stave.m2",
+					}, -- [2]
 				},
 			}, -- [559]
 			{
@@ -7203,6 +7595,10 @@ WeakAuras.ModelPaths = {
 						["value"] = "TigerJade.m2",
 						["text"] = "TigerJade.m2",
 					}, -- [5]
+					{
+						["value"] = "tigercub_mechanical.m2",
+						["text"] = "tigercub_mechanical.m2",
+					}, -- [6]
 				},
 			}, -- [561]
 			{
@@ -7289,6 +7685,10 @@ WeakAuras.ModelPaths = {
 						["value"] = "AshenvaleTreeFalling01.m2",
 						["text"] = "AshenvaleTreeFalling01.m2",
 					}, -- [1]
+					{
+						["value"] = "ashenvaletreefalling01_invisible.m2",
+						["text"] = "ashenvaletreefalling01_invisible.m2",
+					}, -- [2]
 				},
 			}, -- [568]
 			{
@@ -7299,6 +7699,10 @@ WeakAuras.ModelPaths = {
 						["value"] = "trex.m2",
 						["text"] = "trex.m2",
 					}, -- [1]
+					{
+						["value"] = "hordearmoredtrex.m2",
+						["text"] = "hordearmoredtrex.m2",
+					}, -- [2]
 				},
 			}, -- [569]
 			{
@@ -7729,6 +8133,10 @@ WeakAuras.ModelPaths = {
 						["value"] = "WarpStalker.m2",
 						["text"] = "WarpStalker.m2",
 					}, -- [1]
+					{
+						["value"] = "warpstalker_low.m2",
+						["text"] = "warpstalker_low.m2",
+					}, -- [2]
 				},
 			}, -- [604]
 			{
@@ -7775,6 +8183,10 @@ WeakAuras.ModelPaths = {
 						["value"] = "WaterElemental_Purple.m2",
 						["text"] = "WaterElemental_Purple.m2",
 					}, -- [2]
+					{
+						["value"] = "waterelemental_nosplash.m2",
+						["text"] = "waterelemental_nosplash.m2",
+					}, -- [3]
 				},
 			}, -- [607]
 			{
@@ -7971,6 +8383,10 @@ WeakAuras.ModelPaths = {
 						["value"] = "WyvernPet.m2",
 						["text"] = "WyvernPet.m2",
 					}, -- [1]
+					{
+						["value"] = "wyvernpetgeneric.m2",
+						["text"] = "wyvernpetgeneric.m2",
+					}, -- [2]
 				},
 			}, -- [623]
 			{
@@ -8011,6 +8427,18 @@ WeakAuras.ModelPaths = {
 						["value"] = "YoggSaronTentacleThin.m2",
 						["text"] = "YoggSaronTentacleThin.m2",
 					}, -- [6]
+					{
+						["value"] = "cataclysm_tentacle.m2",
+						["text"] = "cataclysm_tentacle.m2",
+					}, -- [7]
+					{
+						["value"] = "yoggsarontentaclemace_lootable.m2",
+						["text"] = "yoggsarontentaclemace_lootable.m2",
+					}, -- [8]
+					{
+						["value"] = "yoggsarontentaclethin_vine.m2",
+						["text"] = "yoggsarontentaclethin_vine.m2",
+					}, -- [9]
 				},
 			}, -- [625]
 			{
@@ -8111,6 +8539,4390 @@ WeakAuras.ModelPaths = {
 					}, -- [1]
 				},
 			}, -- [634]
+			{
+				["value"] = "airspiritsmall",
+				["text"] = "airspiritsmall",
+				["children"] = {
+					{
+						["value"] = "airspiritsmall.m2",
+						["text"] = "airspiritsmall.m2",
+					}, -- [1]
+					{
+						["value"] = "airspiritsmalllesser.m2",
+						["text"] = "airspiritsmalllesser.m2",
+					}, -- [2]
+				},
+			}, -- [635]
+			{
+				["value"] = "alakir",
+				["text"] = "alakir",
+				["children"] = {
+					{
+						["value"] = "alakir.m2",
+						["text"] = "alakir.m2",
+					}, -- [1]
+				},
+			}, -- [636]
+			{
+				["value"] = "alliancelionmount",
+				["text"] = "alliancelionmount",
+				["children"] = {
+					{
+						["value"] = "alliancelion.m2",
+						["text"] = "alliancelion.m2",
+					}, -- [1]
+				},
+			}, -- [637]
+			{
+				["value"] = "alliancepvpmount",
+				["text"] = "alliancepvpmount",
+				["children"] = {
+					{
+						["value"] = "alliancepvpmount.m2",
+						["text"] = "alliancepvpmount.m2",
+					}, -- [1]
+				},
+			}, -- [638]
+			{
+				["value"] = "ammunae",
+				["text"] = "ammunae",
+				["children"] = {
+					{
+						["value"] = "ammunae.m2",
+						["text"] = "ammunae.m2",
+					}, -- [1]
+				},
+			}, -- [639]
+			{
+				["value"] = "ancientprotector_pet",
+				["text"] = "ancientprotector_pet",
+				["children"] = {
+					{
+						["value"] = "ancientprotectorpetfall.m2",
+						["text"] = "ancientprotectorpetfall.m2",
+					}, -- [1]
+					{
+						["value"] = "ancientprotectorpetspring.m2",
+						["text"] = "ancientprotectorpetspring.m2",
+					}, -- [2]
+					{
+						["value"] = "ancientprotectorpetsummer.m2",
+						["text"] = "ancientprotectorpetsummer.m2",
+					}, -- [3]
+					{
+						["value"] = "ancientprotectorpetwinter.m2",
+						["text"] = "ancientprotectorpetwinter.m2",
+					}, -- [4]
+				},
+			}, -- [640]
+			{
+				["value"] = "ancientseaturtle",
+				["text"] = "ancientseaturtle",
+				["children"] = {
+					{
+						["value"] = "ancientseaturtle.m2",
+						["text"] = "ancientseaturtle.m2",
+					}, -- [1]
+				},
+			}, -- [641]
+			{
+				["value"] = "ancientseaturtlefire",
+				["text"] = "ancientseaturtlefire",
+				["children"] = {
+					{
+						["value"] = "ancientseaturtlefire.m2",
+						["text"] = "ancientseaturtlefire.m2",
+					}, -- [1]
+				},
+			}, -- [642]
+			{
+				["value"] = "anjiautumnlight_bake_01",
+				["text"] = "anjiautumnlight_bake_01",
+				["children"] = {
+					{
+						["value"] = "anjiautumnlight_bake_01.m2",
+						["text"] = "anjiautumnlight_bake_01.m2",
+					}, -- [1]
+				},
+			}, -- [643]
+			{
+				["value"] = "apprentice_souschef",
+				["text"] = "apprentice_souschef",
+				["children"] = {
+					{
+						["value"] = "pa_apprentice_souschef.m2",
+						["text"] = "pa_apprentice_souschef.m2",
+					}, -- [1]
+				},
+			}, -- [644]
+			{
+				["value"] = "armadillo",
+				["text"] = "armadillo",
+				["children"] = {
+					{
+						["value"] = "armadillo.m2",
+						["text"] = "armadillo.m2",
+					}, -- [1]
+				},
+			}, -- [645]
+			{
+				["value"] = "avengingangel",
+				["text"] = "avengingangel",
+				["children"] = {
+					{
+						["value"] = "avengingangel.m2",
+						["text"] = "avengingangel.m2",
+					}, -- [1]
+				},
+			}, -- [646]
+			{
+				["value"] = "azshara",
+				["text"] = "azshara",
+				["children"] = {
+					{
+						["value"] = "azshara.m2",
+						["text"] = "azshara.m2",
+					}, -- [1]
+				},
+			}, -- [647]
+			{
+				["value"] = "babymoonkin",
+				["text"] = "babymoonkin",
+				["children"] = {
+					{
+						["value"] = "babymoonkin_ne.m2",
+						["text"] = "babymoonkin_ne.m2",
+					}, -- [1]
+					{
+						["value"] = "babymoonkin_ta.m2",
+						["text"] = "babymoonkin_ta.m2",
+					}, -- [2]
+				},
+			}, -- [648]
+			{
+				["value"] = "babyragnoros",
+				["text"] = "babyragnoros",
+				["children"] = {
+					{
+						["value"] = "babyragnoros.m2",
+						["text"] = "babyragnoros.m2",
+					}, -- [1]
+				},
+			}, -- [649]
+			{
+				["value"] = "babythundercrocodile",
+				["text"] = "babythundercrocodile",
+				["children"] = {
+					{
+						["value"] = "babythundercrocodile.m2",
+						["text"] = "babythundercrocodile.m2",
+					}, -- [1]
+				},
+			}, -- [650]
+			{
+				["value"] = "babytriceratops",
+				["text"] = "babytriceratops",
+				["children"] = {
+					{
+						["value"] = "babytriceratops.m2",
+						["text"] = "babytriceratops.m2",
+					}, -- [1]
+				},
+			}, -- [651]
+			{
+				["value"] = "balloon",
+				["text"] = "balloon",
+				["children"] = {
+					{
+						["value"] = "creature_balloon_01.m2",
+						["text"] = "creature_balloon_01.m2",
+					}, -- [1]
+				},
+			}, -- [652]
+			{
+				["value"] = "banelingpet",
+				["text"] = "banelingpet",
+				["children"] = {
+					{
+						["value"] = "baneling.m2",
+						["text"] = "baneling.m2",
+					}, -- [1]
+				},
+			}, -- [653]
+			{
+				["value"] = "bat",
+				["text"] = "bat",
+				["children"] = {
+					{
+						["value"] = "batmount.m2",
+						["text"] = "batmount.m2",
+					}, -- [1]
+					{
+						["value"] = "epicbatmount.m2",
+						["text"] = "epicbatmount.m2",
+					}, -- [2]
+				},
+			}, -- [654]
+			{
+				["value"] = "beaver",
+				["text"] = "beaver",
+				["children"] = {
+					{
+						["value"] = "beaver.m2",
+						["text"] = "beaver.m2",
+					}, -- [1]
+				},
+			}, -- [655]
+			{
+				["value"] = "beholdereye",
+				["text"] = "beholdereye",
+				["children"] = {
+					{
+						["value"] = "beholdereye.m2",
+						["text"] = "beholdereye.m2",
+					}, -- [1]
+				},
+			}, -- [656]
+			{
+				["value"] = "bloodgolem",
+				["text"] = "bloodgolem",
+				["children"] = {
+					{
+						["value"] = "bloodgolem.m2",
+						["text"] = "bloodgolem.m2",
+					}, -- [1]
+					{
+						["value"] = "bloodgolem_low.m2",
+						["text"] = "bloodgolem_low.m2",
+					}, -- [2]
+				},
+			}, -- [657]
+			{
+				["value"] = "bouldergiant",
+				["text"] = "bouldergiant",
+				["children"] = {
+					{
+						["value"] = "bouldergiant.m2",
+						["text"] = "bouldergiant.m2",
+					}, -- [1]
+				},
+			}, -- [658]
+			{
+				["value"] = "boundairelemental",
+				["text"] = "boundairelemental",
+				["children"] = {
+					{
+						["value"] = "boundairelemental.m2",
+						["text"] = "boundairelemental.m2",
+					}, -- [1]
+					{
+						["value"] = "unboundairelemental.m2",
+						["text"] = "unboundairelemental.m2",
+					}, -- [2]
+					{
+						["value"] = "unboundairelementallord.m2",
+						["text"] = "unboundairelementallord.m2",
+					}, -- [3]
+				},
+			}, -- [659]
+			{
+				["value"] = "boundearthelemental",
+				["text"] = "boundearthelemental",
+				["children"] = {
+					{
+						["value"] = "boundearthelemental.m2",
+						["text"] = "boundearthelemental.m2",
+					}, -- [1]
+					{
+						["value"] = "unboundearthelemental.m2",
+						["text"] = "unboundearthelemental.m2",
+					}, -- [2]
+					{
+						["value"] = "unboundearthelementallord.m2",
+						["text"] = "unboundearthelementallord.m2",
+					}, -- [3]
+					{
+						["value"] = "unboundearthelementallord_noparticles.m2",
+						["text"] = "unboundearthelementallord_noparticles.m2",
+					}, -- [4]
+				},
+			}, -- [660]
+			{
+				["value"] = "boundfireelemental",
+				["text"] = "boundfireelemental",
+				["children"] = {
+					{
+						["value"] = "boundfireelemental.m2",
+						["text"] = "boundfireelemental.m2",
+					}, -- [1]
+					{
+						["value"] = "unboundfireelemental.m2",
+						["text"] = "unboundfireelemental.m2",
+					}, -- [2]
+					{
+						["value"] = "unboundfireelementallord.m2",
+						["text"] = "unboundfireelementallord.m2",
+					}, -- [3]
+				},
+			}, -- [661]
+			{
+				["value"] = "boundwaterelemental",
+				["text"] = "boundwaterelemental",
+				["children"] = {
+					{
+						["value"] = "boundwaterelemental.m2",
+						["text"] = "boundwaterelemental.m2",
+					}, -- [1]
+					{
+						["value"] = "unboundwaterelemental.m2",
+						["text"] = "unboundwaterelemental.m2",
+					}, -- [2]
+				},
+			}, -- [662]
+			{
+				["value"] = "bubble_creature",
+				["text"] = "bubble_creature",
+				["children"] = {
+					{
+						["value"] = "bubble_creature.m2",
+						["text"] = "bubble_creature.m2",
+					}, -- [1]
+				},
+			}, -- [663]
+			{
+				["value"] = "bushchicken",
+				["text"] = "bushchicken",
+				["children"] = {
+					{
+						["value"] = "bushchicken.m2",
+						["text"] = "bushchicken.m2",
+					}, -- [1]
+				},
+			}, -- [664]
+			{
+				["value"] = "camel",
+				["text"] = "camel",
+				["children"] = {
+					{
+						["value"] = "camel.m2",
+						["text"] = "camel.m2",
+					}, -- [1]
+					{
+						["value"] = "camelmount.m2",
+						["text"] = "camelmount.m2",
+					}, -- [2]
+				},
+			}, -- [665]
+			{
+				["value"] = "cataclysmcrocodile",
+				["text"] = "cataclysmcrocodile",
+				["children"] = {
+					{
+						["value"] = "cataclysmcrocodile.m2",
+						["text"] = "cataclysmcrocodile.m2",
+					}, -- [1]
+				},
+			}, -- [666]
+			{
+				["value"] = "catapultball",
+				["text"] = "catapultball",
+				["children"] = {
+					{
+						["value"] = "catapultball01_creature.m2",
+						["text"] = "catapultball01_creature.m2",
+					}, -- [1]
+				},
+			}, -- [667]
+			{
+				["value"] = "celestialhuman",
+				["text"] = "celestialhuman",
+				["children"] = {
+					{
+						["value"] = "celestialhuman.m2",
+						["text"] = "celestialhuman.m2",
+					}, -- [1]
+				},
+			}, -- [668]
+			{
+				["value"] = "celestialserpent",
+				["text"] = "celestialserpent",
+				["children"] = {
+					{
+						["value"] = "celestialserpent.m2",
+						["text"] = "celestialserpent.m2",
+					}, -- [1]
+					{
+						["value"] = "celestialserpentmount.m2",
+						["text"] = "celestialserpentmount.m2",
+					}, -- [2]
+				},
+			}, -- [669]
+			{
+				["value"] = "cenarius",
+				["text"] = "cenarius",
+				["children"] = {
+					{
+						["value"] = "cenarius.m2",
+						["text"] = "cenarius.m2",
+					}, -- [1]
+				},
+			}, -- [670]
+			{
+				["value"] = "chenstormstout",
+				["text"] = "chenstormstout",
+				["children"] = {
+					{
+						["value"] = "chenstormstout.m2",
+						["text"] = "chenstormstout.m2",
+					}, -- [1]
+				},
+			}, -- [671]
+			{
+				["value"] = "chimera2",
+				["text"] = "chimera2",
+				["children"] = {
+					{
+						["value"] = "ironchimera.m2",
+						["text"] = "ironchimera.m2",
+					}, -- [1]
+				},
+			}, -- [672]
+			{
+				["value"] = "chimerabeast",
+				["text"] = "chimerabeast",
+				["children"] = {
+					{
+						["value"] = "chimerabeast.m2",
+						["text"] = "chimerabeast.m2",
+					}, -- [1]
+				},
+			}, -- [673]
+			{
+				["value"] = "chogall",
+				["text"] = "chogall",
+				["children"] = {
+					{
+						["value"] = "chogall.m2",
+						["text"] = "chogall.m2",
+					}, -- [1]
+					{
+						["value"] = "chogalldisciple.m2",
+						["text"] = "chogalldisciple.m2",
+					}, -- [2]
+				},
+			}, -- [674]
+			{
+				["value"] = "chogall_corrupt",
+				["text"] = "chogall_corrupt",
+				["children"] = {
+					{
+						["value"] = "chogall_corrupt.m2",
+						["text"] = "chogall_corrupt.m2",
+					}, -- [1]
+				},
+			}, -- [675]
+			{
+				["value"] = "chromaticdragonpet",
+				["text"] = "chromaticdragonpet",
+				["children"] = {
+					{
+						["value"] = "chromaticdragonpet.m2",
+						["text"] = "chromaticdragonpet.m2",
+					}, -- [1]
+				},
+			}, -- [676]
+			{
+				["value"] = "clockworkhorse",
+				["text"] = "clockworkhorse",
+				["children"] = {
+					{
+						["value"] = "clockworkhorse.m2",
+						["text"] = "clockworkhorse.m2",
+					}, -- [1]
+				},
+			}, -- [677]
+			{
+				["value"] = "cloudmount",
+				["text"] = "cloudmount",
+				["children"] = {
+					{
+						["value"] = "cloudmount.m2",
+						["text"] = "cloudmount.m2",
+					}, -- [1]
+				},
+			}, -- [678]
+			{
+				["value"] = "cookbotpet",
+				["text"] = "cookbotpet",
+				["children"] = {
+					{
+						["value"] = "cookbotpet.m2",
+						["text"] = "cookbotpet.m2",
+					}, -- [1]
+				},
+			}, -- [679]
+			{
+				["value"] = "corrupted_deathwing_missile",
+				["text"] = "corrupted_deathwing_missile",
+				["children"] = {
+					{
+						["value"] = "corrupted_deathwing_missile_creature.m2",
+						["text"] = "corrupted_deathwing_missile_creature.m2",
+					}, -- [1]
+				},
+			}, -- [680]
+			{
+				["value"] = "corruptedtentacle",
+				["text"] = "corruptedtentacle",
+				["children"] = {
+					{
+						["value"] = "corruptedtentacle.m2",
+						["text"] = "corruptedtentacle.m2",
+					}, -- [1]
+				},
+			}, -- [681]
+			{
+				["value"] = "crane",
+				["text"] = "crane",
+				["children"] = {
+					{
+						["value"] = "crane.m2",
+						["text"] = "crane.m2",
+					}, -- [1]
+					{
+						["value"] = "cranegod.m2",
+						["text"] = "cranegod.m2",
+					}, -- [2]
+					{
+						["value"] = "cranemount.m2",
+						["text"] = "cranemount.m2",
+					}, -- [3]
+				},
+			}, -- [682]
+			{
+				["value"] = "cranegodpet",
+				["text"] = "cranegodpet",
+				["children"] = {
+					{
+						["value"] = "cranegodpet.m2",
+						["text"] = "cranegodpet.m2",
+					}, -- [1]
+				},
+			}, -- [683]
+			{
+				["value"] = "crawlinghandpet",
+				["text"] = "crawlinghandpet",
+				["children"] = {
+					{
+						["value"] = "crawlinghandpet.m2",
+						["text"] = "crawlinghandpet.m2",
+					}, -- [1]
+				},
+			}, -- [684]
+			{
+				["value"] = "creature_grippinghatred",
+				["text"] = "creature_grippinghatred",
+				["children"] = {
+					{
+						["value"] = "creature_grippinghatred.m2",
+						["text"] = "creature_grippinghatred.m2",
+					}, -- [1]
+				},
+			}, -- [685]
+			{
+				["value"] = "creature_icecrown_bonepile",
+				["text"] = "creature_icecrown_bonepile",
+				["children"] = {
+					{
+						["value"] = "creature_icecrown_bonepile_01.m2",
+						["text"] = "creature_icecrown_bonepile_01.m2",
+					}, -- [1]
+				},
+			}, -- [686]
+			{
+				["value"] = "creature_seesaw",
+				["text"] = "creature_seesaw",
+				["children"] = {
+					{
+						["value"] = "creature_seesaw.m2",
+						["text"] = "creature_seesaw.m2",
+					}, -- [1]
+				},
+			}, -- [687]
+			{
+				["value"] = "cricket",
+				["text"] = "cricket",
+				["children"] = {
+					{
+						["value"] = "cricket.m2",
+						["text"] = "cricket.m2",
+					}, -- [1]
+				},
+			}, -- [688]
+			{
+				["value"] = "darkmoon_eye_pet",
+				["text"] = "darkmoon_eye_pet",
+				["children"] = {
+					{
+						["value"] = "darkmoon_eye_pet.m2",
+						["text"] = "darkmoon_eye_pet.m2",
+					}, -- [1]
+				},
+			}, -- [689]
+			{
+				["value"] = "darkmoondirewolfboss",
+				["text"] = "darkmoondirewolfboss",
+				["children"] = {
+					{
+						["value"] = "darkmoondirewolfboss.m2",
+						["text"] = "darkmoondirewolfboss.m2",
+					}, -- [1]
+				},
+			}, -- [690]
+			{
+				["value"] = "darkofknight",
+				["text"] = "darkofknight",
+				["children"] = {
+					{
+						["value"] = "darkofknight.m2",
+						["text"] = "darkofknight.m2",
+					}, -- [1]
+				},
+			}, -- [691]
+			{
+				["value"] = "darkphoenix",
+				["text"] = "darkphoenix",
+				["children"] = {
+					{
+						["value"] = "darkphoenix.m2",
+						["text"] = "darkphoenix.m2",
+					}, -- [1]
+					{
+						["value"] = "darkphoenixmount.m2",
+						["text"] = "darkphoenixmount.m2",
+					}, -- [2]
+				},
+			}, -- [692]
+			{
+				["value"] = "darkphoenixpet",
+				["text"] = "darkphoenixpet",
+				["children"] = {
+					{
+						["value"] = "darkphoenixpet_spectral.m2",
+						["text"] = "darkphoenixpet_spectral.m2",
+					}, -- [1]
+				},
+			}, -- [693]
+			{
+				["value"] = "deathwing",
+				["text"] = "deathwing",
+				["children"] = {
+					{
+						["value"] = "deathwing.m2",
+						["text"] = "deathwing.m2",
+					}, -- [1]
+				},
+			}, -- [694]
+			{
+				["value"] = "deathwingcorrupted",
+				["text"] = "deathwingcorrupted",
+				["children"] = {
+					{
+						["value"] = "deathwingcorrupted.m2",
+						["text"] = "deathwingcorrupted.m2",
+					}, -- [1]
+					{
+						["value"] = "deathwingcorruptedarml.m2",
+						["text"] = "deathwingcorruptedarml.m2",
+					}, -- [2]
+					{
+						["value"] = "deathwingcorruptedarmr.m2",
+						["text"] = "deathwingcorruptedarmr.m2",
+					}, -- [3]
+					{
+						["value"] = "deathwingcorruptedwingarml.m2",
+						["text"] = "deathwingcorruptedwingarml.m2",
+					}, -- [4]
+					{
+						["value"] = "deathwingcorruptedwingarmr.m2",
+						["text"] = "deathwingcorruptedwingarmr.m2",
+					}, -- [5]
+					{
+						["value"] = "smalldeathwingcorrupted.m2",
+						["text"] = "smalldeathwingcorrupted.m2",
+					}, -- [6]
+				},
+			}, -- [695]
+			{
+				["value"] = "deathwingcorruptedclaw",
+				["text"] = "deathwingcorruptedclaw",
+				["children"] = {
+					{
+						["value"] = "deathwingcorruptedclaw.m2",
+						["text"] = "deathwingcorruptedclaw.m2",
+					}, -- [1]
+					{
+						["value"] = "deathwingcorruptedclawr.m2",
+						["text"] = "deathwingcorruptedclawr.m2",
+					}, -- [2]
+				},
+			}, -- [696]
+			{
+				["value"] = "deathwingcorruptedjaw",
+				["text"] = "deathwingcorruptedjaw",
+				["children"] = {
+					{
+						["value"] = "deathwingcorruptedjaw.m2",
+						["text"] = "deathwingcorruptedjaw.m2",
+					}, -- [1]
+				},
+			}, -- [697]
+			{
+				["value"] = "deathwingcorruptedtail",
+				["text"] = "deathwingcorruptedtail",
+				["children"] = {
+					{
+						["value"] = "deathwingcorruptedtail.m2",
+						["text"] = "deathwingcorruptedtail.m2",
+					}, -- [1]
+				},
+			}, -- [698]
+			{
+				["value"] = "deathwingcorruptedwing",
+				["text"] = "deathwingcorruptedwing",
+				["children"] = {
+					{
+						["value"] = "deathwingcorruptedwing.m2",
+						["text"] = "deathwingcorruptedwing.m2",
+					}, -- [1]
+				},
+			}, -- [699]
+			{
+				["value"] = "deathwingelemental",
+				["text"] = "deathwingelemental",
+				["children"] = {
+					{
+						["value"] = "deathwingelemental.m2",
+						["text"] = "deathwingelemental.m2",
+					}, -- [1]
+				},
+			}, -- [700]
+			{
+				["value"] = "deathwinghuman",
+				["text"] = "deathwinghuman",
+				["children"] = {
+					{
+						["value"] = "deathwinghuman.m2",
+						["text"] = "deathwinghuman.m2",
+					}, -- [1]
+				},
+			}, -- [701]
+			{
+				["value"] = "deepholmgolem",
+				["text"] = "deepholmgolem",
+				["children"] = {
+					{
+						["value"] = "deepholmgolem.m2",
+						["text"] = "deepholmgolem.m2",
+					}, -- [1]
+				},
+			}, -- [702]
+			{
+				["value"] = "deepseacrab",
+				["text"] = "deepseacrab",
+				["children"] = {
+					{
+						["value"] = "deepseacrab.m2",
+						["text"] = "deepseacrab.m2",
+					}, -- [1]
+					{
+						["value"] = "deepseacrab_ghost.m2",
+						["text"] = "deepseacrab_ghost.m2",
+					}, -- [2]
+				},
+			}, -- [703]
+			{
+				["value"] = "deepseaturtle",
+				["text"] = "deepseaturtle",
+				["children"] = {
+					{
+						["value"] = "deepseaturtle.m2",
+						["text"] = "deepseaturtle.m2",
+					}, -- [1]
+				},
+			}, -- [704]
+			{
+				["value"] = "diablofetish",
+				["text"] = "diablofetish",
+				["children"] = {
+					{
+						["value"] = "diablofetish.m2",
+						["text"] = "diablofetish.m2",
+					}, -- [1]
+				},
+			}, -- [705]
+			{
+				["value"] = "djinn",
+				["text"] = "djinn",
+				["children"] = {
+					{
+						["value"] = "djinn.m2",
+						["text"] = "djinn.m2",
+					}, -- [1]
+				},
+			}, -- [706]
+			{
+				["value"] = "dragonatramedes",
+				["text"] = "dragonatramedes",
+				["children"] = {
+					{
+						["value"] = "dragonatramedes.m2",
+						["text"] = "dragonatramedes.m2",
+					}, -- [1]
+				},
+			}, -- [707]
+			{
+				["value"] = "dragonchromaticmount",
+				["text"] = "dragonchromaticmount",
+				["children"] = {
+					{
+						["value"] = "dragonchromaticmount.m2",
+						["text"] = "dragonchromaticmount.m2",
+					}, -- [1]
+				},
+			}, -- [708]
+			{
+				["value"] = "dragondeepholm",
+				["text"] = "dragondeepholm",
+				["children"] = {
+					{
+						["value"] = "dragondeepholm.m2",
+						["text"] = "dragondeepholm.m2",
+					}, -- [1]
+					{
+						["value"] = "dragondeepholmmount.m2",
+						["text"] = "dragondeepholmmount.m2",
+					}, -- [2]
+				},
+			}, -- [709]
+			{
+				["value"] = "dragonman",
+				["text"] = "dragonman",
+				["children"] = {
+					{
+						["value"] = "dragonman.m2",
+						["text"] = "dragonman.m2",
+					}, -- [1]
+					{
+						["value"] = "dragonman_var1.m2",
+						["text"] = "dragonman_var1.m2",
+					}, -- [2]
+				},
+			}, -- [710]
+			{
+				["value"] = "dragonmanhulk",
+				["text"] = "dragonmanhulk",
+				["children"] = {
+					{
+						["value"] = "dragonmanhulk.m2",
+						["text"] = "dragonmanhulk.m2",
+					}, -- [1]
+				},
+			}, -- [711]
+			{
+				["value"] = "dragonnefarianzombified",
+				["text"] = "dragonnefarianzombified",
+				["children"] = {
+					{
+						["value"] = "dragonnefarianzombified.m2",
+						["text"] = "dragonnefarianzombified.m2",
+					}, -- [1]
+				},
+			}, -- [712]
+			{
+				["value"] = "dragonprince",
+				["text"] = "dragonprince",
+				["children"] = {
+					{
+						["value"] = "dragonprince.m2",
+						["text"] = "dragonprince.m2",
+					}, -- [1]
+				},
+			}, -- [713]
+			{
+				["value"] = "dragonsinestra",
+				["text"] = "dragonsinestra",
+				["children"] = {
+					{
+						["value"] = "dragonsinestra.m2",
+						["text"] = "dragonsinestra.m2",
+					}, -- [1]
+					{
+						["value"] = "dragontarecgosa.m2",
+						["text"] = "dragontarecgosa.m2",
+					}, -- [2]
+				},
+			}, -- [714]
+			{
+				["value"] = "dragonskywall",
+				["text"] = "dragonskywall",
+				["children"] = {
+					{
+						["value"] = "dragonskywall.m2",
+						["text"] = "dragonskywall.m2",
+					}, -- [1]
+					{
+						["value"] = "dragonskywallmount.m2",
+						["text"] = "dragonskywallmount.m2",
+					}, -- [2]
+				},
+			}, -- [715]
+			{
+				["value"] = "dragonturtle",
+				["text"] = "dragonturtle",
+				["children"] = {
+					{
+						["value"] = "dragonturtle.m2",
+						["text"] = "dragonturtle.m2",
+					}, -- [1]
+					{
+						["value"] = "dragonturtleepic.m2",
+						["text"] = "dragonturtleepic.m2",
+					}, -- [2]
+					{
+						["value"] = "ridingdragonturtle.m2",
+						["text"] = "ridingdragonturtle.m2",
+					}, -- [3]
+					{
+						["value"] = "ridingdragonturtleepic.m2",
+						["text"] = "ridingdragonturtleepic.m2",
+					}, -- [4]
+				},
+			}, -- [716]
+			{
+				["value"] = "dragonwhelpcataclysm",
+				["text"] = "dragonwhelpcataclysm",
+				["children"] = {
+					{
+						["value"] = "dragonwhelpcataclysm.m2",
+						["text"] = "dragonwhelpcataclysm.m2",
+					}, -- [1]
+				},
+			}, -- [717]
+			{
+				["value"] = "dragonwhelpelementium",
+				["text"] = "dragonwhelpelementium",
+				["children"] = {
+					{
+						["value"] = "dragonwhelpelementium.m2",
+						["text"] = "dragonwhelpelementium.m2",
+					}, -- [1]
+				},
+			}, -- [718]
+			{
+				["value"] = "druidbeartroll",
+				["text"] = "druidbeartroll",
+				["children"] = {
+					{
+						["value"] = "druidbeartroll.m2",
+						["text"] = "druidbeartroll.m2",
+					}, -- [1]
+					{
+						["value"] = "druidbeartrollepic.m2",
+						["text"] = "druidbeartrollepic.m2",
+					}, -- [2]
+				},
+			}, -- [719]
+			{
+				["value"] = "druidbearworgen",
+				["text"] = "druidbearworgen",
+				["children"] = {
+					{
+						["value"] = "druidbearworgen.m2",
+						["text"] = "druidbearworgen.m2",
+					}, -- [1]
+					{
+						["value"] = "druidbearworgenepic.m2",
+						["text"] = "druidbearworgenepic.m2",
+					}, -- [2]
+				},
+			}, -- [720]
+			{
+				["value"] = "druidcattroll",
+				["text"] = "druidcattroll",
+				["children"] = {
+					{
+						["value"] = "druidcattroll.m2",
+						["text"] = "druidcattroll.m2",
+					}, -- [1]
+					{
+						["value"] = "druidcattrollepic.m2",
+						["text"] = "druidcattrollepic.m2",
+					}, -- [2]
+				},
+			}, -- [721]
+			{
+				["value"] = "druidcatworgen",
+				["text"] = "druidcatworgen",
+				["children"] = {
+					{
+						["value"] = "druidcatworgen.m2",
+						["text"] = "druidcatworgen.m2",
+					}, -- [1]
+					{
+						["value"] = "druidcatworgenepic.m2",
+						["text"] = "druidcatworgenepic.m2",
+					}, -- [2]
+				},
+			}, -- [722]
+			{
+				["value"] = "druidtravelalliance",
+				["text"] = "druidtravelalliance",
+				["children"] = {
+					{
+						["value"] = "druidtravelalliance.m2",
+						["text"] = "druidtravelalliance.m2",
+					}, -- [1]
+					{
+						["value"] = "druidtravelalliance_low01.m2",
+						["text"] = "druidtravelalliance_low01.m2",
+					}, -- [2]
+				},
+			}, -- [723]
+			{
+				["value"] = "druidtravelhorde",
+				["text"] = "druidtravelhorde",
+				["children"] = {
+					{
+						["value"] = "druidtravelhorde.m2",
+						["text"] = "druidtravelhorde.m2",
+					}, -- [1]
+				},
+			}, -- [724]
+			{
+				["value"] = "druidtreeform",
+				["text"] = "druidtreeform",
+				["children"] = {
+					{
+						["value"] = "druidtreeform.m2",
+						["text"] = "druidtreeform.m2",
+					}, -- [1]
+				},
+			}, -- [725]
+			{
+				["value"] = "earthen_onager_vehicle",
+				["text"] = "earthen_onager_vehicle",
+				["children"] = {
+					{
+						["value"] = "earthen_onager_vehicle.m2",
+						["text"] = "earthen_onager_vehicle.m2",
+					}, -- [1]
+				},
+			}, -- [726]
+			{
+				["value"] = "earthspiritsmall",
+				["text"] = "earthspiritsmall",
+				["children"] = {
+					{
+						["value"] = "earthspiritsmall.m2",
+						["text"] = "earthspiritsmall.m2",
+					}, -- [1]
+					{
+						["value"] = "earthspiritsmalllesser.m2",
+						["text"] = "earthspiritsmalllesser.m2",
+					}, -- [2]
+				},
+			}, -- [727]
+			{
+				["value"] = "elitegryphon",
+				["text"] = "elitegryphon",
+				["children"] = {
+					{
+						["value"] = "elitegryphon.m2",
+						["text"] = "elitegryphon.m2",
+					}, -- [1]
+					{
+						["value"] = "elitegryphonarmored.m2",
+						["text"] = "elitegryphonarmored.m2",
+					}, -- [2]
+				},
+			}, -- [728]
+			{
+				["value"] = "elitehippogryph",
+				["text"] = "elitehippogryph",
+				["children"] = {
+					{
+						["value"] = "elitehippogryph.m2",
+						["text"] = "elitehippogryph.m2",
+					}, -- [1]
+				},
+			}, -- [729]
+			{
+				["value"] = "elitewyvern",
+				["text"] = "elitewyvern",
+				["children"] = {
+					{
+						["value"] = "elitewyvern.m2",
+						["text"] = "elitewyvern.m2",
+					}, -- [1]
+					{
+						["value"] = "elitewyvernarmored.m2",
+						["text"] = "elitewyvernarmored.m2",
+					}, -- [2]
+				},
+			}, -- [730]
+			{
+				["value"] = "epicdruidflighttroll",
+				["text"] = "epicdruidflighttroll",
+				["children"] = {
+					{
+						["value"] = "epicdruidflighttroll.m2",
+						["text"] = "epicdruidflighttroll.m2",
+					}, -- [1]
+				},
+			}, -- [731]
+			{
+				["value"] = "epicdruidflightworgen",
+				["text"] = "epicdruidflightworgen",
+				["children"] = {
+					{
+						["value"] = "epicdruidflightworgen.m2",
+						["text"] = "epicdruidflightworgen.m2",
+					}, -- [1]
+				},
+			}, -- [732]
+			{
+				["value"] = "ettin",
+				["text"] = "ettin",
+				["children"] = {
+					{
+						["value"] = "ettin.m2",
+						["text"] = "ettin.m2",
+					}, -- [1]
+					{
+						["value"] = "throngus.m2",
+						["text"] = "throngus.m2",
+					}, -- [2]
+				},
+			}, -- [733]
+			{
+				["value"] = "eyeofkilrog_pet",
+				["text"] = "eyeofkilrog_pet",
+				["children"] = {
+					{
+						["value"] = "eyeofkilrog_blue_pet.m2",
+						["text"] = "eyeofkilrog_blue_pet.m2",
+					}, -- [1]
+				},
+			}, -- [734]
+			{
+				["value"] = "facelessmount",
+				["text"] = "facelessmount",
+				["children"] = {
+					{
+						["value"] = "facelessmount.m2",
+						["text"] = "facelessmount.m2",
+					}, -- [1]
+				},
+			}, -- [735]
+			{
+				["value"] = "facelessoneaquatic",
+				["text"] = "facelessoneaquatic",
+				["children"] = {
+					{
+						["value"] = "facelessoneaquatic.m2",
+						["text"] = "facelessoneaquatic.m2",
+					}, -- [1]
+				},
+			}, -- [736]
+			{
+				["value"] = "facelessonecaster",
+				["text"] = "facelessonecaster",
+				["children"] = {
+					{
+						["value"] = "facelessonecaster.m2",
+						["text"] = "facelessonecaster.m2",
+					}, -- [1]
+				},
+			}, -- [737]
+			{
+				["value"] = "faeriedragonmount",
+				["text"] = "faeriedragonmount",
+				["children"] = {
+					{
+						["value"] = "faeriedragonmount.m2",
+						["text"] = "faeriedragonmount.m2",
+					}, -- [1]
+				},
+			}, -- [738]
+			{
+				["value"] = "fandralfirecat",
+				["text"] = "fandralfirecat",
+				["children"] = {
+					{
+						["value"] = "fandralfirecat.m2",
+						["text"] = "fandralfirecat.m2",
+					}, -- [1]
+					{
+						["value"] = "fandralfirecatnoarmor.m2",
+						["text"] = "fandralfirecatnoarmor.m2",
+					}, -- [2]
+				},
+			}, -- [739]
+			{
+				["value"] = "fandralfirescorpion",
+				["text"] = "fandralfirescorpion",
+				["children"] = {
+					{
+						["value"] = "fandralfirescorpion.m2",
+						["text"] = "fandralfirescorpion.m2",
+					}, -- [1]
+				},
+			}, -- [740]
+			{
+				["value"] = "fandralstaghelm",
+				["text"] = "fandralstaghelm",
+				["children"] = {
+					{
+						["value"] = "fandralstaghelm.m2",
+						["text"] = "fandralstaghelm.m2",
+					}, -- [1]
+				},
+			}, -- [741]
+			{
+				["value"] = "felhippogryph",
+				["text"] = "felhippogryph",
+				["children"] = {
+					{
+						["value"] = "felhippogryph.m2",
+						["text"] = "felhippogryph.m2",
+					}, -- [1]
+					{
+						["value"] = "felhippogryphmount.m2",
+						["text"] = "felhippogryphmount.m2",
+					}, -- [2]
+				},
+			}, -- [742]
+			{
+				["value"] = "fireblock_shannox",
+				["text"] = "fireblock_shannox",
+				["children"] = {
+					{
+						["value"] = "creature_fireblock_shannox.m2",
+						["text"] = "creature_fireblock_shannox.m2",
+					}, -- [1]
+				},
+			}, -- [743]
+			{
+				["value"] = "fireelemental_kar",
+				["text"] = "fireelemental_kar",
+				["children"] = {
+					{
+						["value"] = "fireelemental_kar.m2",
+						["text"] = "fireelemental_kar.m2",
+					}, -- [1]
+				},
+			}, -- [744]
+			{
+				["value"] = "firehawk",
+				["text"] = "firehawk",
+				["children"] = {
+					{
+						["value"] = "firehawk.m2",
+						["text"] = "firehawk.m2",
+					}, -- [1]
+					{
+						["value"] = "firehawk_mount.m2",
+						["text"] = "firehawk_mount.m2",
+					}, -- [2]
+					{
+						["value"] = "firehawk_noarmor.m2",
+						["text"] = "firehawk_noarmor.m2",
+					}, -- [3]
+				},
+			}, -- [745]
+			{
+				["value"] = "firekitty",
+				["text"] = "firekitty",
+				["children"] = {
+					{
+						["value"] = "firekitty.m2",
+						["text"] = "firekitty.m2",
+					}, -- [1]
+				},
+			}, -- [746]
+			{
+				["value"] = "fireravengodmount",
+				["text"] = "fireravengodmount",
+				["children"] = {
+					{
+						["value"] = "fireravengodmount.m2",
+						["text"] = "fireravengodmount.m2",
+					}, -- [1]
+				},
+			}, -- [747]
+			{
+				["value"] = "firespider",
+				["text"] = "firespider",
+				["children"] = {
+					{
+						["value"] = "firespider.m2",
+						["text"] = "firespider.m2",
+					}, -- [1]
+				},
+			}, -- [748]
+			{
+				["value"] = "firespiderboss",
+				["text"] = "firespiderboss",
+				["children"] = {
+					{
+						["value"] = "firespiderboss.m2",
+						["text"] = "firespiderboss.m2",
+					}, -- [1]
+				},
+			}, -- [749]
+			{
+				["value"] = "firespiritsmall",
+				["text"] = "firespiritsmall",
+				["children"] = {
+					{
+						["value"] = "firespiritsmall.m2",
+						["text"] = "firespiritsmall.m2",
+					}, -- [1]
+					{
+						["value"] = "firespiritsmalllesser.m2",
+						["text"] = "firespiritsmalllesser.m2",
+					}, -- [2]
+				},
+			}, -- [750]
+			{
+				["value"] = "floatingscroll",
+				["text"] = "floatingscroll",
+				["children"] = {
+					{
+						["value"] = "floatingscroll.m2",
+						["text"] = "floatingscroll.m2",
+					}, -- [1]
+				},
+			}, -- [751]
+			{
+				["value"] = "flyingbook",
+				["text"] = "flyingbook",
+				["children"] = {
+					{
+						["value"] = "flyingbook_01.m2",
+						["text"] = "flyingbook_01.m2",
+					}, -- [1]
+					{
+						["value"] = "flyingbook_01_pet.m2",
+						["text"] = "flyingbook_01_pet.m2",
+					}, -- [2]
+					{
+						["value"] = "flyingbook_02.m2",
+						["text"] = "flyingbook_02.m2",
+					}, -- [3]
+					{
+						["value"] = "flyingbook_03.m2",
+						["text"] = "flyingbook_03.m2",
+					}, -- [4]
+					{
+						["value"] = "flyingbook_03_pet.m2",
+						["text"] = "flyingbook_03_pet.m2",
+					}, -- [5]
+				},
+			}, -- [752]
+			{
+				["value"] = "flyingpanther",
+				["text"] = "flyingpanther",
+				["children"] = {
+					{
+						["value"] = "flyingpanther.m2",
+						["text"] = "flyingpanther.m2",
+					}, -- [1]
+				},
+			}, -- [753]
+			{
+				["value"] = "fogcreature",
+				["text"] = "fogcreature",
+				["children"] = {
+					{
+						["value"] = "fogcreature.m2",
+						["text"] = "fogcreature.m2",
+					}, -- [1]
+				},
+			}, -- [754]
+			{
+				["value"] = "forestsprite",
+				["text"] = "forestsprite",
+				["children"] = {
+					{
+						["value"] = "forestsprite.m2",
+						["text"] = "forestsprite.m2",
+					}, -- [1]
+					{
+						["value"] = "forestsprite_low01.m2",
+						["text"] = "forestsprite_low01.m2",
+					}, -- [2]
+					{
+						["value"] = "spikysprite.m2",
+						["text"] = "spikysprite.m2",
+					}, -- [3]
+				},
+			}, -- [755]
+			{
+				["value"] = "foresttrollcouncilor",
+				["text"] = "foresttrollcouncilor",
+				["children"] = {
+					{
+						["value"] = "foresttrollcouncilor.m2",
+						["text"] = "foresttrollcouncilor.m2",
+					}, -- [1]
+				},
+			}, -- [756]
+			{
+				["value"] = "garrosh",
+				["text"] = "garrosh",
+				["children"] = {
+					{
+						["value"] = "garrosh.m2",
+						["text"] = "garrosh.m2",
+					}, -- [1]
+				},
+			}, -- [757]
+			{
+				["value"] = "garrosh2",
+				["text"] = "garrosh2",
+				["children"] = {
+					{
+						["value"] = "garrosh2.m2",
+						["text"] = "garrosh2.m2",
+					}, -- [1]
+					{
+						["value"] = "garrosh2_corrupted.m2",
+						["text"] = "garrosh2_corrupted.m2",
+					}, -- [2]
+					{
+						["value"] = "garrosh2lootable.m2",
+						["text"] = "garrosh2lootable.m2",
+					}, -- [3]
+				},
+			}, -- [758]
+			{
+				["value"] = "garroshhulked",
+				["text"] = "garroshhulked",
+				["children"] = {
+					{
+						["value"] = "garroshhulked.m2",
+						["text"] = "garroshhulked.m2",
+					}, -- [1]
+				},
+			}, -- [759]
+			{
+				["value"] = "geode",
+				["text"] = "geode",
+				["children"] = {
+					{
+						["value"] = "geode.m2",
+						["text"] = "geode.m2",
+					}, -- [1]
+				},
+			}, -- [760]
+			{
+				["value"] = "ghostlycharger",
+				["text"] = "ghostlycharger",
+				["children"] = {
+					{
+						["value"] = "ghostlycharger.m2",
+						["text"] = "ghostlycharger.m2",
+					}, -- [1]
+				},
+			}, -- [761]
+			{
+				["value"] = "giantdragonturtle",
+				["text"] = "giantdragonturtle",
+				["children"] = {
+					{
+						["value"] = "giantdragonturtle.m2",
+						["text"] = "giantdragonturtle.m2",
+					}, -- [1]
+				},
+			}, -- [762]
+			{
+				["value"] = "giantremora",
+				["text"] = "giantremora",
+				["children"] = {
+					{
+						["value"] = "giantremora.m2",
+						["text"] = "giantremora.m2",
+					}, -- [1]
+				},
+			}, -- [763]
+			{
+				["value"] = "gilgoblin",
+				["text"] = "gilgoblin",
+				["children"] = {
+					{
+						["value"] = "gilgoblin.m2",
+						["text"] = "gilgoblin.m2",
+					}, -- [1]
+				},
+			}, -- [764]
+			{
+				["value"] = "gilneasstagecoach",
+				["text"] = "gilneasstagecoach",
+				["children"] = {
+					{
+						["value"] = "gilneasstagecoach.m2",
+						["text"] = "gilneasstagecoach.m2",
+					}, -- [1]
+					{
+						["value"] = "gilneasstagecoach_carriage.m2",
+						["text"] = "gilneasstagecoach_carriage.m2",
+					}, -- [2]
+					{
+						["value"] = "gilneasstagecoach_harness.m2",
+						["text"] = "gilneasstagecoach_harness.m2",
+					}, -- [3]
+				},
+			}, -- [765]
+			{
+				["value"] = "gnomerockcuttercreature",
+				["text"] = "gnomerockcuttercreature",
+				["children"] = {
+					{
+						["value"] = "gnomerockcuttercreature.m2",
+						["text"] = "gnomerockcuttercreature.m2",
+					}, -- [1]
+				},
+			}, -- [766]
+			{
+				["value"] = "goat",
+				["text"] = "goat",
+				["children"] = {
+					{
+						["value"] = "goat.m2",
+						["text"] = "goat.m2",
+					}, -- [1]
+					{
+						["value"] = "goatmount.m2",
+						["text"] = "goatmount.m2",
+					}, -- [2]
+				},
+			}, -- [767]
+			{
+				["value"] = "goblin_riverboat_creature",
+				["text"] = "goblin_riverboat_creature",
+				["children"] = {
+					{
+						["value"] = "goblin_riverboat_creature.m2",
+						["text"] = "goblin_riverboat_creature.m2",
+					}, -- [1]
+					{
+						["value"] = "goblin_riverboat_creature_cannon_front.m2",
+						["text"] = "goblin_riverboat_creature_cannon_front.m2",
+					}, -- [2]
+					{
+						["value"] = "goblin_riverboat_creature_cannon_side.m2",
+						["text"] = "goblin_riverboat_creature_cannon_side.m2",
+					}, -- [3]
+				},
+			}, -- [768]
+			{
+				["value"] = "goblinbombbot",
+				["text"] = "goblinbombbot",
+				["children"] = {
+					{
+						["value"] = "goblinbombbot.m2",
+						["text"] = "goblinbombbot.m2",
+					}, -- [1]
+				},
+			}, -- [769]
+			{
+				["value"] = "goblinfemalekid",
+				["text"] = "goblinfemalekid",
+				["children"] = {
+					{
+						["value"] = "goblinfemalekid.m2",
+						["text"] = "goblinfemalekid.m2",
+					}, -- [1]
+				},
+			}, -- [770]
+			{
+				["value"] = "goblinglider",
+				["text"] = "goblinglider",
+				["children"] = {
+					{
+						["value"] = "goblinglider.m2",
+						["text"] = "goblinglider.m2",
+					}, -- [1]
+				},
+			}, -- [771]
+			{
+				["value"] = "goblinhotairballoonvehicle",
+				["text"] = "goblinhotairballoonvehicle",
+				["children"] = {
+					{
+						["value"] = "goblinhotairballoonvehicle.m2",
+						["text"] = "goblinhotairballoonvehicle.m2",
+					}, -- [1]
+				},
+			}, -- [772]
+			{
+				["value"] = "goblinhotrod",
+				["text"] = "goblinhotrod",
+				["children"] = {
+					{
+						["value"] = "goblinhotrod.m2",
+						["text"] = "goblinhotrod.m2",
+					}, -- [1]
+				},
+			}, -- [773]
+			{
+				["value"] = "goblinmale_corrupted",
+				["text"] = "goblinmale_corrupted",
+				["children"] = {
+					{
+						["value"] = "goblinmale_corrupted.m2",
+						["text"] = "goblinmale_corrupted.m2",
+					}, -- [1]
+				},
+			}, -- [774]
+			{
+				["value"] = "goblinmalekid",
+				["text"] = "goblinmalekid",
+				["children"] = {
+					{
+						["value"] = "goblinmalekid.m2",
+						["text"] = "goblinmalekid.m2",
+					}, -- [1]
+				},
+			}, -- [775]
+			{
+				["value"] = "goblinrocket",
+				["text"] = "goblinrocket",
+				["children"] = {
+					{
+						["value"] = "goblin_rocket.m2",
+						["text"] = "goblin_rocket.m2",
+					}, -- [1]
+				},
+			}, -- [776]
+			{
+				["value"] = "goblintrike",
+				["text"] = "goblintrike",
+				["children"] = {
+					{
+						["value"] = "goblintrike01.m2",
+						["text"] = "goblintrike01.m2",
+					}, -- [1]
+					{
+						["value"] = "goblintrike02.m2",
+						["text"] = "goblintrike02.m2",
+					}, -- [2]
+				},
+			}, -- [777]
+			{
+				["value"] = "goldfish",
+				["text"] = "goldfish",
+				["children"] = {
+					{
+						["value"] = "goldfish.m2",
+						["text"] = "goldfish.m2",
+					}, -- [1]
+				},
+			}, -- [778]
+			{
+				["value"] = "golemdwarven",
+				["text"] = "golemdwarven",
+				["children"] = {
+					{
+						["value"] = "golemdwarven.m2",
+						["text"] = "golemdwarven.m2",
+					}, -- [1]
+				},
+			}, -- [779]
+			{
+				["value"] = "greaterbeholder",
+				["text"] = "greaterbeholder",
+				["children"] = {
+					{
+						["value"] = "greaterbeholder.m2",
+						["text"] = "greaterbeholder.m2",
+					}, -- [1]
+				},
+			}, -- [780]
+			{
+				["value"] = "greaterslime",
+				["text"] = "greaterslime",
+				["children"] = {
+					{
+						["value"] = "greaterslime.m2",
+						["text"] = "greaterslime.m2",
+					}, -- [1]
+					{
+						["value"] = "greaterslime_blood.m2",
+						["text"] = "greaterslime_blood.m2",
+					}, -- [2]
+					{
+						["value"] = "greaterslime_bloodface.m2",
+						["text"] = "greaterslime_bloodface.m2",
+					}, -- [3]
+					{
+						["value"] = "greaterslime_brown.m2",
+						["text"] = "greaterslime_brown.m2",
+					}, -- [4]
+					{
+						["value"] = "greaterslime_corrupted.m2",
+						["text"] = "greaterslime_corrupted.m2",
+					}, -- [5]
+					{
+						["value"] = "greaterslime_corruptedface.m2",
+						["text"] = "greaterslime_corruptedface.m2",
+					}, -- [6]
+					{
+						["value"] = "greaterslime_sorted.m2",
+						["text"] = "greaterslime_sorted.m2",
+					}, -- [7]
+					{
+						["value"] = "greaterslime_unsorted.m2",
+						["text"] = "greaterslime_unsorted.m2",
+					}, -- [8]
+					{
+						["value"] = "greaterslime_water.m2",
+						["text"] = "greaterslime_water.m2",
+					}, -- [9]
+					{
+						["value"] = "greaterslime_watersha.m2",
+						["text"] = "greaterslime_watersha.m2",
+					}, -- [10]
+					{
+						["value"] = "greaterslimedeathwing.m2",
+						["text"] = "greaterslimedeathwing.m2",
+					}, -- [11]
+					{
+						["value"] = "greaterslimedeathwing_sorted.m2",
+						["text"] = "greaterslimedeathwing_sorted.m2",
+					}, -- [12]
+					{
+						["value"] = "greaterslimemercury.m2",
+						["text"] = "greaterslimemercury.m2",
+					}, -- [13]
+				},
+			}, -- [781]
+			{
+				["value"] = "grouper",
+				["text"] = "grouper",
+				["children"] = {
+					{
+						["value"] = "grouper.m2",
+						["text"] = "grouper.m2",
+					}, -- [1]
+				},
+			}, -- [782]
+			{
+				["value"] = "guildcreatures",
+				["text"] = "guildcreatures",
+				["children"] = {
+					{
+						["value"] = "alliancelionmount",
+						["text"] = "alliancelionmount",
+						["children"] = {
+							{
+								["value"] = "alliancelionmount.m2",
+								["text"] = "alliancelionmount.m2",
+							}, -- [1]
+						},
+					}, -- [1]
+				},
+			}, -- [783]
+			{
+				["value"] = "hellhound",
+				["text"] = "hellhound",
+				["children"] = {
+					{
+						["value"] = "hellhound.m2",
+						["text"] = "hellhound.m2",
+					}, -- [1]
+				},
+			}, -- [784]
+			{
+				["value"] = "hobgoblin",
+				["text"] = "hobgoblin",
+				["children"] = {
+					{
+						["value"] = "hobgoblin.m2",
+						["text"] = "hobgoblin.m2",
+					}, -- [1]
+				},
+			}, -- [785]
+			{
+				["value"] = "hoppingghost",
+				["text"] = "hoppingghost",
+				["children"] = {
+					{
+						["value"] = "hoppingghost.m2",
+						["text"] = "hoppingghost.m2",
+					}, -- [1]
+				},
+			}, -- [786]
+			{
+				["value"] = "hoptallus",
+				["text"] = "hoptallus",
+				["children"] = {
+					{
+						["value"] = "hoptallus.m2",
+						["text"] = "hoptallus.m2",
+					}, -- [1]
+				},
+			}, -- [787]
+			{
+				["value"] = "hordecaravan",
+				["text"] = "hordecaravan",
+				["children"] = {
+					{
+						["value"] = "hordecaravanvehicle.m2",
+						["text"] = "hordecaravanvehicle.m2",
+					}, -- [1]
+					{
+						["value"] = "hordecaravanvehicle_carriage.m2",
+						["text"] = "hordecaravanvehicle_carriage.m2",
+					}, -- [2]
+					{
+						["value"] = "hordecaravanvehicle_harness.m2",
+						["text"] = "hordecaravanvehicle_harness.m2",
+					}, -- [3]
+				},
+			}, -- [788]
+			{
+				["value"] = "hordepvpmount",
+				["text"] = "hordepvpmount",
+				["children"] = {
+					{
+						["value"] = "hordepvpmount.m2",
+						["text"] = "hordepvpmount.m2",
+					}, -- [1]
+				},
+			}, -- [789]
+			{
+				["value"] = "hordescorpionmount",
+				["text"] = "hordescorpionmount",
+				["children"] = {
+					{
+						["value"] = "hordescorpion.m2",
+						["text"] = "hordescorpion.m2",
+					}, -- [1]
+					{
+						["value"] = "hordescorpionmount.m2",
+						["text"] = "hordescorpionmount.m2",
+					}, -- [2]
+				},
+			}, -- [790]
+			{
+				["value"] = "hotairballoon_vehicle",
+				["text"] = "hotairballoon_vehicle",
+				["children"] = {
+					{
+						["value"] = "pa_hotairballoon_vehicle.m2",
+						["text"] = "pa_hotairballoon_vehicle.m2",
+					}, -- [1]
+				},
+			}, -- [791]
+			{
+				["value"] = "hozu",
+				["text"] = "hozu",
+				["children"] = {
+					{
+						["value"] = "hozumonkey.m2",
+						["text"] = "hozumonkey.m2",
+					}, -- [1]
+					{
+						["value"] = "hozumonkey_low01.m2",
+						["text"] = "hozumonkey_low01.m2",
+					}, -- [2]
+				},
+			}, -- [792]
+			{
+				["value"] = "humanmaleburied",
+				["text"] = "humanmaleburied",
+				["children"] = {
+					{
+						["value"] = "humanmaleburied.m2",
+						["text"] = "humanmaleburied.m2",
+					}, -- [1]
+				},
+			}, -- [793]
+			{
+				["value"] = "icetrollcouncilor",
+				["text"] = "icetrollcouncilor",
+				["children"] = {
+					{
+						["value"] = "icetrollcouncilor.m2",
+						["text"] = "icetrollcouncilor.m2",
+					}, -- [1]
+				},
+			}, -- [794]
+			{
+				["value"] = "illidan_past",
+				["text"] = "illidan_past",
+				["children"] = {
+					{
+						["value"] = "illidan_past.m2",
+						["text"] = "illidan_past.m2",
+					}, -- [1]
+				},
+			}, -- [795]
+			{
+				["value"] = "ironjuggernaut",
+				["text"] = "ironjuggernaut",
+				["children"] = {
+					{
+						["value"] = "ironjuggernaut.m2",
+						["text"] = "ironjuggernaut.m2",
+					}, -- [1]
+					{
+						["value"] = "ironjuggernaut_dungeondoll.m2",
+						["text"] = "ironjuggernaut_dungeondoll.m2",
+					}, -- [2]
+					{
+						["value"] = "ironjuggernautleftcannon.m2",
+						["text"] = "ironjuggernautleftcannon.m2",
+					}, -- [3]
+					{
+						["value"] = "ironjuggernautmount.m2",
+						["text"] = "ironjuggernautmount.m2",
+					}, -- [4]
+					{
+						["value"] = "ironjuggernautrightcannon.m2",
+						["text"] = "ironjuggernautrightcannon.m2",
+					}, -- [5]
+					{
+						["value"] = "ironjuggernautsawblade.m2",
+						["text"] = "ironjuggernautsawblade.m2",
+					}, -- [6]
+					{
+						["value"] = "ironjuggernauttailgun.m2",
+						["text"] = "ironjuggernauttailgun.m2",
+					}, -- [7]
+					{
+						["value"] = "ironjuggernauttailgunsolo.m2",
+						["text"] = "ironjuggernauttailgunsolo.m2",
+					}, -- [8]
+					{
+						["value"] = "ironjuggernauttopcannon.m2",
+						["text"] = "ironjuggernauttopcannon.m2",
+					}, -- [9]
+				},
+			}, -- [796]
+			{
+				["value"] = "isiset",
+				["text"] = "isiset",
+				["children"] = {
+					{
+						["value"] = "isiset.m2",
+						["text"] = "isiset.m2",
+					}, -- [1]
+				},
+			}, -- [797]
+			{
+				["value"] = "jadeserpentgodpet",
+				["text"] = "jadeserpentgodpet",
+				["children"] = {
+					{
+						["value"] = "jadeserpentgodpet.m2",
+						["text"] = "jadeserpentgodpet.m2",
+					}, -- [1]
+				},
+			}, -- [798]
+			{
+				["value"] = "jeweledgnome",
+				["text"] = "jeweledgnome",
+				["children"] = {
+					{
+						["value"] = "jeweledgnome.m2",
+						["text"] = "jeweledgnome.m2",
+					}, -- [1]
+				},
+			}, -- [799]
+			{
+				["value"] = "jinyu",
+				["text"] = "jinyu",
+				["children"] = {
+					{
+						["value"] = "jinyu.m2",
+						["text"] = "jinyu.m2",
+					}, -- [1]
+				},
+			}, -- [800]
+			{
+				["value"] = "jungletrollcouncilor",
+				["text"] = "jungletrollcouncilor",
+				["children"] = {
+					{
+						["value"] = "jungletrollcouncilor.m2",
+						["text"] = "jungletrollcouncilor.m2",
+					}, -- [1]
+				},
+			}, -- [801]
+			{
+				["value"] = "karshsteelbendermolten",
+				["text"] = "karshsteelbendermolten",
+				["children"] = {
+					{
+						["value"] = "karshsteelbendermolten.m2",
+						["text"] = "karshsteelbendermolten.m2",
+					}, -- [1]
+				},
+			}, -- [802]
+			{
+				["value"] = "korkronelitewolf",
+				["text"] = "korkronelitewolf",
+				["children"] = {
+					{
+						["value"] = "korkronelitewolf.m2",
+						["text"] = "korkronelitewolf.m2",
+					}, -- [1]
+				},
+			}, -- [803]
+			{
+				["value"] = "kunautumnlight",
+				["text"] = "kunautumnlight",
+				["children"] = {
+					{
+						["value"] = "kunautumnlight_bake_01.m2",
+						["text"] = "kunautumnlight_bake_01.m2",
+					}, -- [1]
+				},
+			}, -- [804]
+			{
+				["value"] = "ladynazjar",
+				["text"] = "ladynazjar",
+				["children"] = {
+					{
+						["value"] = "ladynazjar.m2",
+						["text"] = "ladynazjar.m2",
+					}, -- [1]
+				},
+			}, -- [805]
+			{
+				["value"] = "lanternpet",
+				["text"] = "lanternpet",
+				["children"] = {
+					{
+						["value"] = "be_lantern_01_pet.m2",
+						["text"] = "be_lantern_01_pet.m2",
+					}, -- [1]
+					{
+						["value"] = "dr_lantern_01_pet.m2",
+						["text"] = "dr_lantern_01_pet.m2",
+					}, -- [2]
+					{
+						["value"] = "lunarnewyearlantern_alliance_hanging_pet.m2",
+						["text"] = "lunarnewyearlantern_alliance_hanging_pet.m2",
+					}, -- [3]
+					{
+						["value"] = "lunarnewyearlantern_horde_hanging_pet.m2",
+						["text"] = "lunarnewyearlantern_horde_hanging_pet.m2",
+					}, -- [4]
+				},
+			}, -- [806]
+			{
+				["value"] = "lashersunflower",
+				["text"] = "lashersunflower",
+				["children"] = {
+					{
+						["value"] = "lasher_sunflower.m2",
+						["text"] = "lasher_sunflower.m2",
+					}, -- [1]
+				},
+			}, -- [807]
+			{
+				["value"] = "lavaworm",
+				["text"] = "lavaworm",
+				["children"] = {
+					{
+						["value"] = "lavaworm.m2",
+						["text"] = "lavaworm.m2",
+					}, -- [1]
+					{
+						["value"] = "lavaworm_02.m2",
+						["text"] = "lavaworm_02.m2",
+					}, -- [2]
+					{
+						["value"] = "lavaworm_03.m2",
+						["text"] = "lavaworm_03.m2",
+					}, -- [3]
+				},
+			}, -- [808]
+			{
+				["value"] = "leviathan",
+				["text"] = "leviathan",
+				["children"] = {
+					{
+						["value"] = "leviathan.m2",
+						["text"] = "leviathan.m2",
+					}, -- [1]
+					{
+						["value"] = "leviathan_tentacle.m2",
+						["text"] = "leviathan_tentacle.m2",
+					}, -- [2]
+					{
+						["value"] = "leviathan_tentacle_tail.m2",
+						["text"] = "leviathan_tentacle_tail.m2",
+					}, -- [3]
+				},
+			}, -- [809]
+			{
+				["value"] = "lillianssoul",
+				["text"] = "lillianssoul",
+				["children"] = {
+					{
+						["value"] = "lillianssoul.m2",
+						["text"] = "lillianssoul.m2",
+					}, -- [1]
+				},
+			}, -- [810]
+			{
+				["value"] = "liquidmagmagiant",
+				["text"] = "liquidmagmagiant",
+				["children"] = {
+					{
+						["value"] = "liquidmagmagiant.m2",
+						["text"] = "liquidmagmagiant.m2",
+					}, -- [1]
+				},
+			}, -- [811]
+			{
+				["value"] = "lostisles_carnivorousplant",
+				["text"] = "lostisles_carnivorousplant",
+				["children"] = {
+					{
+						["value"] = "lostisles_carnivorousplant01_creature.m2",
+						["text"] = "lostisles_carnivorousplant01_creature.m2",
+					}, -- [1]
+					{
+						["value"] = "lostisles_carnivorousplant01_creature_redspitter.m2",
+						["text"] = "lostisles_carnivorousplant01_creature_redspitter.m2",
+					}, -- [2]
+					{
+						["value"] = "lostisles_carnivorousplant02_creature.m2",
+						["text"] = "lostisles_carnivorousplant02_creature.m2",
+					}, -- [3]
+					{
+						["value"] = "lostisles_carnivorousplant02_creature_freezer.m2",
+						["text"] = "lostisles_carnivorousplant02_creature_freezer.m2",
+					}, -- [4]
+				},
+			}, -- [812]
+			{
+				["value"] = "mage_flameorb",
+				["text"] = "mage_flameorb",
+				["children"] = {
+					{
+						["value"] = "mage_flameorb_01.m2",
+						["text"] = "mage_flameorb_01.m2",
+					}, -- [1]
+					{
+						["value"] = "mage_flameorb_02.m2",
+						["text"] = "mage_flameorb_02.m2",
+					}, -- [2]
+				},
+			}, -- [813]
+			{
+				["value"] = "magmagiant",
+				["text"] = "magmagiant",
+				["children"] = {
+					{
+						["value"] = "magmagiant.m2",
+						["text"] = "magmagiant.m2",
+					}, -- [1]
+					{
+						["value"] = "magmagiant_legleft.m2",
+						["text"] = "magmagiant_legleft.m2",
+					}, -- [2]
+					{
+						["value"] = "magmagiant_legright.m2",
+						["text"] = "magmagiant_legright.m2",
+					}, -- [3]
+				},
+			}, -- [814]
+			{
+				["value"] = "malfurionstormrage",
+				["text"] = "malfurionstormrage",
+				["children"] = {
+					{
+						["value"] = "malfurionstormrage.m2",
+						["text"] = "malfurionstormrage.m2",
+					}, -- [1]
+				},
+			}, -- [815]
+			{
+				["value"] = "malorne",
+				["text"] = "malorne",
+				["children"] = {
+					{
+						["value"] = "malorne.m2",
+						["text"] = "malorne.m2",
+					}, -- [1]
+				},
+			}, -- [816]
+			{
+				["value"] = "mantid",
+				["text"] = "mantid",
+				["children"] = {
+					{
+						["value"] = "mantid.m2",
+						["text"] = "mantid.m2",
+					}, -- [1]
+					{
+						["value"] = "mantid_low01.m2",
+						["text"] = "mantid_low01.m2",
+					}, -- [2]
+					{
+						["value"] = "mantid_low03.m2",
+						["text"] = "mantid_low03.m2",
+					}, -- [3]
+					{
+						["value"] = "mantid_low03_wingednoshadow.m2",
+						["text"] = "mantid_low03_wingednoshadow.m2",
+					}, -- [4]
+				},
+			}, -- [817]
+			{
+				["value"] = "mantid_1batch",
+				["text"] = "mantid_1batch",
+				["children"] = {
+					{
+						["value"] = "mantid_1batch.m2",
+						["text"] = "mantid_1batch.m2",
+					}, -- [1]
+				},
+			}, -- [818]
+			{
+				["value"] = "mantid_bomb_amber",
+				["text"] = "mantid_bomb_amber",
+				["children"] = {
+					{
+						["value"] = "mantid_bomb_amber_journal.m2",
+						["text"] = "mantid_bomb_amber_journal.m2",
+					}, -- [1]
+				},
+			}, -- [819]
+			{
+				["value"] = "mantidcommander",
+				["text"] = "mantidcommander",
+				["children"] = {
+					{
+						["value"] = "mantidcommander.m2",
+						["text"] = "mantidcommander.m2",
+					}, -- [1]
+				},
+			}, -- [820]
+			{
+				["value"] = "mantidgrandvizier",
+				["text"] = "mantidgrandvizier",
+				["children"] = {
+					{
+						["value"] = "mantidgrandvizier.m2",
+						["text"] = "mantidgrandvizier.m2",
+					}, -- [1]
+				},
+			}, -- [821]
+			{
+				["value"] = "mantidlord",
+				["text"] = "mantidlord",
+				["children"] = {
+					{
+						["value"] = "mantidlord.m2",
+						["text"] = "mantidlord.m2",
+					}, -- [1]
+				},
+			}, -- [822]
+			{
+				["value"] = "mantidqueen",
+				["text"] = "mantidqueen",
+				["children"] = {
+					{
+						["value"] = "mantidqueen.m2",
+						["text"] = "mantidqueen.m2",
+					}, -- [1]
+				},
+			}, -- [823]
+			{
+				["value"] = "mantidtank",
+				["text"] = "mantidtank",
+				["children"] = {
+					{
+						["value"] = "mantidtank.m2",
+						["text"] = "mantidtank.m2",
+					}, -- [1]
+					{
+						["value"] = "mantidtank_damaged.m2",
+						["text"] = "mantidtank_damaged.m2",
+					}, -- [2]
+					{
+						["value"] = "mantidtank_low01.m2",
+						["text"] = "mantidtank_low01.m2",
+					}, -- [3]
+				},
+			}, -- [824]
+			{
+				["value"] = "mastiff",
+				["text"] = "mastiff",
+				["children"] = {
+					{
+						["value"] = "mastiff.m2",
+						["text"] = "mastiff.m2",
+					}, -- [1]
+				},
+			}, -- [825]
+			{
+				["value"] = "mechanicalrabbit",
+				["text"] = "mechanicalrabbit",
+				["children"] = {
+					{
+						["value"] = "mechanicalrabbit.m2",
+						["text"] = "mechanicalrabbit.m2",
+					}, -- [1]
+				},
+			}, -- [826]
+			{
+				["value"] = "mercilessone",
+				["text"] = "mercilessone",
+				["children"] = {
+					{
+						["value"] = "mercilessone.m2",
+						["text"] = "mercilessone.m2",
+					}, -- [1]
+				},
+			}, -- [827]
+			{
+				["value"] = "mistfox",
+				["text"] = "mistfox",
+				["children"] = {
+					{
+						["value"] = "mistfox.m2",
+						["text"] = "mistfox.m2",
+					}, -- [1]
+				},
+			}, -- [828]
+			{
+				["value"] = "mogu",
+				["text"] = "mogu",
+				["children"] = {
+					{
+						["value"] = "mogu.m2",
+						["text"] = "mogu.m2",
+					}, -- [1]
+					{
+						["value"] = "mogu_1batch_01.m2",
+						["text"] = "mogu_1batch_01.m2",
+					}, -- [2]
+					{
+						["value"] = "mogu_1batch_02.m2",
+						["text"] = "mogu_1batch_02.m2",
+					}, -- [3]
+					{
+						["value"] = "mogu_1batch_03.m2",
+						["text"] = "mogu_1batch_03.m2",
+					}, -- [4]
+					{
+						["value"] = "mogulieutenant.m2",
+						["text"] = "mogulieutenant.m2",
+					}, -- [5]
+				},
+			}, -- [829]
+			{
+				["value"] = "mogu1b_low_statue",
+				["text"] = "mogu1b_low_statue",
+				["children"] = {
+					{
+						["value"] = "mogu1b_low_statue.m2",
+						["text"] = "mogu1b_low_statue.m2",
+					}, -- [1]
+				},
+			}, -- [830]
+			{
+				["value"] = "mogu_lightningdrill_creature",
+				["text"] = "mogu_lightningdrill_creature",
+				["children"] = {
+					{
+						["value"] = "mogu_lightningdrill_creature.m2",
+						["text"] = "mogu_lightningdrill_creature.m2",
+					}, -- [1]
+				},
+			}, -- [831]
+			{
+				["value"] = "mogufemale",
+				["text"] = "mogufemale",
+				["children"] = {
+					{
+						["value"] = "mogufemale_moon.m2",
+						["text"] = "mogufemale_moon.m2",
+					}, -- [1]
+					{
+						["value"] = "mogufemale_sun.m2",
+						["text"] = "mogufemale_sun.m2",
+					}, -- [2]
+				},
+			}, -- [832]
+			{
+				["value"] = "moguking",
+				["text"] = "moguking",
+				["children"] = {
+					{
+						["value"] = "moguking.m2",
+						["text"] = "moguking.m2",
+					}, -- [1]
+				},
+			}, -- [833]
+			{
+				["value"] = "mogutitan",
+				["text"] = "mogutitan",
+				["children"] = {
+					{
+						["value"] = "mogutitan.m2",
+						["text"] = "mogutitan.m2",
+					}, -- [1]
+				},
+			}, -- [834]
+			{
+				["value"] = "molten_meteor",
+				["text"] = "molten_meteor",
+				["children"] = {
+					{
+						["value"] = "molten_meteor.m2",
+						["text"] = "molten_meteor.m2",
+					}, -- [1]
+				},
+			}, -- [835]
+			{
+				["value"] = "moltengiant",
+				["text"] = "moltengiant",
+				["children"] = {
+					{
+						["value"] = "moltengiant.m2",
+						["text"] = "moltengiant.m2",
+					}, -- [1]
+				},
+			}, -- [836]
+			{
+				["value"] = "monk_xuen_low",
+				["text"] = "monk_xuen_low",
+				["children"] = {
+					{
+						["value"] = "monk_xuen_low.m2",
+						["text"] = "monk_xuen_low.m2",
+					}, -- [1]
+				},
+			}, -- [837]
+			{
+				["value"] = "monkey",
+				["text"] = "monkey",
+				["children"] = {
+					{
+						["value"] = "monkey.m2",
+						["text"] = "monkey.m2",
+					}, -- [1]
+					{
+						["value"] = "monkey_fez.m2",
+						["text"] = "monkey_fez.m2",
+					}, -- [2]
+				},
+			}, -- [838]
+			{
+				["value"] = "monkeyking",
+				["text"] = "monkeyking",
+				["children"] = {
+					{
+						["value"] = "hozumonkeyking.m2",
+						["text"] = "hozumonkeyking.m2",
+					}, -- [1]
+				},
+			}, -- [839]
+			{
+				["value"] = "monstrouseel",
+				["text"] = "monstrouseel",
+				["children"] = {
+					{
+						["value"] = "monstrouseel.m2",
+						["text"] = "monstrouseel.m2",
+					}, -- [1]
+				},
+			}, -- [840]
+			{
+				["value"] = "murozond",
+				["text"] = "murozond",
+				["children"] = {
+					{
+						["value"] = "murozond.m2",
+						["text"] = "murozond.m2",
+					}, -- [1]
+				},
+			}, -- [841]
+			{
+				["value"] = "mushanbeast",
+				["text"] = "mushanbeast",
+				["children"] = {
+					{
+						["value"] = "mushanbeast.m2",
+						["text"] = "mushanbeast.m2",
+					}, -- [1]
+					{
+						["value"] = "mushanbeastmount.m2",
+						["text"] = "mushanbeastmount.m2",
+					}, -- [2]
+				},
+			}, -- [842]
+			{
+				["value"] = "naga",
+				["text"] = "naga",
+				["children"] = {
+					{
+						["value"] = "nagafemale_low01.m2",
+						["text"] = "nagafemale_low01.m2",
+					}, -- [1]
+					{
+						["value"] = "nagamale_low01.m2",
+						["text"] = "nagamale_low01.m2",
+					}, -- [2]
+				},
+			}, -- [843]
+			{
+				["value"] = "neptulon",
+				["text"] = "neptulon",
+				["children"] = {
+					{
+						["value"] = "neptulon.m2",
+						["text"] = "neptulon.m2",
+					}, -- [1]
+				},
+			}, -- [844]
+			{
+				["value"] = "nozdormu",
+				["text"] = "nozdormu",
+				["children"] = {
+					{
+						["value"] = "nozdormu.m2",
+						["text"] = "nozdormu.m2",
+					}, -- [1]
+					{
+						["value"] = "nozdormu2.m2",
+						["text"] = "nozdormu2.m2",
+					}, -- [2]
+				},
+			}, -- [845]
+			{
+				["value"] = "nozdormudragon",
+				["text"] = "nozdormudragon",
+				["children"] = {
+					{
+						["value"] = "nozdormudragon.m2",
+						["text"] = "nozdormudragon.m2",
+					}, -- [1]
+				},
+			}, -- [846]
+			{
+				["value"] = "ograid_engine_02",
+				["text"] = "ograid_engine_02",
+				["children"] = {
+					{
+						["value"] = "ograid_engine_02.m2",
+						["text"] = "ograid_engine_02.m2",
+					}, -- [1]
+				},
+			}, -- [847]
+			{
+				["value"] = "onyxiaundead",
+				["text"] = "onyxiaundead",
+				["children"] = {
+					{
+						["value"] = "onyxiaundead.m2",
+						["text"] = "onyxiaundead.m2",
+					}, -- [1]
+				},
+			}, -- [848]
+			{
+				["value"] = "onyxpanther",
+				["text"] = "onyxpanther",
+				["children"] = {
+					{
+						["value"] = "onyxpanther.m2",
+						["text"] = "onyxpanther.m2",
+					}, -- [1]
+				},
+			}, -- [849]
+			{
+				["value"] = "orc1batch",
+				["text"] = "orc1batch",
+				["children"] = {
+					{
+						["value"] = "orcfemale_1batch_1.m2",
+						["text"] = "orcfemale_1batch_1.m2",
+					}, -- [1]
+					{
+						["value"] = "orcfemale_1batch_2.m2",
+						["text"] = "orcfemale_1batch_2.m2",
+					}, -- [2]
+					{
+						["value"] = "orcmale_1batch_1.m2",
+						["text"] = "orcmale_1batch_1.m2",
+					}, -- [3]
+					{
+						["value"] = "orcmale_1batch_2.m2",
+						["text"] = "orcmale_1batch_2.m2",
+					}, -- [4]
+				},
+			}, -- [850]
+			{
+				["value"] = "orca_druid",
+				["text"] = "orca_druid",
+				["children"] = {
+					{
+						["value"] = "orca_druid.m2",
+						["text"] = "orca_druid.m2",
+					}, -- [1]
+				},
+			}, -- [851]
+			{
+				["value"] = "orcmalepeasant",
+				["text"] = "orcmalepeasant",
+				["children"] = {
+					{
+						["value"] = "orcmalepeasantgold.m2",
+						["text"] = "orcmalepeasantgold.m2",
+					}, -- [1]
+				},
+			}, -- [852]
+			{
+				["value"] = "orcsupersoldier",
+				["text"] = "orcsupersoldier",
+				["children"] = {
+					{
+						["value"] = "orcsupersoldier.m2",
+						["text"] = "orcsupersoldier.m2",
+					}, -- [1]
+				},
+			}, -- [853]
+			{
+				["value"] = "ornatebloodgolem",
+				["text"] = "ornatebloodgolem",
+				["children"] = {
+					{
+						["value"] = "ornatebloodgolem.m2",
+						["text"] = "ornatebloodgolem.m2",
+					}, -- [1]
+				},
+			}, -- [854]
+			{
+				["value"] = "otter",
+				["text"] = "otter",
+				["children"] = {
+					{
+						["value"] = "otter.m2",
+						["text"] = "otter.m2",
+					}, -- [1]
+				},
+			}, -- [855]
+			{
+				["value"] = "overfiend",
+				["text"] = "overfiend",
+				["children"] = {
+					{
+						["value"] = "overfiend.m2",
+						["text"] = "overfiend.m2",
+					}, -- [1]
+				},
+			}, -- [856]
+			{
+				["value"] = "owlghost_green",
+				["text"] = "owlghost_green",
+				["children"] = {
+					{
+						["value"] = "owlghost_green.m2",
+						["text"] = "owlghost_green.m2",
+					}, -- [1]
+				},
+			}, -- [857]
+			{
+				["value"] = "pa_brewrickshaw_vehicle",
+				["text"] = "pa_brewrickshaw_vehicle",
+				["children"] = {
+					{
+						["value"] = "pa_brewrickshaw_vehicle.m2",
+						["text"] = "pa_brewrickshaw_vehicle.m2",
+					}, -- [1]
+				},
+			}, -- [858]
+			{
+				["value"] = "pa_keg_creature",
+				["text"] = "pa_keg_creature",
+				["children"] = {
+					{
+						["value"] = "pa_keg_creature.m2",
+						["text"] = "pa_keg_creature.m2",
+					}, -- [1]
+				},
+			}, -- [859]
+			{
+				["value"] = "pa_kite_lamp",
+				["text"] = "pa_kite_lamp",
+				["children"] = {
+					{
+						["value"] = "pa_kite_lamp_creature.m2",
+						["text"] = "pa_kite_lamp_creature.m2",
+					}, -- [1]
+				},
+			}, -- [860]
+			{
+				["value"] = "pa_kites",
+				["text"] = "pa_kites",
+				["children"] = {
+					{
+						["value"] = "pa_kite_02_creature.m2",
+						["text"] = "pa_kite_02_creature.m2",
+					}, -- [1]
+					{
+						["value"] = "pa_kite_03_creature.m2",
+						["text"] = "pa_kite_03_creature.m2",
+					}, -- [2]
+				},
+			}, -- [861]
+			{
+				["value"] = "pa_rickshaw_01vehicle",
+				["text"] = "pa_rickshaw_01vehicle",
+				["children"] = {
+					{
+						["value"] = "pa_rickshaw_01vehicle.m2",
+						["text"] = "pa_rickshaw_01vehicle.m2",
+					}, -- [1]
+				},
+			}, -- [862]
+			{
+				["value"] = "pandarenfemalekid",
+				["text"] = "pandarenfemalekid",
+				["children"] = {
+					{
+						["value"] = "lili.m2",
+						["text"] = "lili.m2",
+					}, -- [1]
+					{
+						["value"] = "pandarenfemalekid.m2",
+						["text"] = "pandarenfemalekid.m2",
+					}, -- [2]
+				},
+			}, -- [863]
+			{
+				["value"] = "pandarenkitemount",
+				["text"] = "pandarenkitemount",
+				["children"] = {
+					{
+						["value"] = "pandarenkitemount.m2",
+						["text"] = "pandarenkitemount.m2",
+					}, -- [1]
+				},
+			}, -- [864]
+			{
+				["value"] = "pandarenmalekid",
+				["text"] = "pandarenmalekid",
+				["children"] = {
+					{
+						["value"] = "pandarenmalekid.m2",
+						["text"] = "pandarenmalekid.m2",
+					}, -- [1]
+				},
+			}, -- [865]
+			{
+				["value"] = "pandarenmalekid_basic",
+				["text"] = "pandarenmalekid_basic",
+				["children"] = {
+					{
+						["value"] = "pandarenmalekid_basic.m2",
+						["text"] = "pandarenmalekid_basic.m2",
+					}, -- [1]
+				},
+			}, -- [866]
+			{
+				["value"] = "pandarenphoenixmount",
+				["text"] = "pandarenphoenixmount",
+				["children"] = {
+					{
+						["value"] = "pandarenphoenixmount.m2",
+						["text"] = "pandarenphoenixmount.m2",
+					}, -- [1]
+				},
+			}, -- [867]
+			{
+				["value"] = "pandarenserpent",
+				["text"] = "pandarenserpent",
+				["children"] = {
+					{
+						["value"] = "pandarenserpent.m2",
+						["text"] = "pandarenserpent.m2",
+					}, -- [1]
+					{
+						["value"] = "pandarenserpent_lightning.m2",
+						["text"] = "pandarenserpent_lightning.m2",
+					}, -- [2]
+					{
+						["value"] = "pandarenserpent_low.m2",
+						["text"] = "pandarenserpent_low.m2",
+					}, -- [3]
+					{
+						["value"] = "pandarenserpentmount.m2",
+						["text"] = "pandarenserpentmount.m2",
+					}, -- [4]
+					{
+						["value"] = "pandarenserpentmount_lightning.m2",
+						["text"] = "pandarenserpentmount_lightning.m2",
+					}, -- [5]
+					{
+						["value"] = "pvppandarenserpentmount.m2",
+						["text"] = "pvppandarenserpentmount.m2",
+					}, -- [6]
+				},
+			}, -- [868]
+			{
+				["value"] = "pandarenserpentgod",
+				["text"] = "pandarenserpentgod",
+				["children"] = {
+					{
+						["value"] = "pandarenserpentgod.m2",
+						["text"] = "pandarenserpentgod.m2",
+					}, -- [1]
+					{
+						["value"] = "pandarenserpentgodmount.m2",
+						["text"] = "pandarenserpentgodmount.m2",
+					}, -- [2]
+				},
+			}, -- [869]
+			{
+				["value"] = "pandarenserpentpet",
+				["text"] = "pandarenserpentpet",
+				["children"] = {
+					{
+						["value"] = "pandarenserpentpet.m2",
+						["text"] = "pandarenserpentpet.m2",
+					}, -- [1]
+					{
+						["value"] = "pandarenserpentpet_lightning.m2",
+						["text"] = "pandarenserpentpet_lightning.m2",
+					}, -- [2]
+				},
+			}, -- [870]
+			{
+				["value"] = "pandarenstag",
+				["text"] = "pandarenstag",
+				["children"] = {
+					{
+						["value"] = "pandarenstag.m2",
+						["text"] = "pandarenstag.m2",
+					}, -- [1]
+				},
+			}, -- [871]
+			{
+				["value"] = "pandarenyeti",
+				["text"] = "pandarenyeti",
+				["children"] = {
+					{
+						["value"] = "pandarenyeti.m2",
+						["text"] = "pandarenyeti.m2",
+					}, -- [1]
+					{
+						["value"] = "pandarenyeti_low01.m2",
+						["text"] = "pandarenyeti_low01.m2",
+					}, -- [2]
+				},
+			}, -- [872]
+			{
+				["value"] = "pegasusmount",
+				["text"] = "pegasusmount",
+				["children"] = {
+					{
+						["value"] = "pegasusmount.m2",
+						["text"] = "pegasusmount.m2",
+					}, -- [1]
+				},
+			}, -- [873]
+			{
+				["value"] = "perotharn",
+				["text"] = "perotharn",
+				["children"] = {
+					{
+						["value"] = "perotharn.m2",
+						["text"] = "perotharn.m2",
+					}, -- [1]
+				},
+			}, -- [874]
+			{
+				["value"] = "porcupine",
+				["text"] = "porcupine",
+				["children"] = {
+					{
+						["value"] = "porcupine.m2",
+						["text"] = "porcupine.m2",
+					}, -- [1]
+				},
+			}, -- [875]
+			{
+				["value"] = "primordialsaurok",
+				["text"] = "primordialsaurok",
+				["children"] = {
+					{
+						["value"] = "primordialsaurok.m2",
+						["text"] = "primordialsaurok.m2",
+					}, -- [1]
+				},
+			}, -- [876]
+			{
+				["value"] = "pufferfish",
+				["text"] = "pufferfish",
+				["children"] = {
+					{
+						["value"] = "pufferfish.m2",
+						["text"] = "pufferfish.m2",
+					}, -- [1]
+				},
+			}, -- [877]
+			{
+				["value"] = "pygmy",
+				["text"] = "pygmy",
+				["children"] = {
+					{
+						["value"] = "pygmybase.m2",
+						["text"] = "pygmybase.m2",
+					}, -- [1]
+					{
+						["value"] = "pygmyhunter.m2",
+						["text"] = "pygmyhunter.m2",
+					}, -- [2]
+					{
+						["value"] = "pygmyroadie.m2",
+						["text"] = "pygmyroadie.m2",
+					}, -- [3]
+					{
+						["value"] = "pygmyshaman.m2",
+						["text"] = "pygmyshaman.m2",
+					}, -- [4]
+					{
+						["value"] = "pygmywarrior.m2",
+						["text"] = "pygmywarrior.m2",
+					}, -- [5]
+					{
+						["value"] = "sandpygmy.m2",
+						["text"] = "sandpygmy.m2",
+					}, -- [6]
+				},
+			}, -- [878]
+			{
+				["value"] = "pyrogryph",
+				["text"] = "pyrogryph",
+				["children"] = {
+					{
+						["value"] = "pyrogryph.m2",
+						["text"] = "pyrogryph.m2",
+					}, -- [1]
+				},
+			}, -- [879]
+			{
+				["value"] = "pythonpet",
+				["text"] = "pythonpet",
+				["children"] = {
+					{
+						["value"] = "pythonpet.m2",
+						["text"] = "pythonpet.m2",
+					}, -- [1]
+				},
+			}, -- [880]
+			{
+				["value"] = "quilin",
+				["text"] = "quilin",
+				["children"] = {
+					{
+						["value"] = "quilin.m2",
+						["text"] = "quilin.m2",
+					}, -- [1]
+					{
+						["value"] = "quilinflyingmount.m2",
+						["text"] = "quilinflyingmount.m2",
+					}, -- [2]
+					{
+						["value"] = "quilinflyingmount_noribbon.m2",
+						["text"] = "quilinflyingmount_noribbon.m2",
+					}, -- [3]
+					{
+						["value"] = "quilinmount.m2",
+						["text"] = "quilinmount.m2",
+					}, -- [4]
+				},
+			}, -- [881]
+			{
+				["value"] = "quilinpet",
+				["text"] = "quilinpet",
+				["children"] = {
+					{
+						["value"] = "quilinpet.m2",
+						["text"] = "quilinpet.m2",
+					}, -- [1]
+				},
+			}, -- [882]
+			{
+				["value"] = "raccoon2",
+				["text"] = "raccoon2",
+				["children"] = {
+					{
+						["value"] = "raccoon2.m2",
+						["text"] = "raccoon2.m2",
+					}, -- [1]
+				},
+			}, -- [883]
+			{
+				["value"] = "ragnaros2",
+				["text"] = "ragnaros2",
+				["children"] = {
+					{
+						["value"] = "ragnaros2.m2",
+						["text"] = "ragnaros2.m2",
+					}, -- [1]
+				},
+			}, -- [884]
+			{
+				["value"] = "rajah",
+				["text"] = "rajah",
+				["children"] = {
+					{
+						["value"] = "rajah.m2",
+						["text"] = "rajah.m2",
+					}, -- [1]
+				},
+			}, -- [885]
+			{
+				["value"] = "ravager2",
+				["text"] = "ravager2",
+				["children"] = {
+					{
+						["value"] = "ravager2mount.m2",
+						["text"] = "ravager2mount.m2",
+					}, -- [1]
+				},
+			}, -- [886]
+			{
+				["value"] = "raven",
+				["text"] = "raven",
+				["children"] = {
+					{
+						["value"] = "raven.m2",
+						["text"] = "raven.m2",
+					}, -- [1]
+				},
+			}, -- [887]
+			{
+				["value"] = "ravenlord",
+				["text"] = "ravenlord",
+				["children"] = {
+					{
+						["value"] = "ravenlordmount.m2",
+						["text"] = "ravenlordmount.m2",
+					}, -- [1]
+				},
+			}, -- [888]
+			{
+				["value"] = "ravenlordpet",
+				["text"] = "ravenlordpet",
+				["children"] = {
+					{
+						["value"] = "ravenlordpet.m2",
+						["text"] = "ravenlordpet.m2",
+					}, -- [1]
+				},
+			}, -- [889]
+			{
+				["value"] = "reddrakemount",
+				["text"] = "reddrakemount",
+				["children"] = {
+					{
+						["value"] = "reddrakemount.m2",
+						["text"] = "reddrakemount.m2",
+					}, -- [1]
+				},
+			}, -- [890]
+			{
+				["value"] = "redpanda",
+				["text"] = "redpanda",
+				["children"] = {
+					{
+						["value"] = "redpanda.m2",
+						["text"] = "redpanda.m2",
+					}, -- [1]
+				},
+			}, -- [891]
+			{
+				["value"] = "renfiretongue_bake_01",
+				["text"] = "renfiretongue_bake_01",
+				["children"] = {
+					{
+						["value"] = "renfiretongue_bake_01.m2",
+						["text"] = "renfiretongue_bake_01.m2",
+					}, -- [1]
+				},
+			}, -- [892]
+			{
+				["value"] = "ridingdirewolfspectral",
+				["text"] = "ridingdirewolfspectral",
+				["children"] = {
+					{
+						["value"] = "ridingdirewolfspectral.m2",
+						["text"] = "ridingdirewolfspectral.m2",
+					}, -- [1]
+				},
+			}, -- [893]
+			{
+				["value"] = "ridingyak",
+				["text"] = "ridingyak",
+				["children"] = {
+					{
+						["value"] = "ridingyak.m2",
+						["text"] = "ridingyak.m2",
+					}, -- [1]
+				},
+			}, -- [894]
+			{
+				["value"] = "ringworm",
+				["text"] = "ringworm",
+				["children"] = {
+					{
+						["value"] = "ringworm.m2",
+						["text"] = "ringworm.m2",
+					}, -- [1]
+				},
+			}, -- [895]
+			{
+				["value"] = "rocketmount3",
+				["text"] = "rocketmount3",
+				["children"] = {
+					{
+						["value"] = "rocketmount3.m2",
+						["text"] = "rocketmount3.m2",
+					}, -- [1]
+				},
+			}, -- [896]
+			{
+				["value"] = "rocketmount4",
+				["text"] = "rocketmount4",
+				["children"] = {
+					{
+						["value"] = "rocketmount4.m2",
+						["text"] = "rocketmount4.m2",
+					}, -- [1]
+				},
+			}, -- [897]
+			{
+				["value"] = "romogg",
+				["text"] = "romogg",
+				["children"] = {
+					{
+						["value"] = "romogg.m2",
+						["text"] = "romogg.m2",
+					}, -- [1]
+				},
+			}, -- [898]
+			{
+				["value"] = "salamanderhunter",
+				["text"] = "salamanderhunter",
+				["children"] = {
+					{
+						["value"] = "salamanderhunter.m2",
+						["text"] = "salamanderhunter.m2",
+					}, -- [1]
+				},
+			}, -- [899]
+			{
+				["value"] = "sandboxtiger",
+				["text"] = "sandboxtiger",
+				["children"] = {
+					{
+						["value"] = "sandbox_tiger_01.m2",
+						["text"] = "sandbox_tiger_01.m2",
+					}, -- [1]
+				},
+			}, -- [900]
+			{
+				["value"] = "sandelemental",
+				["text"] = "sandelemental",
+				["children"] = {
+					{
+						["value"] = "sandelemental.m2",
+						["text"] = "sandelemental.m2",
+					}, -- [1]
+				},
+			}, -- [901]
+			{
+				["value"] = "sandtrollcouncilor",
+				["text"] = "sandtrollcouncilor",
+				["children"] = {
+					{
+						["value"] = "sandtrollcouncilor.m2",
+						["text"] = "sandtrollcouncilor.m2",
+					}, -- [1]
+				},
+			}, -- [902]
+			{
+				["value"] = "scaleddrakemount",
+				["text"] = "scaleddrakemount",
+				["children"] = {
+					{
+						["value"] = "scaleddrakemount.m2",
+						["text"] = "scaleddrakemount.m2",
+					}, -- [1]
+				},
+			}, -- [903]
+			{
+				["value"] = "seagull",
+				["text"] = "seagull",
+				["children"] = {
+					{
+						["value"] = "seagull.m2",
+						["text"] = "seagull.m2",
+					}, -- [1]
+				},
+			}, -- [904]
+			{
+				["value"] = "seahorse",
+				["text"] = "seahorse",
+				["children"] = {
+					{
+						["value"] = "seahorse.m2",
+						["text"] = "seahorse.m2",
+					}, -- [1]
+					{
+						["value"] = "seahorse_baby.m2",
+						["text"] = "seahorse_baby.m2",
+					}, -- [2]
+					{
+						["value"] = "seahorsemount.m2",
+						["text"] = "seahorsemount.m2",
+					}, -- [3]
+				},
+			}, -- [905]
+			{
+				["value"] = "seasnake",
+				["text"] = "seasnake",
+				["children"] = {
+					{
+						["value"] = "seasnake.m2",
+						["text"] = "seasnake.m2",
+					}, -- [1]
+				},
+			}, -- [906]
+			{
+				["value"] = "setesh",
+				["text"] = "setesh",
+				["children"] = {
+					{
+						["value"] = "setesh.m2",
+						["text"] = "setesh.m2",
+					}, -- [1]
+				},
+			}, -- [907]
+			{
+				["value"] = "shaboss",
+				["text"] = "shaboss",
+				["children"] = {
+					{
+						["value"] = "shaboss.m2",
+						["text"] = "shaboss.m2",
+					}, -- [1]
+				},
+			}, -- [908]
+			{
+				["value"] = "shaboss_anger",
+				["text"] = "shaboss_anger",
+				["children"] = {
+					{
+						["value"] = "shaboss_anger.m2",
+						["text"] = "shaboss_anger.m2",
+					}, -- [1]
+				},
+			}, -- [909]
+			{
+				["value"] = "shaboss_doubt",
+				["text"] = "shaboss_doubt",
+				["children"] = {
+					{
+						["value"] = "shaboss_doubt.m2",
+						["text"] = "shaboss_doubt.m2",
+					}, -- [1]
+				},
+			}, -- [910]
+			{
+				["value"] = "shaboss_fear",
+				["text"] = "shaboss_fear",
+				["children"] = {
+					{
+						["value"] = "shaboss_fear.m2",
+						["text"] = "shaboss_fear.m2",
+					}, -- [1]
+				},
+			}, -- [911]
+			{
+				["value"] = "shaboss_pride",
+				["text"] = "shaboss_pride",
+				["children"] = {
+					{
+						["value"] = "shaboss_pride.m2",
+						["text"] = "shaboss_pride.m2",
+					}, -- [1]
+				},
+			}, -- [912]
+			{
+				["value"] = "shahaunt",
+				["text"] = "shahaunt",
+				["children"] = {
+					{
+						["value"] = "shahaunt.m2",
+						["text"] = "shahaunt.m2",
+					}, -- [1]
+					{
+						["value"] = "shahaunt02.m2",
+						["text"] = "shahaunt02.m2",
+					}, -- [2]
+					{
+						["value"] = "shahaunt03.m2",
+						["text"] = "shahaunt03.m2",
+					}, -- [3]
+					{
+						["value"] = "shahaunt_corrupted.m2",
+						["text"] = "shahaunt_corrupted.m2",
+					}, -- [4]
+					{
+						["value"] = "shahauntpride.m2",
+						["text"] = "shahauntpride.m2",
+					}, -- [5]
+				},
+			}, -- [913]
+			{
+				["value"] = "shalespider",
+				["text"] = "shalespider",
+				["children"] = {
+					{
+						["value"] = "shalespider.m2",
+						["text"] = "shalespider.m2",
+					}, -- [1]
+				},
+			}, -- [914]
+			{
+				["value"] = "shaman_thrall",
+				["text"] = "shaman_thrall",
+				["children"] = {
+					{
+						["value"] = "shaman_thrall.m2",
+						["text"] = "shaman_thrall.m2",
+					}, -- [1]
+				},
+			}, -- [915]
+			{
+				["value"] = "shamedium",
+				["text"] = "shamedium",
+				["children"] = {
+					{
+						["value"] = "shamedium.m2",
+						["text"] = "shamedium.m2",
+					}, -- [1]
+					{
+						["value"] = "shamedium02.m2",
+						["text"] = "shamedium02.m2",
+					}, -- [2]
+					{
+						["value"] = "shamedium03.m2",
+						["text"] = "shamedium03.m2",
+					}, -- [3]
+					{
+						["value"] = "shamedium_corrupted.m2",
+						["text"] = "shamedium_corrupted.m2",
+					}, -- [4]
+					{
+						["value"] = "shamediumpride.m2",
+						["text"] = "shamediumpride.m2",
+					}, -- [5]
+				},
+			}, -- [916]
+			{
+				["value"] = "shaohao",
+				["text"] = "shaohao",
+				["children"] = {
+					{
+						["value"] = "shaohao.m2",
+						["text"] = "shaohao.m2",
+					}, -- [1]
+				},
+			}, -- [917]
+			{
+				["value"] = "sherpa",
+				["text"] = "sherpa",
+				["children"] = {
+					{
+						["value"] = "sherpa.m2",
+						["text"] = "sherpa.m2",
+					}, -- [1]
+				},
+			}, -- [918]
+			{
+				["value"] = "shredder",
+				["text"] = "shredder",
+				["children"] = {
+					{
+						["value"] = "shreddermount.m2",
+						["text"] = "shreddermount.m2",
+					}, -- [1]
+				},
+			}, -- [919]
+			{
+				["value"] = "siberiantiger",
+				["text"] = "siberiantiger",
+				["children"] = {
+					{
+						["value"] = "siberiantiger.m2",
+						["text"] = "siberiantiger.m2",
+					}, -- [1]
+					{
+						["value"] = "siberiantigermount.m2",
+						["text"] = "siberiantigermount.m2",
+					}, -- [2]
+				},
+			}, -- [920]
+			{
+				["value"] = "siberiantigergod",
+				["text"] = "siberiantigergod",
+				["children"] = {
+					{
+						["value"] = "siberiantigergod.m2",
+						["text"] = "siberiantigergod.m2",
+					}, -- [1]
+				},
+			}, -- [921]
+			{
+				["value"] = "siegeengineer",
+				["text"] = "siegeengineer",
+				["children"] = {
+					{
+						["value"] = "siegeengineer.m2",
+						["text"] = "siegeengineer.m2",
+					}, -- [1]
+					{
+						["value"] = "siegeengineer_doll.m2",
+						["text"] = "siegeengineer_doll.m2",
+					}, -- [2]
+					{
+						["value"] = "siegeengineersaw.m2",
+						["text"] = "siegeengineersaw.m2",
+					}, -- [3]
+				},
+			}, -- [922]
+			{
+				["value"] = "silkworm",
+				["text"] = "silkworm",
+				["children"] = {
+					{
+						["value"] = "silkworm.m2",
+						["text"] = "silkworm.m2",
+					}, -- [1]
+				},
+			}, -- [923]
+			{
+				["value"] = "skeletalraptor",
+				["text"] = "skeletalraptor",
+				["children"] = {
+					{
+						["value"] = "skeletalraptor.m2",
+						["text"] = "skeletalraptor.m2",
+					}, -- [1]
+					{
+						["value"] = "skeletalraptormount.m2",
+						["text"] = "skeletalraptormount.m2",
+					}, -- [2]
+					{
+						["value"] = "skeletalraptorpet.m2",
+						["text"] = "skeletalraptorpet.m2",
+					}, -- [3]
+				},
+			}, -- [924]
+			{
+				["value"] = "skeletalwarhorse",
+				["text"] = "skeletalwarhorse",
+				["children"] = {
+					{
+						["value"] = "skeletalwarhorse.m2",
+						["text"] = "skeletalwarhorse.m2",
+					}, -- [1]
+				},
+			}, -- [925]
+			{
+				["value"] = "snail",
+				["text"] = "snail",
+				["children"] = {
+					{
+						["value"] = "snail.m2",
+						["text"] = "snail.m2",
+					}, -- [1]
+				},
+			}, -- [926]
+			{
+				["value"] = "spectralgryphon",
+				["text"] = "spectralgryphon",
+				["children"] = {
+					{
+						["value"] = "spectralgryphon.m2",
+						["text"] = "spectralgryphon.m2",
+					}, -- [1]
+				},
+			}, -- [927]
+			{
+				["value"] = "spectralporcupine",
+				["text"] = "spectralporcupine",
+				["children"] = {
+					{
+						["value"] = "spectralporcupine.m2",
+						["text"] = "spectralporcupine.m2",
+					}, -- [1]
+				},
+			}, -- [928]
+			{
+				["value"] = "spectralwyvern",
+				["text"] = "spectralwyvern",
+				["children"] = {
+					{
+						["value"] = "spectralwyvern.m2",
+						["text"] = "spectralwyvern.m2",
+					}, -- [1]
+				},
+			}, -- [929]
+			{
+				["value"] = "stbernarddogpet",
+				["text"] = "stbernarddogpet",
+				["children"] = {
+					{
+						["value"] = "stbernarddogpet.m2",
+						["text"] = "stbernarddogpet.m2",
+					}, -- [1]
+				},
+			}, -- [930]
+			{
+				["value"] = "steelwarhorse",
+				["text"] = "steelwarhorse",
+				["children"] = {
+					{
+						["value"] = "steelwarhorse.m2",
+						["text"] = "steelwarhorse.m2",
+					}, -- [1]
+				},
+			}, -- [931]
+			{
+				["value"] = "stingray",
+				["text"] = "stingray",
+				["children"] = {
+					{
+						["value"] = "stingray.m2",
+						["text"] = "stingray.m2",
+					}, -- [1]
+				},
+			}, -- [932]
+			{
+				["value"] = "stormcrowmount",
+				["text"] = "stormcrowmount",
+				["children"] = {
+					{
+						["value"] = "stormcrowmount.m2",
+						["text"] = "stormcrowmount.m2",
+					}, -- [1]
+				},
+			}, -- [933]
+			{
+				["value"] = "superzombiearm",
+				["text"] = "superzombiearm",
+				["children"] = {
+					{
+						["value"] = "superzombiearm.m2",
+						["text"] = "superzombiearm.m2",
+					}, -- [1]
+				},
+			}, -- [934]
+			{
+				["value"] = "swiftwindsteed",
+				["text"] = "swiftwindsteed",
+				["children"] = {
+					{
+						["value"] = "swiftwindsteed_mount.m2",
+						["text"] = "swiftwindsteed_mount.m2",
+					}, -- [1]
+				},
+			}, -- [935]
+			{
+				["value"] = "therazane",
+				["text"] = "therazane",
+				["children"] = {
+					{
+						["value"] = "therazane.m2",
+						["text"] = "therazane.m2",
+					}, -- [1]
+				},
+			}, -- [936]
+			{
+				["value"] = "threshershark",
+				["text"] = "threshershark",
+				["children"] = {
+					{
+						["value"] = "threshershark.m2",
+						["text"] = "threshershark.m2",
+					}, -- [1]
+				},
+			}, -- [937]
+			{
+				["value"] = "thunderbeaver",
+				["text"] = "thunderbeaver",
+				["children"] = {
+					{
+						["value"] = "thunderbeaver.m2",
+						["text"] = "thunderbeaver.m2",
+					}, -- [1]
+				},
+			}, -- [938]
+			{
+				["value"] = "thunderhydra",
+				["text"] = "thunderhydra",
+				["children"] = {
+					{
+						["value"] = "thunderhydraboss_head1.m2",
+						["text"] = "thunderhydraboss_head1.m2",
+					}, -- [1]
+					{
+						["value"] = "thunderhydraboss_head2.m2",
+						["text"] = "thunderhydraboss_head2.m2",
+					}, -- [2]
+					{
+						["value"] = "thunderhydraboss_head3.m2",
+						["text"] = "thunderhydraboss_head3.m2",
+					}, -- [3]
+				},
+			}, -- [939]
+			{
+				["value"] = "thunderislebird",
+				["text"] = "thunderislebird",
+				["children"] = {
+					{
+						["value"] = "thunderislebabybird.m2",
+						["text"] = "thunderislebabybird.m2",
+					}, -- [1]
+					{
+						["value"] = "thunderislebird.m2",
+						["text"] = "thunderislebird.m2",
+					}, -- [2]
+					{
+						["value"] = "thunderislebirdbossmount.m2",
+						["text"] = "thunderislebirdbossmount.m2",
+					}, -- [3]
+					{
+						["value"] = "thunderisleyoungbird.m2",
+						["text"] = "thunderisleyoungbird.m2",
+					}, -- [4]
+				},
+			}, -- [940]
+			{
+				["value"] = "thunderking",
+				["text"] = "thunderking",
+				["children"] = {
+					{
+						["value"] = "moguthunderking.m2",
+						["text"] = "moguthunderking.m2",
+					}, -- [1]
+				},
+			}, -- [941]
+			{
+				["value"] = "thunderpterodactyl",
+				["text"] = "thunderpterodactyl",
+				["children"] = {
+					{
+						["value"] = "thunderpterodactyl.m2",
+						["text"] = "thunderpterodactyl.m2",
+					}, -- [1]
+					{
+						["value"] = "thunderpterodactyl_low.m2",
+						["text"] = "thunderpterodactyl_low.m2",
+					}, -- [2]
+					{
+						["value"] = "thunderpterodactylmount.m2",
+						["text"] = "thunderpterodactylmount.m2",
+					}, -- [3]
+				},
+			}, -- [942]
+			{
+				["value"] = "thundertroll",
+				["text"] = "thundertroll",
+				["children"] = {
+					{
+						["value"] = "thundertroll.m2",
+						["text"] = "thundertroll.m2",
+					}, -- [1]
+				},
+			}, -- [943]
+			{
+				["value"] = "tigergodcub",
+				["text"] = "tigergodcub",
+				["children"] = {
+					{
+						["value"] = "tigergodcub.m2",
+						["text"] = "tigergodcub.m2",
+					}, -- [1]
+				},
+			}, -- [944]
+			{
+				["value"] = "tikimask_pet01",
+				["text"] = "tikimask_pet01",
+				["children"] = {
+					{
+						["value"] = "tikimask_pet01.m2",
+						["text"] = "tikimask_pet01.m2",
+					}, -- [1]
+					{
+						["value"] = "tikimask_pet02.m2",
+						["text"] = "tikimask_pet02.m2",
+					}, -- [2]
+					{
+						["value"] = "tikimask_pet03.m2",
+						["text"] = "tikimask_pet03.m2",
+					}, -- [3]
+				},
+			}, -- [945]
+			{
+				["value"] = "titancaptured",
+				["text"] = "titancaptured",
+				["children"] = {
+					{
+						["value"] = "titancaptured.m2",
+						["text"] = "titancaptured.m2",
+					}, -- [1]
+				},
+			}, -- [946]
+			{
+				["value"] = "toad",
+				["text"] = "toad",
+				["children"] = {
+					{
+						["value"] = "toad.m2",
+						["text"] = "toad.m2",
+					}, -- [1]
+				},
+			}, -- [947]
+			{
+				["value"] = "tolbaradflameleviathan",
+				["text"] = "tolbaradflameleviathan",
+				["children"] = {
+					{
+						["value"] = "tolbaradflameleviathan.m2",
+						["text"] = "tolbaradflameleviathan.m2",
+					}, -- [1]
+					{
+						["value"] = "tolbaradflameleviathan_weapon_cannon.m2",
+						["text"] = "tolbaradflameleviathan_weapon_cannon.m2",
+					}, -- [2]
+					{
+						["value"] = "tolbaradflameleviathan_weapon_cannonrolled.m2",
+						["text"] = "tolbaradflameleviathan_weapon_cannonrolled.m2",
+					}, -- [3]
+				},
+			}, -- [948]
+			{
+				["value"] = "tolvir",
+				["text"] = "tolvir",
+				["children"] = {
+					{
+						["value"] = "tolvir.m2",
+						["text"] = "tolvir.m2",
+					}, -- [1]
+				},
+			}, -- [949]
+			{
+				["value"] = "toothedshark",
+				["text"] = "toothedshark",
+				["children"] = {
+					{
+						["value"] = "toothedshark.m2",
+						["text"] = "toothedshark.m2",
+					}, -- [1]
+				},
+			}, -- [950]
+			{
+				["value"] = "toothlessshark",
+				["text"] = "toothlessshark",
+				["children"] = {
+					{
+						["value"] = "toothlessshark.m2",
+						["text"] = "toothlessshark.m2",
+					}, -- [1]
+				},
+			}, -- [951]
+			{
+				["value"] = "travelersyak",
+				["text"] = "travelersyak",
+				["children"] = {
+					{
+						["value"] = "travelersyak.m2",
+						["text"] = "travelersyak.m2",
+					}, -- [1]
+				},
+			}, -- [952]
+			{
+				["value"] = "treasuregoblinpet",
+				["text"] = "treasuregoblinpet",
+				["children"] = {
+					{
+						["value"] = "treasuregoblinpet.m2",
+						["text"] = "treasuregoblinpet.m2",
+					}, -- [1]
+				},
+			}, -- [953]
+			{
+				["value"] = "triceratops",
+				["text"] = "triceratops",
+				["children"] = {
+					{
+						["value"] = "triceratops.m2",
+						["text"] = "triceratops.m2",
+					}, -- [1]
+					{
+						["value"] = "triceratopsmount.m2",
+						["text"] = "triceratopsmount.m2",
+					}, -- [2]
+				},
+			}, -- [954]
+			{
+				["value"] = "troll_canoe_02_creature",
+				["text"] = "troll_canoe_02_creature",
+				["children"] = {
+					{
+						["value"] = "troll_canoe_02_creature.m2",
+						["text"] = "troll_canoe_02_creature.m2",
+					}, -- [1]
+				},
+			}, -- [955]
+			{
+				["value"] = "turnippet",
+				["text"] = "turnippet",
+				["children"] = {
+					{
+						["value"] = "turnippet.m2",
+						["text"] = "turnippet.m2",
+					}, -- [1]
+				},
+			}, -- [956]
+			{
+				["value"] = "turret",
+				["text"] = "turret",
+				["children"] = {
+					{
+						["value"] = "pa_turret_01.m2",
+						["text"] = "pa_turret_01.m2",
+					}, -- [1]
+				},
+			}, -- [957]
+			{
+				["value"] = "turtleflipper",
+				["text"] = "turtleflipper",
+				["children"] = {
+					{
+						["value"] = "turtleflipperl.m2",
+						["text"] = "turtleflipperl.m2",
+					}, -- [1]
+					{
+						["value"] = "turtleflipperr.m2",
+						["text"] = "turtleflipperr.m2",
+					}, -- [2]
+				},
+			}, -- [958]
+			{
+				["value"] = "turtlehead",
+				["text"] = "turtlehead",
+				["children"] = {
+					{
+						["value"] = "turtlehead.m2",
+						["text"] = "turtlehead.m2",
+					}, -- [1]
+				},
+			}, -- [959]
+			{
+				["value"] = "twilightascendantair",
+				["text"] = "twilightascendantair",
+				["children"] = {
+					{
+						["value"] = "ascendantair.m2",
+						["text"] = "ascendantair.m2",
+					}, -- [1]
+					{
+						["value"] = "twilightascendantair.m2",
+						["text"] = "twilightascendantair.m2",
+					}, -- [2]
+				},
+			}, -- [960]
+			{
+				["value"] = "twilightascendantearth",
+				["text"] = "twilightascendantearth",
+				["children"] = {
+					{
+						["value"] = "twilightascendantearth.m2",
+						["text"] = "twilightascendantearth.m2",
+					}, -- [1]
+				},
+			}, -- [961]
+			{
+				["value"] = "twilightascendantelementium",
+				["text"] = "twilightascendantelementium",
+				["children"] = {
+					{
+						["value"] = "twilightascendantelementium.m2",
+						["text"] = "twilightascendantelementium.m2",
+					}, -- [1]
+				},
+			}, -- [962]
+			{
+				["value"] = "twilightascendantwater",
+				["text"] = "twilightascendantwater",
+				["children"] = {
+					{
+						["value"] = "ascendantwater.m2",
+						["text"] = "ascendantwater.m2",
+					}, -- [1]
+					{
+						["value"] = "twilightascendantwater.m2",
+						["text"] = "twilightascendantwater.m2",
+					}, -- [2]
+				},
+			}, -- [963]
+			{
+				["value"] = "twilightshammer_dragonegg",
+				["text"] = "twilightshammer_dragonegg",
+				["children"] = {
+					{
+						["value"] = "twilightshammer_dragonegg.m2",
+						["text"] = "twilightshammer_dragonegg.m2",
+					}, -- [1]
+				},
+			}, -- [964]
+			{
+				["value"] = "twillightascendantfire",
+				["text"] = "twillightascendantfire",
+				["children"] = {
+					{
+						["value"] = "ascendantfire.m2",
+						["text"] = "ascendantfire.m2",
+					}, -- [1]
+					{
+						["value"] = "twillightascendantfire.m2",
+						["text"] = "twillightascendantfire.m2",
+					}, -- [2]
+				},
+			}, -- [965]
+			{
+				["value"] = "tyraelmount",
+				["text"] = "tyraelmount",
+				["children"] = {
+					{
+						["value"] = "tyraelmount.m2",
+						["text"] = "tyraelmount.m2",
+					}, -- [1]
+				},
+			}, -- [966]
+			{
+				["value"] = "tyrande",
+				["text"] = "tyrande",
+				["children"] = {
+					{
+						["value"] = "tyrande.m2",
+						["text"] = "tyrande.m2",
+					}, -- [1]
+				},
+			}, -- [967]
+			{
+				["value"] = "uldumwatcher",
+				["text"] = "uldumwatcher",
+				["children"] = {
+					{
+						["value"] = "uldumwatchercenter.m2",
+						["text"] = "uldumwatchercenter.m2",
+					}, -- [1]
+					{
+						["value"] = "uldumwatcherleft.m2",
+						["text"] = "uldumwatcherleft.m2",
+					}, -- [2]
+					{
+						["value"] = "uldumwatcherright.m2",
+						["text"] = "uldumwatcherright.m2",
+					}, -- [3]
+				},
+			}, -- [968]
+			{
+				["value"] = "ultraxion",
+				["text"] = "ultraxion",
+				["children"] = {
+					{
+						["value"] = "ultraxion.m2",
+						["text"] = "ultraxion.m2",
+					}, -- [1]
+				},
+			}, -- [969]
+			{
+				["value"] = "unboundwaterelementalmercury",
+				["text"] = "unboundwaterelementalmercury",
+				["children"] = {
+					{
+						["value"] = "unboundwaterelementalmercury.m2",
+						["text"] = "unboundwaterelementalmercury.m2",
+					}, -- [1]
+				},
+			}, -- [970]
+			{
+				["value"] = "valkierpet",
+				["text"] = "valkierpet",
+				["children"] = {
+					{
+						["value"] = "valkierpet.m2",
+						["text"] = "valkierpet.m2",
+					}, -- [1]
+				},
+			}, -- [971]
+			{
+				["value"] = "verming",
+				["text"] = "verming",
+				["children"] = {
+					{
+						["value"] = "verming.m2",
+						["text"] = "verming.m2",
+					}, -- [1]
+					{
+						["value"] = "verming_low01.m2",
+						["text"] = "verming_low01.m2",
+					}, -- [2]
+					{
+						["value"] = "verming_melee.m2",
+						["text"] = "verming_melee.m2",
+					}, -- [3]
+					{
+						["value"] = "verming_tinkerer.m2",
+						["text"] = "verming_tinkerer.m2",
+					}, -- [4]
+				},
+			}, -- [972]
+			{
+				["value"] = "voidtendril",
+				["text"] = "voidtendril",
+				["children"] = {
+					{
+						["value"] = "voidtendril.m2",
+						["text"] = "voidtendril.m2",
+					}, -- [1]
+				},
+			}, -- [973]
+			{
+				["value"] = "voljin",
+				["text"] = "voljin",
+				["children"] = {
+					{
+						["value"] = "voljin.m2",
+						["text"] = "voljin.m2",
+					}, -- [1]
+				},
+			}, -- [974]
+			{
+				["value"] = "warnightsabermount",
+				["text"] = "warnightsabermount",
+				["children"] = {
+					{
+						["value"] = "warnightsabermount.m2",
+						["text"] = "warnightsabermount.m2",
+					}, -- [1]
+				},
+			}, -- [975]
+			{
+				["value"] = "watcher",
+				["text"] = "watcher",
+				["children"] = {
+					{
+						["value"] = "watcher.m2",
+						["text"] = "watcher.m2",
+					}, -- [1]
+				},
+			}, -- [976]
+			{
+				["value"] = "waterdragon",
+				["text"] = "waterdragon",
+				["children"] = {
+					{
+						["value"] = "darksaurok.m2",
+						["text"] = "darksaurok.m2",
+					}, -- [1]
+					{
+						["value"] = "waterdragon.m2",
+						["text"] = "waterdragon.m2",
+					}, -- [2]
+				},
+			}, -- [977]
+			{
+				["value"] = "waterelementalboss",
+				["text"] = "waterelementalboss",
+				["children"] = {
+					{
+						["value"] = "waterelementalboss.m2",
+						["text"] = "waterelementalboss.m2",
+					}, -- [1]
+					{
+						["value"] = "waterelementalbosscorrupted.m2",
+						["text"] = "waterelementalbosscorrupted.m2",
+					}, -- [2]
+				},
+			}, -- [978]
+			{
+				["value"] = "waterspiritsmall",
+				["text"] = "waterspiritsmall",
+				["children"] = {
+					{
+						["value"] = "waterspiritsmall.m2",
+						["text"] = "waterspiritsmall.m2",
+					}, -- [1]
+					{
+						["value"] = "waterspiritsmalllesser.m2",
+						["text"] = "waterspiritsmalllesser.m2",
+					}, -- [2]
+				},
+			}, -- [979]
+			{
+				["value"] = "waterstrider",
+				["text"] = "waterstrider",
+				["children"] = {
+					{
+						["value"] = "waterstrider.m2",
+						["text"] = "waterstrider.m2",
+					}, -- [1]
+					{
+						["value"] = "waterstridermount.m2",
+						["text"] = "waterstridermount.m2",
+					}, -- [2]
+					{
+						["value"] = "waterstridermount_nosaddle.m2",
+						["text"] = "waterstridermount_nosaddle.m2",
+					}, -- [3]
+				},
+			}, -- [980]
+			{
+				["value"] = "whackagnoll",
+				["text"] = "whackagnoll",
+				["children"] = {
+					{
+						["value"] = "whack_a_gnoll.m2",
+						["text"] = "whack_a_gnoll.m2",
+					}, -- [1]
+					{
+						["value"] = "whack_a_gnoll_baby.m2",
+						["text"] = "whack_a_gnoll_baby.m2",
+					}, -- [2]
+					{
+						["value"] = "whack_a_gnoll_elite.m2",
+						["text"] = "whack_a_gnoll_elite.m2",
+					}, -- [3]
+				},
+			}, -- [981]
+			{
+				["value"] = "whaleshark",
+				["text"] = "whaleshark",
+				["children"] = {
+					{
+						["value"] = "whaleshark.m2",
+						["text"] = "whaleshark.m2",
+					}, -- [1]
+				},
+			}, -- [982]
+			{
+				["value"] = "wingedlionmount",
+				["text"] = "wingedlionmount",
+				["children"] = {
+					{
+						["value"] = "wingedlionmount.m2",
+						["text"] = "wingedlionmount.m2",
+					}, -- [1]
+				},
+			}, -- [983]
+			{
+				["value"] = "wingedlionpet",
+				["text"] = "wingedlionpet",
+				["children"] = {
+					{
+						["value"] = "wingedlionpet.m2",
+						["text"] = "wingedlionpet.m2",
+					}, -- [1]
+				},
+			}, -- [984]
+			{
+				["value"] = "worgenfemalekid",
+				["text"] = "worgenfemalekid",
+				["children"] = {
+					{
+						["value"] = "worgenfemalekid.m2",
+						["text"] = "worgenfemalekid.m2",
+					}, -- [1]
+				},
+			}, -- [985]
+			{
+				["value"] = "worgenmalekid",
+				["text"] = "worgenmalekid",
+				["children"] = {
+					{
+						["value"] = "worgenmalekid.m2",
+						["text"] = "worgenmalekid.m2",
+					}, -- [1]
+				},
+			}, -- [986]
+			{
+				["value"] = "worserobot",
+				["text"] = "worserobot",
+				["children"] = {
+					{
+						["value"] = "worserobot.m2",
+						["text"] = "worserobot.m2",
+					}, -- [1]
+				},
+			}, -- [987]
+			{
+				["value"] = "yak",
+				["text"] = "yak",
+				["children"] = {
+					{
+						["value"] = "yak.m2",
+						["text"] = "yak.m2",
+					}, -- [1]
+				},
+			}, -- [988]
+			{
+				["value"] = "yakgod",
+				["text"] = "yakgod",
+				["children"] = {
+					{
+						["value"] = "yakgod.m2",
+						["text"] = "yakgod.m2",
+					}, -- [1]
+				},
+			}, -- [989]
+			{
+				["value"] = "yakgodpet",
+				["text"] = "yakgodpet",
+				["children"] = {
+					{
+						["value"] = "yakgodpet.m2",
+						["text"] = "yakgodpet.m2",
+					}, -- [1]
+				},
+			}, -- [990]
+			{
+				["value"] = "yaunka",
+				["text"] = "yaunka",
+				["children"] = {
+					{
+						["value"] = "ordos.m2",
+						["text"] = "ordos.m2",
+					}, -- [1]
+					{
+						["value"] = "yaunka.m2",
+						["text"] = "yaunka.m2",
+					}, -- [2]
+				},
+			}, -- [991]
+			{
+				["value"] = "yeti_greench",
+				["text"] = "yeti_greench",
+				["children"] = {
+					{
+						["value"] = "yeti_greench.m2",
+						["text"] = "yeti_greench.m2",
+					}, -- [1]
+				},
+			}, -- [992]
+			{
+				["value"] = "ysera",
+				["text"] = "ysera",
+				["children"] = {
+					{
+						["value"] = "ysera.m2",
+						["text"] = "ysera.m2",
+					}, -- [1]
+					{
+						["value"] = "ysera2.m2",
+						["text"] = "ysera2.m2",
+					}, -- [2]
+				},
+			}, -- [993]
+			{
+				["value"] = "yseradragon",
+				["text"] = "yseradragon",
+				["children"] = {
+					{
+						["value"] = "yseradragon.m2",
+						["text"] = "yseradragon.m2",
+					}, -- [1]
+				},
+			}, -- [994]
+			{
+				["value"] = "zandalaribabyraptor",
+				["text"] = "zandalaribabyraptor",
+				["children"] = {
+					{
+						["value"] = "zandalaribabyraptor.m2",
+						["text"] = "zandalaribabyraptor.m2",
+					}, -- [1]
+				},
+			}, -- [995]
+			{
+				["value"] = "zandalaridevilsaur",
+				["text"] = "zandalaridevilsaur",
+				["children"] = {
+					{
+						["value"] = "zandalaribattlesaur.m2",
+						["text"] = "zandalaribattlesaur.m2",
+					}, -- [1]
+					{
+						["value"] = "zandalaridevilsaur.m2",
+						["text"] = "zandalaridevilsaur.m2",
+					}, -- [2]
+				},
+			}, -- [996]
+			{
+				["value"] = "zandalarigolem",
+				["text"] = "zandalarigolem",
+				["children"] = {
+					{
+						["value"] = "zandalarigolem.m2",
+						["text"] = "zandalarigolem.m2",
+					}, -- [1]
+					{
+						["value"] = "zandalarigolemboss.m2",
+						["text"] = "zandalarigolemboss.m2",
+					}, -- [2]
+				},
+			}, -- [997]
+			{
+				["value"] = "zandalaritriceratops",
+				["text"] = "zandalaritriceratops",
+				["children"] = {
+					{
+						["value"] = "zandalaritriceratops.m2",
+						["text"] = "zandalaritriceratops.m2",
+					}, -- [1]
+				},
+			}, -- [998]
+			{
+				["value"] = "zandalaritroll",
+				["text"] = "zandalaritroll",
+				["children"] = {
+					{
+						["value"] = "zandalaritroll.m2",
+						["text"] = "zandalaritroll.m2",
+					}, -- [1]
+				},
+			}, -- [999]
 		},
 	}, -- [2]
 	{
@@ -8381,6 +13193,38 @@ WeakAuras.ModelPaths = {
 						["value"] = "UI-BuffOn.m2",
 						["text"] = "UI-BuffOn.m2",
 					}, -- [10]
+					{
+						["value"] = "talktome_chat.m2",
+						["text"] = "talktome_chat.m2",
+					}, -- [11]
+					{
+						["value"] = "talktome_gears.m2",
+						["text"] = "talktome_gears.m2",
+					}, -- [12]
+					{
+						["value"] = "talktome_legendary.m2",
+						["text"] = "talktome_legendary.m2",
+					}, -- [13]
+					{
+						["value"] = "talktome_petbattles.m2",
+						["text"] = "talktome_petbattles.m2",
+					}, -- [14]
+					{
+						["value"] = "talktome_petbattles_gold.m2",
+						["text"] = "talktome_petbattles_gold.m2",
+					}, -- [15]
+					{
+						["value"] = "talktome_questionlegendary.m2",
+						["text"] = "talktome_questionlegendary.m2",
+					}, -- [16]
+					{
+						["value"] = "talktomered.m2",
+						["text"] = "talktomered.m2",
+					}, -- [17]
+					{
+						["value"] = "talktometrainerclass.m2",
+						["text"] = "talktometrainerclass.m2",
+					}, -- [18]
 				},
 			}, -- [1]
 			{
@@ -8591,6 +13435,156 @@ WeakAuras.ModelPaths = {
 									}, -- [1]
 								},
 							}, -- [19]
+							{
+								["value"] = "ui_alliance",
+								["text"] = "ui_alliance",
+								["children"] = {
+									{
+										["value"] = "ui_alliance.m2",
+										["text"] = "ui_alliance.m2",
+									}, -- [1]
+								},
+							}, -- [20]
+							{
+								["value"] = "ui_alliance_lowres",
+								["text"] = "ui_alliance_lowres",
+								["children"] = {
+									{
+										["value"] = "ui_alliance_lowres.m2",
+										["text"] = "ui_alliance_lowres.m2",
+									}, -- [1]
+								},
+							}, -- [21]
+							{
+								["value"] = "ui_gnome",
+								["text"] = "ui_gnome",
+								["children"] = {
+									{
+										["value"] = "ui_gnome.m2",
+										["text"] = "ui_gnome.m2",
+									}, -- [1]
+								},
+							}, -- [22]
+							{
+								["value"] = "ui_goblin",
+								["text"] = "ui_goblin",
+								["children"] = {
+									{
+										["value"] = "ui_goblin.m2",
+										["text"] = "ui_goblin.m2",
+									}, -- [1]
+								},
+							}, -- [23]
+							{
+								["value"] = "ui_horde",
+								["text"] = "ui_horde",
+								["children"] = {
+									{
+										["value"] = "ui_horde.m2",
+										["text"] = "ui_horde.m2",
+									}, -- [1]
+								},
+							}, -- [24]
+							{
+								["value"] = "ui_horde_lowres",
+								["text"] = "ui_horde_lowres",
+								["children"] = {
+									{
+										["value"] = "ui_horde_lowres.m2",
+										["text"] = "ui_horde_lowres.m2",
+									}, -- [1]
+								},
+							}, -- [25]
+							{
+								["value"] = "ui_mainmenu_cata_lowbandwidth",
+								["text"] = "ui_mainmenu_cata_lowbandwidth",
+								["children"] = {
+									{
+										["value"] = "ui_mainmenu_cata_lowbandwidth.m2",
+										["text"] = "ui_mainmenu_cata_lowbandwidth.m2",
+									}, -- [1]
+								},
+							}, -- [26]
+							{
+								["value"] = "ui_mainmenu_cataclysm",
+								["text"] = "ui_mainmenu_cataclysm",
+								["children"] = {
+									{
+										["value"] = "ui_mainmenu_cataclysm.m2",
+										["text"] = "ui_mainmenu_cataclysm.m2",
+									}, -- [1]
+								},
+							}, -- [27]
+							{
+								["value"] = "ui_mainmenu_lowbandwidth",
+								["text"] = "ui_mainmenu_lowbandwidth",
+								["children"] = {
+									{
+										["value"] = "ui_mainmenu_lowbandwidth.m2",
+										["text"] = "ui_mainmenu_lowbandwidth.m2",
+									}, -- [1]
+								},
+							}, -- [28]
+							{
+								["value"] = "ui_mainmenu_pandaria",
+								["text"] = "ui_mainmenu_pandaria",
+								["children"] = {
+									{
+										["value"] = "ui_mainmenu_pandaria.m2",
+										["text"] = "ui_mainmenu_pandaria.m2",
+									}, -- [1]
+								},
+							}, -- [29]
+							{
+								["value"] = "ui_pandaren",
+								["text"] = "ui_pandaren",
+								["children"] = {
+									{
+										["value"] = "ui_pandaren.m2",
+										["text"] = "ui_pandaren.m2",
+									}, -- [1]
+								},
+							}, -- [30]
+							{
+								["value"] = "ui_pandarencharacterselect",
+								["text"] = "ui_pandarencharacterselect",
+								["children"] = {
+									{
+										["value"] = "ui_pandarencharacterselect.m2",
+										["text"] = "ui_pandarencharacterselect.m2",
+									}, -- [1]
+								},
+							}, -- [31]
+							{
+								["value"] = "ui_pandarencharacterselect_lowres",
+								["text"] = "ui_pandarencharacterselect_lowres",
+								["children"] = {
+									{
+										["value"] = "ui_pandarencharacterselect_lowres.m2",
+										["text"] = "ui_pandarencharacterselect_lowres.m2",
+									}, -- [1]
+								},
+							}, -- [32]
+							{
+								["value"] = "ui_troll",
+								["text"] = "ui_troll",
+								["children"] = {
+									{
+										["value"] = "ui_troll.m2",
+										["text"] = "ui_troll.m2",
+									}, -- [1]
+								},
+							}, -- [33]
+							{
+								["value"] = "ui_worgen",
+								["text"] = "ui_worgen",
+								["children"] = {
+									{
+										["value"] = "ui_worgen.m2",
+										["text"] = "ui_worgen.m2",
+									}, -- [1]
+								},
+							}, -- [34]
 						},
 					}, -- [1]
 				},
@@ -8811,6 +13805,10 @@ WeakAuras.ModelPaths = {
 				["value"] = "StunSwirl_State_Head.m2",
 				["text"] = "StunSwirl_State_Head.m2",
 			}, -- [17]
+			{
+				["value"] = "lootfx_green.m2",
+				["text"] = "lootfx_green.m2",
+			}, -- [18]
 		},
 	}, -- [6]
 	{
@@ -10791,6 +15789,10 @@ WeakAuras.ModelPaths = {
 						["value"] = "YellowGlow_Low.m2",
 						["text"] = "YellowGlow_Low.m2",
 					}, -- [43]
+					{
+						["value"] = "wind_high.m2",
+						["text"] = "wind_high.m2",
+					}, -- [44]
 				},
 			}, -- [448]
 			{
@@ -15119,6 +20121,890 @@ WeakAuras.ModelPaths = {
 				["value"] = "ZulAman_FireDoor_Unit.m2",
 				["text"] = "ZulAman_FireDoor_Unit.m2",
 			}, -- [1520]
+			{
+				["value"] = "abyssal_coral_lamp_lightning.m2",
+				["text"] = "abyssal_coral_lamp_lightning.m2",
+			}, -- [1521]
+			{
+				["value"] = "abyssal_coral_lamp_lightning_lowres.m2",
+				["text"] = "abyssal_coral_lamp_lightning_lowres.m2",
+			}, -- [1522]
+			{
+				["value"] = "amberbarrier_selectable.m2",
+				["text"] = "amberbarrier_selectable.m2",
+			}, -- [1523]
+			{
+				["value"] = "arcanetorrent_fiery.m2",
+				["text"] = "arcanetorrent_fiery.m2",
+			}, -- [1524]
+			{
+				["value"] = "archimonde_fire_v3.m2",
+				["text"] = "archimonde_fire_v3.m2",
+			}, -- [1525]
+			{
+				["value"] = "archimonde_purple_fire.m2",
+				["text"] = "archimonde_purple_fire.m2",
+			}, -- [1526]
+			{
+				["value"] = "arcsection_shadow_goo_state_f.m2",
+				["text"] = "arcsection_shadow_goo_state_f.m2",
+			}, -- [1527]
+			{
+				["value"] = "axistestobject.m2",
+				["text"] = "axistestobject.m2",
+			}, -- [1528]
+			{
+				["value"] = "azsharashand.m2",
+				["text"] = "azsharashand.m2",
+			}, -- [1529]
+			{
+				["value"] = "ball_of_shadow.m2",
+				["text"] = "ball_of_shadow.m2",
+			}, -- [1530]
+			{
+				["value"] = "beholder_ice_waller.m2",
+				["text"] = "beholder_ice_waller.m2",
+			}, -- [1531]
+			{
+				["value"] = "black_blood_geyser.m2",
+				["text"] = "black_blood_geyser.m2",
+			}, -- [1532]
+			{
+				["value"] = "blackfuse_bombpile_state.m2",
+				["text"] = "blackfuse_bombpile_state.m2",
+			}, -- [1533]
+			{
+				["value"] = "bloodgolem_forcesphere_orb.m2",
+				["text"] = "bloodgolem_forcesphere_orb.m2",
+			}, -- [1534]
+			{
+				["value"] = "boneguardrockspike.m2",
+				["text"] = "boneguardrockspike.m2",
+			}, -- [1535]
+			{
+				["value"] = "bubble_spell.m2",
+				["text"] = "bubble_spell.m2",
+			}, -- [1536]
+			{
+				["value"] = "burrowearth_brown_missile_v2_projected.m2",
+				["text"] = "burrowearth_brown_missile_v2_projected.m2",
+			}, -- [1537]
+			{
+				["value"] = "burrowearth_brown_missile_v3.m2",
+				["text"] = "burrowearth_brown_missile_v3.m2",
+			}, -- [1538]
+			{
+				["value"] = "creature_spellportal_blue_clickable.m2",
+				["text"] = "creature_spellportal_blue_clickable.m2",
+			}, -- [1539]
+			{
+				["value"] = "creature_spellportal_purple_clickable.m2",
+				["text"] = "creature_spellportal_purple_clickable.m2",
+			}, -- [1540]
+			{
+				["value"] = "creature_spellportal_white_clickable.m2",
+				["text"] = "creature_spellportal_white_clickable.m2",
+			}, -- [1541]
+			{
+				["value"] = "cyclone_nodebris.m2",
+				["text"] = "cyclone_nodebris.m2",
+			}, -- [1542]
+			{
+				["value"] = "deathanddecay_area_runes_state.m2",
+				["text"] = "deathanddecay_area_runes_state.m2",
+			}, -- [1543]
+			{
+				["value"] = "djinndeath_fire_02.m2",
+				["text"] = "djinndeath_fire_02.m2",
+			}, -- [1544]
+			{
+				["value"] = "druid_astral_storm_funnels.m2",
+				["text"] = "druid_astral_storm_funnels.m2",
+			}, -- [1545]
+			{
+				["value"] = "druid_hurricane_funnels_v2.m2",
+				["text"] = "druid_hurricane_funnels_v2.m2",
+			}, -- [1546]
+			{
+				["value"] = "druid_naturesvigil_state_head.m2",
+				["text"] = "druid_naturesvigil_state_head.m2",
+			}, -- [1547]
+			{
+				["value"] = "druid_wild_mushroom_01.m2",
+				["text"] = "druid_wild_mushroom_01.m2",
+			}, -- [1548]
+			{
+				["value"] = "druid_wild_mushroom_01hostile.m2",
+				["text"] = "druid_wild_mushroom_01hostile.m2",
+			}, -- [1549]
+			{
+				["value"] = "druid_wild_mushroom_02.m2",
+				["text"] = "druid_wild_mushroom_02.m2",
+			}, -- [1550]
+			{
+				["value"] = "druid_wild_mushroom_02hostile.m2",
+				["text"] = "druid_wild_mushroom_02hostile.m2",
+			}, -- [1551]
+			{
+				["value"] = "druid_wild_mushroom_03.m2",
+				["text"] = "druid_wild_mushroom_03.m2",
+			}, -- [1552]
+			{
+				["value"] = "druid_wild_mushroom_03hostile.m2",
+				["text"] = "druid_wild_mushroom_03hostile.m2",
+			}, -- [1553]
+			{
+				["value"] = "druid_wrath_missile_v2.m2",
+				["text"] = "druid_wrath_missile_v2.m2",
+			}, -- [1554]
+			{
+				["value"] = "eden_growth.m2",
+				["text"] = "eden_growth.m2",
+			}, -- [1555]
+			{
+				["value"] = "fel_demonform.m2",
+				["text"] = "fel_demonform.m2",
+			}, -- [1556]
+			{
+				["value"] = "fel_djinndeath_fire_02.m2",
+				["text"] = "fel_djinndeath_fire_02.m2",
+			}, -- [1557]
+			{
+				["value"] = "fill_arcane_cast_01.m2",
+				["text"] = "fill_arcane_cast_01.m2",
+			}, -- [1558]
+			{
+				["value"] = "fill_arcane_precast_01.m2",
+				["text"] = "fill_arcane_precast_01.m2",
+			}, -- [1559]
+			{
+				["value"] = "fill_bubble_state.m2",
+				["text"] = "fill_bubble_state.m2",
+			}, -- [1560]
+			{
+				["value"] = "fill_corruption_cast.m2",
+				["text"] = "fill_corruption_cast.m2",
+			}, -- [1561]
+			{
+				["value"] = "fill_corruption_precast.m2",
+				["text"] = "fill_corruption_precast.m2",
+			}, -- [1562]
+			{
+				["value"] = "fill_corruption_state_01.m2",
+				["text"] = "fill_corruption_state_01.m2",
+			}, -- [1563]
+			{
+				["value"] = "fill_dust_cast_dark_01.m2",
+				["text"] = "fill_dust_cast_dark_01.m2",
+			}, -- [1564]
+			{
+				["value"] = "fill_dust_cast_light_01.m2",
+				["text"] = "fill_dust_cast_light_01.m2",
+			}, -- [1565]
+			{
+				["value"] = "fill_dust_precast_dark_01.m2",
+				["text"] = "fill_dust_precast_dark_01.m2",
+			}, -- [1566]
+			{
+				["value"] = "fill_dust_precast_light_01.m2",
+				["text"] = "fill_dust_precast_light_01.m2",
+			}, -- [1567]
+			{
+				["value"] = "fill_earth_cast_01.m2",
+				["text"] = "fill_earth_cast_01.m2",
+			}, -- [1568]
+			{
+				["value"] = "fill_earth_cast_01_short.m2",
+				["text"] = "fill_earth_cast_01_short.m2",
+			}, -- [1569]
+			{
+				["value"] = "fill_earth_precast_01.m2",
+				["text"] = "fill_earth_precast_01.m2",
+			}, -- [1570]
+			{
+				["value"] = "fill_fire_cast_01.m2",
+				["text"] = "fill_fire_cast_01.m2",
+			}, -- [1571]
+			{
+				["value"] = "fill_fire_precast_01.m2",
+				["text"] = "fill_fire_precast_01.m2",
+			}, -- [1572]
+			{
+				["value"] = "fill_fire_state_01.m2",
+				["text"] = "fill_fire_state_01.m2",
+			}, -- [1573]
+			{
+				["value"] = "fill_fire_state_02.m2",
+				["text"] = "fill_fire_state_02.m2",
+			}, -- [1574]
+			{
+				["value"] = "fill_frost_cast_01.m2",
+				["text"] = "fill_frost_cast_01.m2",
+			}, -- [1575]
+			{
+				["value"] = "fill_frost_precast_01.m2",
+				["text"] = "fill_frost_precast_01.m2",
+			}, -- [1576]
+			{
+				["value"] = "fill_frost_state_01.m2",
+				["text"] = "fill_frost_state_01.m2",
+			}, -- [1577]
+			{
+				["value"] = "fill_holy_cast_01.m2",
+				["text"] = "fill_holy_cast_01.m2",
+			}, -- [1578]
+			{
+				["value"] = "fill_holy_precast_01.m2",
+				["text"] = "fill_holy_precast_01.m2",
+			}, -- [1579]
+			{
+				["value"] = "fill_lightning_cast_01.m2",
+				["text"] = "fill_lightning_cast_01.m2",
+			}, -- [1580]
+			{
+				["value"] = "fill_lightning_cast_02.m2",
+				["text"] = "fill_lightning_cast_02.m2",
+			}, -- [1581]
+			{
+				["value"] = "fill_lightning_precast_01.m2",
+				["text"] = "fill_lightning_precast_01.m2",
+			}, -- [1582]
+			{
+				["value"] = "fill_lightning_precast_01_lowres.m2",
+				["text"] = "fill_lightning_precast_01_lowres.m2",
+			}, -- [1583]
+			{
+				["value"] = "fill_lightning_precast_02.m2",
+				["text"] = "fill_lightning_precast_02.m2",
+			}, -- [1584]
+			{
+				["value"] = "fill_magma_cast_01.m2",
+				["text"] = "fill_magma_cast_01.m2",
+			}, -- [1585]
+			{
+				["value"] = "fill_magma_precast_01.m2",
+				["text"] = "fill_magma_precast_01.m2",
+			}, -- [1586]
+			{
+				["value"] = "fill_poison_cast_01.m2",
+				["text"] = "fill_poison_cast_01.m2",
+			}, -- [1587]
+			{
+				["value"] = "fill_poison_precast_01.m2",
+				["text"] = "fill_poison_precast_01.m2",
+			}, -- [1588]
+			{
+				["value"] = "fill_poison_state_01.m2",
+				["text"] = "fill_poison_state_01.m2",
+			}, -- [1589]
+			{
+				["value"] = "fill_rising_shadow_state.m2",
+				["text"] = "fill_rising_shadow_state.m2",
+			}, -- [1590]
+			{
+				["value"] = "fill_sha_cast_01.m2",
+				["text"] = "fill_sha_cast_01.m2",
+			}, -- [1591]
+			{
+				["value"] = "fill_sha_precast_01.m2",
+				["text"] = "fill_sha_precast_01.m2",
+			}, -- [1592]
+			{
+				["value"] = "fill_sha_precast_02.m2",
+				["text"] = "fill_sha_precast_02.m2",
+			}, -- [1593]
+			{
+				["value"] = "fill_sha_precast_pride.m2",
+				["text"] = "fill_sha_precast_pride.m2",
+			}, -- [1594]
+			{
+				["value"] = "fill_shadow_cast_01.m2",
+				["text"] = "fill_shadow_cast_01.m2",
+			}, -- [1595]
+			{
+				["value"] = "fill_shadow_precast_01.m2",
+				["text"] = "fill_shadow_precast_01.m2",
+			}, -- [1596]
+			{
+				["value"] = "fill_shadow_state.m2",
+				["text"] = "fill_shadow_state.m2",
+			}, -- [1597]
+			{
+				["value"] = "fill_template_state_01.m2",
+				["text"] = "fill_template_state_01.m2",
+			}, -- [1598]
+			{
+				["value"] = "fill_thick_shadow_state.m2",
+				["text"] = "fill_thick_shadow_state.m2",
+			}, -- [1599]
+			{
+				["value"] = "fill_water_cast_01.m2",
+				["text"] = "fill_water_cast_01.m2",
+			}, -- [1600]
+			{
+				["value"] = "fill_water_precast_01.m2",
+				["text"] = "fill_water_precast_01.m2",
+			}, -- [1601]
+			{
+				["value"] = "fill_wind_cast_01.m2",
+				["text"] = "fill_wind_cast_01.m2",
+			}, -- [1602]
+			{
+				["value"] = "fill_wind_cast_02.m2",
+				["text"] = "fill_wind_cast_02.m2",
+			}, -- [1603]
+			{
+				["value"] = "fill_wind_precast_01.m2",
+				["text"] = "fill_wind_precast_01.m2",
+			}, -- [1604]
+			{
+				["value"] = "fire_2d_effect.m2",
+				["text"] = "fire_2d_effect.m2",
+			}, -- [1605]
+			{
+				["value"] = "fire_stylized_var_1.m2",
+				["text"] = "fire_stylized_var_1.m2",
+			}, -- [1606]
+			{
+				["value"] = "firehawkbodysmoke.m2",
+				["text"] = "firehawkbodysmoke.m2",
+			}, -- [1607]
+			{
+				["value"] = "firelands_fire_2d.m2",
+				["text"] = "firelands_fire_2d.m2",
+			}, -- [1608]
+			{
+				["value"] = "firelands_fire_2d_b.m2",
+				["text"] = "firelands_fire_2d_b.m2",
+			}, -- [1609]
+			{
+				["value"] = "g_shannoxtrap.m2",
+				["text"] = "g_shannoxtrap.m2",
+			}, -- [1610]
+			{
+				["value"] = "goo_flow_statefire.m2",
+				["text"] = "goo_flow_statefire.m2",
+			}, -- [1611]
+			{
+				["value"] = "goo_splash_state.m2",
+				["text"] = "goo_splash_state.m2",
+			}, -- [1612]
+			{
+				["value"] = "goo_splash_state_v2.m2",
+				["text"] = "goo_splash_state_v2.m2",
+			}, -- [1613]
+			{
+				["value"] = "goo_splash_state_wheat_beer.m2",
+				["text"] = "goo_splash_state_wheat_beer.m2",
+			}, -- [1614]
+			{
+				["value"] = "goo_splash_stateblack.m2",
+				["text"] = "goo_splash_stateblack.m2",
+			}, -- [1615]
+			{
+				["value"] = "goo_splash_stateblack_light.m2",
+				["text"] = "goo_splash_stateblack_light.m2",
+			}, -- [1616]
+			{
+				["value"] = "goo_splash_stateblue.m2",
+				["text"] = "goo_splash_stateblue.m2",
+			}, -- [1617]
+			{
+				["value"] = "goo_splash_statered.m2",
+				["text"] = "goo_splash_statered.m2",
+			}, -- [1618]
+			{
+				["value"] = "greaterbeholder_egg.m2",
+				["text"] = "greaterbeholder_egg.m2",
+			}, -- [1619]
+			{
+				["value"] = "greaterbeholder_rock.m2",
+				["text"] = "greaterbeholder_rock.m2",
+			}, -- [1620]
+			{
+				["value"] = "groundcrack_physical_state.m2",
+				["text"] = "groundcrack_physical_state.m2",
+			}, -- [1621]
+			{
+				["value"] = "heat_signature.m2",
+				["text"] = "heat_signature.m2",
+			}, -- [1622]
+			{
+				["value"] = "helm_engi_b_01_gof_spell.m2",
+				["text"] = "helm_engi_b_01_gof_spell.m2",
+			}, -- [1623]
+			{
+				["value"] = "immolate_state_base_sha.m2",
+				["text"] = "immolate_state_base_sha.m2",
+			}, -- [1624]
+			{
+				["value"] = "immolate_state_base_v2_sha.m2",
+				["text"] = "immolate_state_base_v2_sha.m2",
+			}, -- [1625]
+			{
+				["value"] = "instancenewportal_base.m2",
+				["text"] = "instancenewportal_base.m2",
+			}, -- [1626]
+			{
+				["value"] = "instancenewportal_purple_challengemode.m2",
+				["text"] = "instancenewportal_purple_challengemode.m2",
+			}, -- [1627]
+			{
+				["value"] = "instancenewportal_skull.m2",
+				["text"] = "instancenewportal_skull.m2",
+			}, -- [1628]
+			{
+				["value"] = "lavaworm_ashenfire_01.m2",
+				["text"] = "lavaworm_ashenfire_01.m2",
+			}, -- [1629]
+			{
+				["value"] = "leishen_lightning_burst_missile.m2",
+				["text"] = "leishen_lightning_burst_missile.m2",
+			}, -- [1630]
+			{
+				["value"] = "leishen_lightning_column.m2",
+				["text"] = "leishen_lightning_column.m2",
+			}, -- [1631]
+			{
+				["value"] = "leishen_lightning_fill.m2",
+				["text"] = "leishen_lightning_fill.m2",
+			}, -- [1632]
+			{
+				["value"] = "lightning_area_square_cast_01.m2",
+				["text"] = "lightning_area_square_cast_01.m2",
+			}, -- [1633]
+			{
+				["value"] = "lightning_area_square_precast_01.m2",
+				["text"] = "lightning_area_square_precast_01.m2",
+			}, -- [1634]
+			{
+				["value"] = "lightningbolt_impact_noglow.m2",
+				["text"] = "lightningbolt_impact_noglow.m2",
+			}, -- [1635]
+			{
+				["value"] = "lowpolyfireanim_sha.m2",
+				["text"] = "lowpolyfireanim_sha.m2",
+			}, -- [1636]
+			{
+				["value"] = "mage_curtainoffrost_01.m2",
+				["text"] = "mage_curtainoffrost_01.m2",
+			}, -- [1637]
+			{
+				["value"] = "mage_curtainoffrost_impact.m2",
+				["text"] = "mage_curtainoffrost_impact.m2",
+			}, -- [1638]
+			{
+				["value"] = "mage_ringoffrost_state_hostile_low.m2",
+				["text"] = "mage_ringoffrost_state_hostile_low.m2",
+			}, -- [1639]
+			{
+				["value"] = "mage_ringoffrost_state_low.m2",
+				["text"] = "mage_ringoffrost_state_low.m2",
+			}, -- [1640]
+			{
+				["value"] = "mantid_bomb_missile_amber.m2",
+				["text"] = "mantid_bomb_missile_amber.m2",
+			}, -- [1641]
+			{
+				["value"] = "mantid_bomb_missile_blue.m2",
+				["text"] = "mantid_bomb_missile_blue.m2",
+			}, -- [1642]
+			{
+				["value"] = "mantid_bomb_missile_green.m2",
+				["text"] = "mantid_bomb_missile_green.m2",
+			}, -- [1643]
+			{
+				["value"] = "mantid_bomb_missile_purple.m2",
+				["text"] = "mantid_bomb_missile_purple.m2",
+			}, -- [1644]
+			{
+				["value"] = "mantid_bomb_missile_red.m2",
+				["text"] = "mantid_bomb_missile_red.m2",
+			}, -- [1645]
+			{
+				["value"] = "meteor_ball_shadow_missile.m2",
+				["text"] = "meteor_ball_shadow_missile.m2",
+			}, -- [1646]
+			{
+				["value"] = "missile_wave_stone.m2",
+				["text"] = "missile_wave_stone.m2",
+			}, -- [1647]
+			{
+				["value"] = "missile_wave_stone_geo.m2",
+				["text"] = "missile_wave_stone_geo.m2",
+			}, -- [1648]
+			{
+				["value"] = "mogu_raid_empyrealfocus_01.m2",
+				["text"] = "mogu_raid_empyrealfocus_01.m2",
+			}, -- [1649]
+			{
+				["value"] = "monk_chiwave_missile.m2",
+				["text"] = "monk_chiwave_missile.m2",
+			}, -- [1650]
+			{
+				["value"] = "monk_cracklinglightning_impact_blue.m2",
+				["text"] = "monk_cracklinglightning_impact_blue.m2",
+			}, -- [1651]
+			{
+				["value"] = "monk_cracklinglightning_precast_blue.m2",
+				["text"] = "monk_cracklinglightning_precast_blue.m2",
+			}, -- [1652]
+			{
+				["value"] = "monk_forcespere_orb.m2",
+				["text"] = "monk_forcespere_orb.m2",
+			}, -- [1653]
+			{
+				["value"] = "monk_healthglobe_jade.m2",
+				["text"] = "monk_healthglobe_jade.m2",
+			}, -- [1654]
+			{
+				["value"] = "monk_healthglobe_light.m2",
+				["text"] = "monk_healthglobe_light.m2",
+			}, -- [1655]
+			{
+				["value"] = "monk_jade_precast.m2",
+				["text"] = "monk_jade_precast.m2",
+			}, -- [1656]
+			{
+				["value"] = "monk_mist_precast_uber_left.m2",
+				["text"] = "monk_mist_precast_uber_left.m2",
+			}, -- [1657]
+			{
+				["value"] = "monk_oxstatue_state_base.m2",
+				["text"] = "monk_oxstatue_state_base.m2",
+			}, -- [1658]
+			{
+				["value"] = "monk_serpentstatue_state_base.m2",
+				["text"] = "monk_serpentstatue_state_base.m2",
+			}, -- [1659]
+			{
+				["value"] = "norushen_light_containment.m2",
+				["text"] = "norushen_light_containment.m2",
+			}, -- [1660]
+			{
+				["value"] = "orange_explosion.m2",
+				["text"] = "orange_explosion.m2",
+			}, -- [1661]
+			{
+				["value"] = "paladin_lightshammer_state.m2",
+				["text"] = "paladin_lightshammer_state.m2",
+			}, -- [1662]
+			{
+				["value"] = "pb_feather_impact_01.m2",
+				["text"] = "pb_feather_impact_01.m2",
+			}, -- [1663]
+			{
+				["value"] = "pb_feather_impact_02.m2",
+				["text"] = "pb_feather_impact_02.m2",
+			}, -- [1664]
+			{
+				["value"] = "portal_jadeforest.m2",
+				["text"] = "portal_jadeforest.m2",
+			}, -- [1665]
+			{
+				["value"] = "priest_angelicfeather_state.m2",
+				["text"] = "priest_angelicfeather_state.m2",
+			}, -- [1666]
+			{
+				["value"] = "priest_angelicfeather_state_chest.m2",
+				["text"] = "priest_angelicfeather_state_chest.m2",
+			}, -- [1667]
+			{
+				["value"] = "priest_angelicfeather_state_hostile.m2",
+				["text"] = "priest_angelicfeather_state_hostile.m2",
+			}, -- [1668]
+			{
+				["value"] = "priest_divinestar_missile_yellow.m2",
+				["text"] = "priest_divinestar_missile_yellow.m2",
+			}, -- [1669]
+			{
+				["value"] = "priest_psyfiend.m2",
+				["text"] = "priest_psyfiend.m2",
+			}, -- [1670]
+			{
+				["value"] = "priest_voidtendril_base_state_v2.m2",
+				["text"] = "priest_voidtendril_base_state_v2.m2",
+			}, -- [1671]
+			{
+				["value"] = "pvp_rune_cooldown.m2",
+				["text"] = "pvp_rune_cooldown.m2",
+			}, -- [1672]
+			{
+				["value"] = "sha_corruption_impactdot_med_base.m2",
+				["text"] = "sha_corruption_impactdot_med_base.m2",
+			}, -- [1673]
+			{
+				["value"] = "sha_corruption_impactdot_med_base_withdecay.m2",
+				["text"] = "sha_corruption_impactdot_med_base_withdecay.m2",
+			}, -- [1674]
+			{
+				["value"] = "sha_fog_warm.m2",
+				["text"] = "sha_fog_warm.m2",
+			}, -- [1675]
+			{
+				["value"] = "sha_geyser_impact_base.m2",
+				["text"] = "sha_geyser_impact_base.m2",
+			}, -- [1676]
+			{
+				["value"] = "sha_geyser_impact_base_low.m2",
+				["text"] = "sha_geyser_impact_base_low.m2",
+			}, -- [1677]
+			{
+				["value"] = "sha_lavaburst_missile_noflash.m2",
+				["text"] = "sha_lavaburst_missile_noflash.m2",
+			}, -- [1678]
+			{
+				["value"] = "sha_precast_uber_hand.m2",
+				["text"] = "sha_precast_uber_hand.m2",
+			}, -- [1679]
+			{
+				["value"] = "sha_queensroomfx.m2",
+				["text"] = "sha_queensroomfx.m2",
+			}, -- [1680]
+			{
+				["value"] = "sha_state_base_high.m2",
+				["text"] = "sha_state_base_high.m2",
+			}, -- [1681]
+			{
+				["value"] = "sha_vortex_01.m2",
+				["text"] = "sha_vortex_01.m2",
+			}, -- [1682]
+			{
+				["value"] = "sha_vortex_wall_01.m2",
+				["text"] = "sha_vortex_wall_01.m2",
+			}, -- [1683]
+			{
+				["value"] = "shadow_vol_fog.m2",
+				["text"] = "shadow_vol_fog.m2",
+			}, -- [1684]
+			{
+				["value"] = "shaman_earthquake_new.m2",
+				["text"] = "shaman_earthquake_new.m2",
+			}, -- [1685]
+			{
+				["value"] = "shaman_healing_rain.m2",
+				["text"] = "shaman_healing_rain.m2",
+			}, -- [1686]
+			{
+				["value"] = "shaman_lavaburst_green_nostrobe.m2",
+				["text"] = "shaman_lavaburst_green_nostrobe.m2",
+			}, -- [1687]
+			{
+				["value"] = "shaman_lightning_precast_v2.m2",
+				["text"] = "shaman_lightning_precast_v2.m2",
+			}, -- [1688]
+			{
+				["value"] = "shaman_lightningbolt_impact_v2.m2",
+				["text"] = "shaman_lightningbolt_impact_v2.m2",
+			}, -- [1689]
+			{
+				["value"] = "shaman_lightningbolt_impact_v2_red.m2",
+				["text"] = "shaman_lightningbolt_impact_v2_red.m2",
+			}, -- [1690]
+			{
+				["value"] = "shaman_lightningbolt_missile_v2.m2",
+				["text"] = "shaman_lightningbolt_missile_v2.m2",
+			}, -- [1691]
+			{
+				["value"] = "shaman_unleashedearth_01.m2",
+				["text"] = "shaman_unleashedearth_01.m2",
+			}, -- [1692]
+			{
+				["value"] = "shaman_water_precast.m2",
+				["text"] = "shaman_water_precast.m2",
+			}, -- [1693]
+			{
+				["value"] = "shaofpride_maze_fxwrap.m2",
+				["text"] = "shaofpride_maze_fxwrap.m2",
+			}, -- [1694]
+			{
+				["value"] = "shield_2h_outlandraid_d_07_spell.m2",
+				["text"] = "shield_2h_outlandraid_d_07_spell.m2",
+			}, -- [1695]
+			{
+				["value"] = "skywall_wind_drafteffect_center.m2",
+				["text"] = "skywall_wind_drafteffect_center.m2",
+			}, -- [1696]
+			{
+				["value"] = "smoke_dark_fast.m2",
+				["text"] = "smoke_dark_fast.m2",
+			}, -- [1697]
+			{
+				["value"] = "smoke_from_fire_slow.m2",
+				["text"] = "smoke_from_fire_slow.m2",
+			}, -- [1698]
+			{
+				["value"] = "smoke_from_fire_wide.m2",
+				["text"] = "smoke_from_fire_wide.m2",
+			}, -- [1699]
+			{
+				["value"] = "sparkler_white.m2",
+				["text"] = "sparkler_white.m2",
+			}, -- [1700]
+			{
+				["value"] = "spell_2h_outlandraidshield.m2",
+				["text"] = "spell_2h_outlandraidshield.m2",
+			}, -- [1701]
+			{
+				["value"] = "spell_axe_2h_orgrimmarraid_d_01.m2",
+				["text"] = "spell_axe_2h_orgrimmarraid_d_01.m2",
+			}, -- [1702]
+			{
+				["value"] = "spell_dagger.m2",
+				["text"] = "spell_dagger.m2",
+			}, -- [1703]
+			{
+				["value"] = "spell_great_pandarianbanquet_generic.m2",
+				["text"] = "spell_great_pandarianbanquet_generic.m2",
+			}, -- [1704]
+			{
+				["value"] = "spell_great_pandarianbanquet_grill.m2",
+				["text"] = "spell_great_pandarianbanquet_grill.m2",
+			}, -- [1705]
+			{
+				["value"] = "spell_great_pandarianbanquet_oven.m2",
+				["text"] = "spell_great_pandarianbanquet_oven.m2",
+			}, -- [1706]
+			{
+				["value"] = "spell_great_pandarianbanquet_pot.m2",
+				["text"] = "spell_great_pandarianbanquet_pot.m2",
+			}, -- [1707]
+			{
+				["value"] = "spell_great_pandarianbanquet_steamer.m2",
+				["text"] = "spell_great_pandarianbanquet_steamer.m2",
+			}, -- [1708]
+			{
+				["value"] = "spell_great_pandarianbanquet_still.m2",
+				["text"] = "spell_great_pandarianbanquet_still.m2",
+			}, -- [1709]
+			{
+				["value"] = "spell_great_pandarianbanquet_wok.m2",
+				["text"] = "spell_great_pandarianbanquet_wok.m2",
+			}, -- [1710]
+			{
+				["value"] = "spell_pandarianbanquet_generic.m2",
+				["text"] = "spell_pandarianbanquet_generic.m2",
+			}, -- [1711]
+			{
+				["value"] = "spell_pandarianbanquet_grill.m2",
+				["text"] = "spell_pandarianbanquet_grill.m2",
+			}, -- [1712]
+			{
+				["value"] = "spell_pandarianbanquet_oven.m2",
+				["text"] = "spell_pandarianbanquet_oven.m2",
+			}, -- [1713]
+			{
+				["value"] = "spell_pandarianbanquet_pot.m2",
+				["text"] = "spell_pandarianbanquet_pot.m2",
+			}, -- [1714]
+			{
+				["value"] = "spell_pandarianbanquet_steamer.m2",
+				["text"] = "spell_pandarianbanquet_steamer.m2",
+			}, -- [1715]
+			{
+				["value"] = "spell_pandarianbanquet_still.m2",
+				["text"] = "spell_pandarianbanquet_still.m2",
+			}, -- [1716]
+			{
+				["value"] = "spell_pandarianbanquet_wok.m2",
+				["text"] = "spell_pandarianbanquet_wok.m2",
+			}, -- [1717]
+			{
+				["value"] = "spell_warlockmorphwings.m2",
+				["text"] = "spell_warlockmorphwings.m2",
+			}, -- [1718]
+			{
+				["value"] = "starry_impact_01.m2",
+				["text"] = "starry_impact_01.m2",
+			}, -- [1719]
+			{
+				["value"] = "sunwell_fire_barrier_ext_center.m2",
+				["text"] = "sunwell_fire_barrier_ext_center.m2",
+			}, -- [1720]
+			{
+				["value"] = "thunderking_pillar_bar.m2",
+				["text"] = "thunderking_pillar_bar.m2",
+			}, -- [1721]
+			{
+				["value"] = "thunderking_precast_lightning.m2",
+				["text"] = "thunderking_precast_lightning.m2",
+			}, -- [1722]
+			{
+				["value"] = "tortos_dragonturtle_deathcollision.m2",
+				["text"] = "tortos_dragonturtle_deathcollision.m2",
+			}, -- [1723]
+			{
+				["value"] = "treasuregoblin_coinpile.m2",
+				["text"] = "treasuregoblin_coinpile.m2",
+			}, -- [1724]
+			{
+				["value"] = "twilight_archimonde_fire.m2",
+				["text"] = "twilight_archimonde_fire.m2",
+			}, -- [1725]
+			{
+				["value"] = "twilight_immolate_state_base.m2",
+				["text"] = "twilight_immolate_state_base.m2",
+			}, -- [1726]
+			{
+				["value"] = "twilightshammer_portal.m2",
+				["text"] = "twilightshammer_portal.m2",
+			}, -- [1727]
+			{
+				["value"] = "twistingnether_portal_state.m2",
+				["text"] = "twistingnether_portal_state.m2",
+			}, -- [1728]
+			{
+				["value"] = "warlock_bodyofflames_high_state_base_purple.m2",
+				["text"] = "warlock_bodyofflames_high_state_base_purple.m2",
+			}, -- [1729]
+			{
+				["value"] = "warlock_demonicportal_green.m2",
+				["text"] = "warlock_demonicportal_green.m2",
+			}, -- [1730]
+			{
+				["value"] = "warlock_demonicportal_purple.m2",
+				["text"] = "warlock_demonicportal_purple.m2",
+			}, -- [1731]
+			{
+				["value"] = "warlock_soulharvest_channel.m2",
+				["text"] = "warlock_soulharvest_channel.m2",
+			}, -- [1732]
+			{
+				["value"] = "water_explosion_nofish.m2",
+				["text"] = "water_explosion_nofish.m2",
+			}, -- [1733]
+			{
+				["value"] = "water_explosion_sha.m2",
+				["text"] = "water_explosion_sha.m2",
+			}, -- [1734]
+			{
+				["value"] = "water_nova_2.m2",
+				["text"] = "water_nova_2.m2",
+			}, -- [1735]
+			{
+				["value"] = "water_precast.m2",
+				["text"] = "water_precast.m2",
+			}, -- [1736]
+			{
+				["value"] = "water_precast_wheat_beer.m2",
+				["text"] = "water_precast_wheat_beer.m2",
+			}, -- [1737]
+			{
+				["value"] = "water_state.m2",
+				["text"] = "water_state.m2",
+			}, -- [1738]
+			{
+				["value"] = "waterbolt_wheat_beer.m2",
+				["text"] = "waterbolt_wheat_beer.m2",
+			}, -- [1739]
+			{
+				["value"] = "whiteradiationfog_noprojection.m2",
+				["text"] = "whiteradiationfog_noprojection.m2",
+			}, -- [1740]
+			{
+				["value"] = "xplosion_dust_impact_noflash.m2",
+				["text"] = "xplosion_dust_impact_noflash.m2",
+			}, -- [1741]
 		},
 	}, -- [8]
 	{
@@ -19301,6 +25187,10 @@ WeakAuras.ModelPaths = {
 												["value"] = "TrollRuinsDrum01.m2",
 												["text"] = "TrollRuinsDrum01.m2",
 											}, -- [3]
+											{
+												["value"] = "trolldungeondrum03_nocol.m2",
+												["text"] = "trolldungeondrum03_nocol.m2",
+											}, -- [4]
 										},
 									}, -- [17]
 									{
@@ -19405,6 +25295,26 @@ WeakAuras.ModelPaths = {
 											}, -- [1]
 										},
 									}, -- [26]
+									{
+										["value"] = "mine_cart_anim01",
+										["text"] = "mine_cart_anim01",
+										["children"] = {
+											{
+												["value"] = "mine_cart_anim01.m2",
+												["text"] = "mine_cart_anim01.m2",
+											}, -- [1]
+										},
+									}, -- [27]
+									{
+										["value"] = "seaweed",
+										["text"] = "seaweed",
+										["children"] = {
+											{
+												["value"] = "bootybay_seaweed_04.m2",
+												["text"] = "bootybay_seaweed_04.m2",
+											}, -- [1]
+										},
+									}, -- [28]
 								},
 							}, -- [3]
 						},
@@ -19611,6 +25521,14 @@ WeakAuras.ModelPaths = {
 												["value"] = "SwampTreeLog04.m2",
 												["text"] = "SwampTreeLog04.m2",
 											}, -- [4]
+											{
+												["value"] = "swamptreeburned01.m2",
+												["text"] = "swamptreeburned01.m2",
+											}, -- [5]
+											{
+												["value"] = "swamptreeburned02.m2",
+												["text"] = "swamptreeburned02.m2",
+											}, -- [6]
 										},
 									}, -- [9]
 									{
@@ -20579,6 +26497,10 @@ WeakAuras.ModelPaths = {
 												["value"] = "ZulGurubPenDoor.m2",
 												["text"] = "ZulGurubPenDoor.m2",
 											}, -- [3]
+											{
+												["value"] = "zulgurub_pendoor_gate.m2",
+												["text"] = "zulgurub_pendoor_gate.m2",
+											}, -- [4]
 										},
 									}, -- [1]
 									{
@@ -20721,6 +26643,32 @@ WeakAuras.ModelPaths = {
 											}, -- [5]
 										},
 									}, -- [6]
+									{
+										["value"] = "cauldrons",
+										["text"] = "cauldrons",
+										["children"] = {
+											{
+												["value"] = "cauldronbeam_fire_base.m2",
+												["text"] = "cauldronbeam_fire_base.m2",
+											}, -- [1]
+											{
+												["value"] = "cauldronbeam_ice_base.m2",
+												["text"] = "cauldronbeam_ice_base.m2",
+											}, -- [2]
+											{
+												["value"] = "zg_cauldron_fire.m2",
+												["text"] = "zg_cauldron_fire.m2",
+											}, -- [3]
+											{
+												["value"] = "zg_cauldron_ice.m2",
+												["text"] = "zg_cauldron_ice.m2",
+											}, -- [4]
+											{
+												["value"] = "zg_cauldron_poison.m2",
+												["text"] = "zg_cauldron_poison.m2",
+											}, -- [5]
+										},
+									}, -- [7]
 								},
 							}, -- [2]
 						},
@@ -21251,6 +27199,16 @@ WeakAuras.ModelPaths = {
 											}, -- [2]
 										},
 									}, -- [4]
+									{
+										["value"] = "arcaneorb",
+										["text"] = "arcaneorb",
+										["children"] = {
+											{
+												["value"] = "cot_arcaneorb_01.m2",
+												["text"] = "cot_arcaneorb_01.m2",
+											}, -- [1]
+										},
+									}, -- [5]
 								},
 							}, -- [2]
 						},
@@ -21515,6 +27473,572 @@ WeakAuras.ModelPaths = {
 							}, -- [3]
 						},
 					}, -- [6]
+					{
+						["value"] = "challenge",
+						["text"] = "challenge",
+						["children"] = {
+							{
+								["value"] = "challengemode_pedestal_1.m2",
+								["text"] = "challengemode_pedestal_1.m2",
+							}, -- [1]
+							{
+								["value"] = "challengemode_wall_dome.m2",
+								["text"] = "challengemode_wall_dome.m2",
+							}, -- [2]
+							{
+								["value"] = "challengemode_wall_flat.m2",
+								["text"] = "challengemode_wall_flat.m2",
+							}, -- [3]
+						},
+					}, -- [7]
+					{
+						["value"] = "dragonsoul",
+						["text"] = "dragonsoul",
+						["children"] = {
+							{
+								["value"] = "chest",
+								["text"] = "chest",
+								["children"] = {
+									{
+										["value"] = "dragonsoul_chest_01.m2",
+										["text"] = "dragonsoul_chest_01.m2",
+									}, -- [1]
+								},
+							}, -- [1]
+							{
+								["value"] = "hagaracrystal",
+								["text"] = "hagaracrystal",
+								["children"] = {
+									{
+										["value"] = "dragonsoul_hagaracrystal_01.m2",
+										["text"] = "dragonsoul_hagaracrystal_01.m2",
+									}, -- [1]
+									{
+										["value"] = "dragonsoul_hagaracrystal_green.m2",
+										["text"] = "dragonsoul_hagaracrystal_green.m2",
+									}, -- [2]
+									{
+										["value"] = "dragonsoul_hagaracrystal_purple.m2",
+										["text"] = "dragonsoul_hagaracrystal_purple.m2",
+									}, -- [3]
+									{
+										["value"] = "dragonsoul_hagaracrystal_red.m2",
+										["text"] = "dragonsoul_hagaracrystal_red.m2",
+									}, -- [4]
+								},
+							}, -- [2]
+							{
+								["value"] = "jaw",
+								["text"] = "jaw",
+								["children"] = {
+									{
+										["value"] = "dragonsoul_deathwingjaw_01.m2",
+										["text"] = "dragonsoul_deathwingjaw_01.m2",
+									}, -- [1]
+									{
+										["value"] = "dragonsoul_deathwingjaw_trophy.m2",
+										["text"] = "dragonsoul_deathwingjaw_trophy.m2",
+									}, -- [2]
+								},
+							}, -- [3]
+							{
+								["value"] = "lightningrod",
+								["text"] = "lightningrod",
+								["children"] = {
+									{
+										["value"] = "dragonsoul_hagaralightningrod_01.m2",
+										["text"] = "dragonsoul_hagaralightningrod_01.m2",
+									}, -- [1]
+								},
+							}, -- [4]
+							{
+								["value"] = "morchokspike",
+								["text"] = "morchokspike",
+								["children"] = {
+									{
+										["value"] = "dragonsoul_morchokspike_01.m2",
+										["text"] = "dragonsoul_morchokspike_01.m2",
+									}, -- [1]
+									{
+										["value"] = "dragonsoul_morchokspike_02.m2",
+										["text"] = "dragonsoul_morchokspike_02.m2",
+									}, -- [2]
+								},
+							}, -- [5]
+						},
+					}, -- [8]
+					{
+						["value"] = "easttemple",
+						["text"] = "easttemple",
+						["children"] = {
+							{
+								["value"] = "bench",
+								["text"] = "bench",
+								["children"] = {
+									{
+										["value"] = "pa_easttemple_bench_01.m2",
+										["text"] = "pa_easttemple_bench_01.m2",
+									}, -- [1]
+								},
+							}, -- [1]
+							{
+								["value"] = "pa_easttemple_doorlarge.m2",
+								["text"] = "pa_easttemple_doorlarge.m2",
+							}, -- [2]
+							{
+								["value"] = "pa_easttemple_doorround.m2",
+								["text"] = "pa_easttemple_doorround.m2",
+							}, -- [3]
+							{
+								["value"] = "pa_easttemple_doortower.m2",
+								["text"] = "pa_easttemple_doortower.m2",
+							}, -- [4]
+							{
+								["value"] = "pa_easttempledetail_fencing1.m2",
+								["text"] = "pa_easttempledetail_fencing1.m2",
+							}, -- [5]
+							{
+								["value"] = "scroll",
+								["text"] = "scroll",
+								["children"] = {
+									{
+										["value"] = "pa_scroll_long_01.m2",
+										["text"] = "pa_scroll_long_01.m2",
+									}, -- [1]
+								},
+							}, -- [6]
+							{
+								["value"] = "waterdoor",
+								["text"] = "waterdoor",
+								["children"] = {
+									{
+										["value"] = "pa_easttemple_waterdoor_01.m2",
+										["text"] = "pa_easttemple_waterdoor_01.m2",
+									}, -- [1]
+									{
+										["value"] = "pa_easttemple_waterdoor_02.m2",
+										["text"] = "pa_easttemple_waterdoor_02.m2",
+									}, -- [2]
+								},
+							}, -- [7]
+							{
+								["value"] = "watereffect",
+								["text"] = "watereffect",
+								["children"] = {
+									{
+										["value"] = "pa_easttemple_water_effect_01.m2",
+										["text"] = "pa_easttemple_water_effect_01.m2",
+									}, -- [1]
+								},
+							}, -- [8]
+						},
+					}, -- [9]
+					{
+						["value"] = "fallofazeroth",
+						["text"] = "fallofazeroth",
+						["children"] = {
+							{
+								["value"] = "chest",
+								["text"] = "chest",
+								["children"] = {
+									{
+										["value"] = "foa_chest_01.m2",
+										["text"] = "foa_chest_01.m2",
+									}, -- [1]
+								},
+							}, -- [1]
+							{
+								["value"] = "hourglass",
+								["text"] = "hourglass",
+								["children"] = {
+									{
+										["value"] = "foa_hourglass.m2",
+										["text"] = "foa_hourglass.m2",
+									}, -- [1]
+								},
+							}, -- [2]
+							{
+								["value"] = "portal",
+								["text"] = "portal",
+								["children"] = {
+									{
+										["value"] = "foa_portal_01.m2",
+										["text"] = "foa_portal_01.m2",
+									}, -- [1]
+								},
+							}, -- [3]
+						},
+					}, -- [10]
+					{
+						["value"] = "ghostbrewery",
+						["text"] = "ghostbrewery",
+						["children"] = {
+							{
+								["value"] = "pa_ghostbrewery_door_01.m2",
+								["text"] = "pa_ghostbrewery_door_01.m2",
+							}, -- [1]
+							{
+								["value"] = "pa_ghostbrewery_vermingbosskeg.m2",
+								["text"] = "pa_ghostbrewery_vermingbosskeg.m2",
+							}, -- [2]
+						},
+					}, -- [11]
+					{
+						["value"] = "greatwall",
+						["text"] = "greatwall",
+						["children"] = {
+							{
+								["value"] = "greatwall_brazier_floor_01.m2",
+								["text"] = "greatwall_brazier_floor_01.m2",
+							}, -- [1]
+							{
+								["value"] = "greatwall_brazier_hotoilcauldron_01.m2",
+								["text"] = "greatwall_brazier_hotoilcauldron_01.m2",
+							}, -- [2]
+							{
+								["value"] = "greatwall_door_01.m2",
+								["text"] = "greatwall_door_01.m2",
+							}, -- [3]
+							{
+								["value"] = "greatwall_door_02.m2",
+								["text"] = "greatwall_door_02.m2",
+							}, -- [4]
+							{
+								["value"] = "greatwall_door_03.m2",
+								["text"] = "greatwall_door_03.m2",
+							}, -- [5]
+							{
+								["value"] = "pa_arrow_01.m2",
+								["text"] = "pa_arrow_01.m2",
+							}, -- [6]
+							{
+								["value"] = "pa_arrows_01stack.m2",
+								["text"] = "pa_arrows_01stack.m2",
+							}, -- [7]
+							{
+								["value"] = "pa_arrows_02stack.m2",
+								["text"] = "pa_arrows_02stack.m2",
+							}, -- [8]
+							{
+								["value"] = "pa_cannon_01blue.m2",
+								["text"] = "pa_cannon_01blue.m2",
+							}, -- [9]
+							{
+								["value"] = "pa_cannon_01green.m2",
+								["text"] = "pa_cannon_01green.m2",
+							}, -- [10]
+							{
+								["value"] = "pa_cannon_01red.m2",
+								["text"] = "pa_cannon_01red.m2",
+							}, -- [11]
+							{
+								["value"] = "pa_cannon_01stack.m2",
+								["text"] = "pa_cannon_01stack.m2",
+							}, -- [12]
+							{
+								["value"] = "pa_cannonballstack_01.m2",
+								["text"] = "pa_cannonballstack_01.m2",
+							}, -- [13]
+							{
+								["value"] = "pa_weaponrack_04.m2",
+								["text"] = "pa_weaponrack_04.m2",
+							}, -- [14]
+						},
+					}, -- [12]
+					{
+						["value"] = "hordebase",
+						["text"] = "hordebase",
+						["children"] = {
+							{
+								["value"] = "pa_cannonball_single.m2",
+								["text"] = "pa_cannonball_single.m2",
+							}, -- [1]
+						},
+					}, -- [13]
+					{
+						["value"] = "orgrimmarraid",
+						["text"] = "orgrimmarraid",
+						["children"] = {
+							{
+								["value"] = "goldenlotus_sha_door.m2",
+								["text"] = "goldenlotus_sha_door.m2",
+							}, -- [1]
+							{
+								["value"] = "norushen_light_containment_bottom.m2",
+								["text"] = "norushen_light_containment_bottom.m2",
+							}, -- [2]
+							{
+								["value"] = "norushen_light_containment_side1.m2",
+								["text"] = "norushen_light_containment_side1.m2",
+							}, -- [3]
+							{
+								["value"] = "norushen_light_containment_side2.m2",
+								["text"] = "norushen_light_containment_side2.m2",
+							}, -- [4]
+							{
+								["value"] = "norushen_light_containment_side3.m2",
+								["text"] = "norushen_light_containment_side3.m2",
+							}, -- [5]
+							{
+								["value"] = "norushen_light_containment_side4.m2",
+								["text"] = "norushen_light_containment_side4.m2",
+							}, -- [6]
+							{
+								["value"] = "norushen_light_containment_top.m2",
+								["text"] = "norushen_light_containment_top.m2",
+							}, -- [7]
+							{
+								["value"] = "ograid_bossdoor.m2",
+								["text"] = "ograid_bossdoor.m2",
+							}, -- [8]
+							{
+								["value"] = "ograid_cagedoor01.m2",
+								["text"] = "ograid_cagedoor01.m2",
+							}, -- [9]
+							{
+								["value"] = "ograid_conveyorbelt01.m2",
+								["text"] = "ograid_conveyorbelt01.m2",
+							}, -- [10]
+							{
+								["value"] = "ograid_crate_horde01.m2",
+								["text"] = "ograid_crate_horde01.m2",
+							}, -- [11]
+							{
+								["value"] = "ograid_crate_lg_mantid.m2",
+								["text"] = "ograid_crate_lg_mantid.m2",
+							}, -- [12]
+							{
+								["value"] = "ograid_crate_lg_mogu.m2",
+								["text"] = "ograid_crate_lg_mogu.m2",
+							}, -- [13]
+							{
+								["value"] = "ograid_crate_med_mantid.m2",
+								["text"] = "ograid_crate_med_mantid.m2",
+							}, -- [14]
+							{
+								["value"] = "ograid_crate_med_mogu.m2",
+								["text"] = "ograid_crate_med_mogu.m2",
+							}, -- [15]
+							{
+								["value"] = "ograid_crate_med_pa.m2",
+								["text"] = "ograid_crate_med_pa.m2",
+							}, -- [16]
+							{
+								["value"] = "ograid_crate_sm_mantid.m2",
+								["text"] = "ograid_crate_sm_mantid.m2",
+							}, -- [17]
+							{
+								["value"] = "ograid_crate_sm_mogu.m2",
+								["text"] = "ograid_crate_sm_mogu.m2",
+							}, -- [18]
+							{
+								["value"] = "ograid_crate_sm_pa.m2",
+								["text"] = "ograid_crate_sm_pa.m2",
+							}, -- [19]
+							{
+								["value"] = "ograid_door_01.m2",
+								["text"] = "ograid_door_01.m2",
+							}, -- [20]
+							{
+								["value"] = "ograid_frontgate_01.m2",
+								["text"] = "ograid_frontgate_01.m2",
+							}, -- [21]
+							{
+								["value"] = "ograid_largedoor01.m2",
+								["text"] = "ograid_largedoor01.m2",
+							}, -- [22]
+							{
+								["value"] = "ograid_lever.m2",
+								["text"] = "ograid_lever.m2",
+							}, -- [23]
+							{
+								["value"] = "ograid_portcullis_01.m2",
+								["text"] = "ograid_portcullis_01.m2",
+							}, -- [24]
+							{
+								["value"] = "ograid_small_door_01.m2",
+								["text"] = "ograid_small_door_01.m2",
+							}, -- [25]
+							{
+								["value"] = "ograid_teslacoil_01.m2",
+								["text"] = "ograid_teslacoil_01.m2",
+							}, -- [26]
+							{
+								["value"] = "ograid_titanconsole_chest.m2",
+								["text"] = "ograid_titanconsole_chest.m2",
+							}, -- [27]
+							{
+								["value"] = "ograid_trexdoor01.m2",
+								["text"] = "ograid_trexdoor01.m2",
+							}, -- [28]
+							{
+								["value"] = "ograid_weapon_axe.m2",
+								["text"] = "ograid_weapon_axe.m2",
+							}, -- [29]
+							{
+								["value"] = "pa_hordeminevaultannexlights.m2",
+								["text"] = "pa_hordeminevaultannexlights.m2",
+							}, -- [30]
+							{
+								["value"] = "shaofpride_maze_center.m2",
+								["text"] = "shaofpride_maze_center.m2",
+							}, -- [31]
+							{
+								["value"] = "shaofpride_maze_fxwrap_center_01.m2",
+								["text"] = "shaofpride_maze_fxwrap_center_01.m2",
+							}, -- [32]
+							{
+								["value"] = "shaofpride_maze_fxwrap_center_02.m2",
+								["text"] = "shaofpride_maze_fxwrap_center_02.m2",
+							}, -- [33]
+							{
+								["value"] = "shaofpride_maze_fxwrap_center_03.m2",
+								["text"] = "shaofpride_maze_fxwrap_center_03.m2",
+							}, -- [34]
+							{
+								["value"] = "shaofpride_maze_fxwrap_center_04.m2",
+								["text"] = "shaofpride_maze_fxwrap_center_04.m2",
+							}, -- [35]
+							{
+								["value"] = "shaofpride_maze_fxwrap_circle_01.m2",
+								["text"] = "shaofpride_maze_fxwrap_circle_01.m2",
+							}, -- [36]
+							{
+								["value"] = "shaofpride_maze_fxwrap_lgl_01.m2",
+								["text"] = "shaofpride_maze_fxwrap_lgl_01.m2",
+							}, -- [37]
+							{
+								["value"] = "shaofpride_maze_fxwrap_lgl_02.m2",
+								["text"] = "shaofpride_maze_fxwrap_lgl_02.m2",
+							}, -- [38]
+							{
+								["value"] = "shaofpride_maze_fxwrap_lgl_03.m2",
+								["text"] = "shaofpride_maze_fxwrap_lgl_03.m2",
+							}, -- [39]
+							{
+								["value"] = "shaofpride_maze_fxwrap_lgl_04.m2",
+								["text"] = "shaofpride_maze_fxwrap_lgl_04.m2",
+							}, -- [40]
+							{
+								["value"] = "shaofpride_maze_fxwrap_sml_01.m2",
+								["text"] = "shaofpride_maze_fxwrap_sml_01.m2",
+							}, -- [41]
+							{
+								["value"] = "shaofpride_maze_fxwrap_sml_02.m2",
+								["text"] = "shaofpride_maze_fxwrap_sml_02.m2",
+							}, -- [42]
+							{
+								["value"] = "ul_teleportationpad_groundfx.m2",
+								["text"] = "ul_teleportationpad_groundfx.m2",
+							}, -- [43]
+							{
+								["value"] = "ul_teleportationpad_sha.m2",
+								["text"] = "ul_teleportationpad_sha.m2",
+							}, -- [44]
+							{
+								["value"] = "vale_sha_bubble.m2",
+								["text"] = "vale_sha_bubble.m2",
+							}, -- [45]
+						},
+					}, -- [14]
+					{
+						["value"] = "royalquarters",
+						["text"] = "royalquarters",
+						["children"] = {
+							{
+								["value"] = "pa_royaldoor_02.m2",
+								["text"] = "pa_royaldoor_02.m2",
+							}, -- [1]
+							{
+								["value"] = "pa_secretsteps.m2",
+								["text"] = "pa_secretsteps.m2",
+							}, -- [2]
+						},
+					}, -- [15]
+					{
+						["value"] = "shadowpanhideout",
+						["text"] = "shadowpanhideout",
+						["children"] = {
+							{
+								["value"] = "pa_shadowpan_arenagate_01.m2",
+								["text"] = "pa_shadowpan_arenagate_01.m2",
+							}, -- [1]
+							{
+								["value"] = "pa_shadowpan_barricade_01.m2",
+								["text"] = "pa_shadowpan_barricade_01.m2",
+							}, -- [2]
+							{
+								["value"] = "pa_shadowpan_bigdojodoor.m2",
+								["text"] = "pa_shadowpan_bigdojodoor.m2",
+							}, -- [3]
+							{
+								["value"] = "pa_shadowpan_containment_fx.m2",
+								["text"] = "pa_shadowpan_containment_fx.m2",
+							}, -- [4]
+							{
+								["value"] = "pa_shadowpan_gong_01.m2",
+								["text"] = "pa_shadowpan_gong_01.m2",
+							}, -- [5]
+							{
+								["value"] = "pa_shadowpandoor.m2",
+								["text"] = "pa_shadowpandoor.m2",
+							}, -- [6]
+							{
+								["value"] = "siegeweapon",
+								["text"] = "siegeweapon",
+								["children"] = {
+									{
+										["value"] = "pa_shadowpan_siegeweapon_small_01.m2",
+										["text"] = "pa_shadowpan_siegeweapon_small_01.m2",
+									}, -- [1]
+								},
+							}, -- [7]
+						},
+					}, -- [16]
+					{
+						["value"] = "spineofthedestroyer",
+						["text"] = "spineofthedestroyer",
+						["children"] = {
+							{
+								["value"] = "dwr_plate_02.m2",
+								["text"] = "dwr_plate_02.m2",
+							}, -- [1]
+							{
+								["value"] = "dwr_plate_03.m2",
+								["text"] = "dwr_plate_03.m2",
+							}, -- [2]
+							{
+								["value"] = "dwr_plate_04.m2",
+								["text"] = "dwr_plate_04.m2",
+							}, -- [3]
+						},
+					}, -- [17]
+					{
+						["value"] = "wellofeternity",
+						["text"] = "wellofeternity",
+						["children"] = {
+							{
+								["value"] = "well_vortex_01.m2",
+								["text"] = "well_vortex_01.m2",
+							}, -- [1]
+							{
+								["value"] = "woe_courtyard_door01.m2",
+								["text"] = "woe_courtyard_door01.m2",
+							}, -- [2]
+							{
+								["value"] = "woe_demonsoul_01.m2",
+								["text"] = "woe_demonsoul_01.m2",
+							}, -- [3]
+							{
+								["value"] = "woe_palace_doors.m2",
+								["text"] = "woe_palace_doors.m2",
+							}, -- [4]
+							{
+								["value"] = "woe_palace_platform.m2",
+								["text"] = "woe_palace_platform.m2",
+							}, -- [5]
+						},
+					}, -- [18]
 				},
 			}, -- [6]
 			{
@@ -21667,6 +28191,94 @@ WeakAuras.ModelPaths = {
 										["value"] = "TicketMaster.m2",
 										["text"] = "TicketMaster.m2",
 									}, -- [20]
+									{
+										["value"] = "balloon",
+										["text"] = "balloon",
+										["children"] = {
+											{
+												["value"] = "carnival_balloon_01.m2",
+												["text"] = "carnival_balloon_01.m2",
+											}, -- [1]
+											{
+												["value"] = "carnival_balloon_02.m2",
+												["text"] = "carnival_balloon_02.m2",
+											}, -- [2]
+											{
+												["value"] = "carnival_balloon_03.m2",
+												["text"] = "carnival_balloon_03.m2",
+											}, -- [3]
+										},
+									}, -- [21]
+									{
+										["value"] = "balloon_bunch",
+										["text"] = "balloon_bunch",
+										["children"] = {
+											{
+												["value"] = "balloon_bunch_01.m2",
+												["text"] = "balloon_bunch_01.m2",
+											}, -- [1]
+											{
+												["value"] = "balloon_bunch_02.m2",
+												["text"] = "balloon_bunch_02.m2",
+											}, -- [2]
+										},
+									}, -- [22]
+									{
+										["value"] = "carnietent_small02.m2",
+										["text"] = "carnietent_small02.m2",
+									}, -- [23]
+									{
+										["value"] = "darkmoon_eye.m2",
+										["text"] = "darkmoon_eye.m2",
+									}, -- [24]
+									{
+										["value"] = "darkmoon_platform_gate.m2",
+										["text"] = "darkmoon_platform_gate.m2",
+									}, -- [25]
+									{
+										["value"] = "darkmoon_whackagnoll_barrel.m2",
+										["text"] = "darkmoon_whackagnoll_barrel.m2",
+									}, -- [26]
+									{
+										["value"] = "darkmoonfaire_entrance.m2",
+										["text"] = "darkmoonfaire_entrance.m2",
+									}, -- [27]
+									{
+										["value"] = "darkmoonfaire_fence_01.m2",
+										["text"] = "darkmoonfaire_fence_01.m2",
+									}, -- [28]
+									{
+										["value"] = "darkmoonfaire_fence_post.m2",
+										["text"] = "darkmoonfaire_fence_post.m2",
+									}, -- [29]
+									{
+										["value"] = "darkmoonfaire_goldring_01.m2",
+										["text"] = "darkmoonfaire_goldring_01.m2",
+									}, -- [30]
+									{
+										["value"] = "merrygoround_mount_dragon.m2",
+										["text"] = "merrygoround_mount_dragon.m2",
+									}, -- [31]
+									{
+										["value"] = "merrygoround_mount_gryphon.m2",
+										["text"] = "merrygoround_mount_gryphon.m2",
+									}, -- [32]
+									{
+										["value"] = "merrygoround_mount_murloc.m2",
+										["text"] = "merrygoround_mount_murloc.m2",
+									}, -- [33]
+									{
+										["value"] = "merrygoround_mount_rocket.m2",
+										["text"] = "merrygoround_mount_rocket.m2",
+									}, -- [34]
+									{
+										["value"] = "merrygoround_mount_wyvern.m2",
+										["text"] = "merrygoround_mount_wyvern.m2",
+									}, -- [35]
+									{
+										["value"] = "merrygoround_transport.m2",
+										["text"] = "merrygoround_transport.m2",
+									}, -- [36]
 								},
 							}, -- [2]
 							{
@@ -21817,6 +28429,28 @@ WeakAuras.ModelPaths = {
 											}, -- [1]
 										},
 									}, -- [8]
+									{
+										["value"] = "steamclouds",
+										["text"] = "steamclouds",
+										["children"] = {
+											{
+												["value"] = "generic_steam_cloud_deepholm.m2",
+												["text"] = "generic_steam_cloud_deepholm.m2",
+											}, -- [1]
+											{
+												["value"] = "generic_steam_cloud_teal.m2",
+												["text"] = "generic_steam_cloud_teal.m2",
+											}, -- [2]
+											{
+												["value"] = "generic_steam_cloud_thin.m2",
+												["text"] = "generic_steam_cloud_thin.m2",
+											}, -- [3]
+											{
+												["value"] = "generic_steam_cloud_thinner.m2",
+												["text"] = "generic_steam_cloud_thinner.m2",
+											}, -- [4]
+										},
+									}, -- [9]
 								},
 							}, -- [4]
 							{
@@ -24881,6 +31515,10 @@ WeakAuras.ModelPaths = {
 													}, -- [8]
 												},
 											}, -- [62]
+											{
+												["value"] = "be_floating_sunreaver_symbol_01.m2",
+												["text"] = "be_floating_sunreaver_symbol_01.m2",
+											}, -- [63]
 										},
 									}, -- [3]
 									{
@@ -25091,6 +31729,10 @@ WeakAuras.ModelPaths = {
 														["value"] = "DR_Forge_01.m2",
 														["text"] = "DR_Forge_01.m2",
 													}, -- [2]
+													{
+														["value"] = "dr_forge_01_nosound.m2",
+														["text"] = "dr_forge_01_nosound.m2",
+													}, -- [3]
 												},
 											}, -- [4]
 											{
@@ -25389,6 +32031,10 @@ WeakAuras.ModelPaths = {
 														["value"] = "DR_Tombstone03.m2",
 														["text"] = "DR_Tombstone03.m2",
 													}, -- [4]
+													{
+														["value"] = "dr_tombstone01_nocol.m2",
+														["text"] = "dr_tombstone01_nocol.m2",
+													}, -- [5]
 												},
 											}, -- [23]
 											{
@@ -25801,6 +32447,10 @@ WeakAuras.ModelPaths = {
 														["value"] = "ET_CageBase.m2",
 														["text"] = "ET_CageBase.m2",
 													}, -- [2]
+													{
+														["value"] = "et_cagebase_nosound.m2",
+														["text"] = "et_cagebase_nosound.m2",
+													}, -- [3]
 												},
 											}, -- [2]
 											{
@@ -25839,6 +32489,14 @@ WeakAuras.ModelPaths = {
 														["value"] = "ET_CrystalForgeController.m2",
 														["text"] = "ET_CrystalForgeController.m2",
 													}, -- [2]
+													{
+														["value"] = "et_crystalforge_nosound.m2",
+														["text"] = "et_crystalforge_nosound.m2",
+													}, -- [3]
+													{
+														["value"] = "et_crystalforgecontroller_nosound.m2",
+														["text"] = "et_crystalforgecontroller_nosound.m2",
+													}, -- [4]
 												},
 											}, -- [5]
 											{
@@ -26087,6 +32745,10 @@ WeakAuras.ModelPaths = {
 														["value"] = "NA_Crate02.m2",
 														["text"] = "NA_Crate02.m2",
 													}, -- [2]
+													{
+														["value"] = "na_barricade_shell_01.m2",
+														["text"] = "na_barricade_shell_01.m2",
+													}, -- [3]
 												},
 											}, -- [3]
 											{
@@ -26145,6 +32807,10 @@ WeakAuras.ModelPaths = {
 														["value"] = "NA_WeaponStack02.m2",
 														["text"] = "NA_WeaponStack02.m2",
 													}, -- [2]
+													{
+														["value"] = "na_weaponrack03.m2",
+														["text"] = "na_weaponrack03.m2",
+													}, -- [3]
 												},
 											}, -- [8]
 										},
@@ -31913,6 +38579,10 @@ WeakAuras.ModelPaths = {
 											}, -- [1]
 										},
 									}, -- [127]
+									{
+										["value"] = "azjol_vase_01_nocol.m2",
+										["text"] = "azjol_vase_01_nocol.m2",
+									}, -- [128]
 								},
 							}, -- [1]
 							{
@@ -34465,6 +41135,18 @@ WeakAuras.ModelPaths = {
 											}, -- [1]
 										},
 									}, -- [195]
+									{
+										["value"] = "db_dragonskull02_burned.m2",
+										["text"] = "db_dragonskull02_burned.m2",
+									}, -- [196]
+									{
+										["value"] = "db_dragonskull03_burned.m2",
+										["text"] = "db_dragonskull03_burned.m2",
+									}, -- [197]
+									{
+										["value"] = "db_dragonskull04_burned.m2",
+										["text"] = "db_dragonskull04_burned.m2",
+									}, -- [198]
 								},
 							}, -- [8]
 							{
@@ -34625,6 +41307,10 @@ WeakAuras.ModelPaths = {
 										["value"] = "FB_WallGateTeeth_01_GrizzlyHills_Snow.m2",
 										["text"] = "FB_WallGateTeeth_01_GrizzlyHills_Snow.m2",
 									}, -- [32]
+									{
+										["value"] = "fb_beehive.m2",
+										["text"] = "fb_beehive.m2",
+									}, -- [33]
 								},
 							}, -- [10]
 							{
@@ -34865,6 +41551,46 @@ WeakAuras.ModelPaths = {
 														["value"] = "Tournament_Banner_Trolls02.m2",
 														["text"] = "Tournament_Banner_Trolls02.m2",
 													}, -- [22]
+													{
+														["value"] = "tournament_banner_bloodelf02_nocol.m2",
+														["text"] = "tournament_banner_bloodelf02_nocol.m2",
+													}, -- [23]
+													{
+														["value"] = "tournament_banner_draenei02_nocol.m2",
+														["text"] = "tournament_banner_draenei02_nocol.m2",
+													}, -- [24]
+													{
+														["value"] = "tournament_banner_dwarf02_nocol.m2",
+														["text"] = "tournament_banner_dwarf02_nocol.m2",
+													}, -- [25]
+													{
+														["value"] = "tournament_banner_fk02_nocol.m2",
+														["text"] = "tournament_banner_fk02_nocol.m2",
+													}, -- [26]
+													{
+														["value"] = "tournament_banner_gnome02_nocol.m2",
+														["text"] = "tournament_banner_gnome02_nocol.m2",
+													}, -- [27]
+													{
+														["value"] = "tournament_banner_horde02_nocol.m2",
+														["text"] = "tournament_banner_horde02_nocol.m2",
+													}, -- [28]
+													{
+														["value"] = "tournament_banner_human02_nocol.m2",
+														["text"] = "tournament_banner_human02_nocol.m2",
+													}, -- [29]
+													{
+														["value"] = "tournament_banner_nelf02_nocol.m2",
+														["text"] = "tournament_banner_nelf02_nocol.m2",
+													}, -- [30]
+													{
+														["value"] = "tournament_banner_tauren02_nocol.m2",
+														["text"] = "tournament_banner_tauren02_nocol.m2",
+													}, -- [31]
+													{
+														["value"] = "tournament_banner_trolls02_nocol.m2",
+														["text"] = "tournament_banner_trolls02_nocol.m2",
+													}, -- [32]
 												},
 											}, -- [30]
 											{
@@ -35179,6 +41905,26 @@ WeakAuras.ModelPaths = {
 												["value"] = "catwolf_footprint_snow01.m2",
 												["text"] = "catwolf_footprint_snow01.m2",
 											}, -- [6]
+											{
+												["value"] = "catwolf_footprint_brush01_flipped.m2",
+												["text"] = "catwolf_footprint_brush01_flipped.m2",
+											}, -- [7]
+											{
+												["value"] = "catwolf_footprint_debris01_flipped.m2",
+												["text"] = "catwolf_footprint_debris01_flipped.m2",
+											}, -- [8]
+											{
+												["value"] = "catwolf_footprint_grass01_flipped.m2",
+												["text"] = "catwolf_footprint_grass01_flipped.m2",
+											}, -- [9]
+											{
+												["value"] = "catwolf_footprint_moss01_flipped.m2",
+												["text"] = "catwolf_footprint_moss01_flipped.m2",
+											}, -- [10]
+											{
+												["value"] = "catwolf_footprint_mud01_flipped.m2",
+												["text"] = "catwolf_footprint_mud01_flipped.m2",
+											}, -- [11]
 										},
 									}, -- [6]
 									{
@@ -36025,6 +42771,10 @@ WeakAuras.ModelPaths = {
 													}, -- [3]
 												},
 											}, -- [42]
+											{
+												["value"] = "hu_cannon_01.m2",
+												["text"] = "hu_cannon_01.m2",
+											}, -- [43]
 										},
 									}, -- [19]
 									{
@@ -36431,6 +43181,10 @@ WeakAuras.ModelPaths = {
 													}, -- [1]
 												},
 											}, -- [51]
+											{
+												["value"] = "id_forge_02.m2",
+												["text"] = "id_forge_02.m2",
+											}, -- [52]
 										},
 									}, -- [21]
 									{
@@ -39079,6 +45833,10 @@ WeakAuras.ModelPaths = {
 														["value"] = "VR_WeaponRack_01_Q.m2",
 														["text"] = "VR_WeaponRack_01_Q.m2",
 													}, -- [15]
+													{
+														["value"] = "vr_crate_01_q_nocol.m2",
+														["text"] = "vr_crate_01_q_nocol.m2",
+													}, -- [16]
 												},
 											}, -- [30]
 											{
@@ -40287,6 +47045,10 @@ WeakAuras.ModelPaths = {
 												["value"] = "GrizzlyHillsHUGE_Tree.m2",
 												["text"] = "GrizzlyHillsHUGE_Tree.m2",
 											}, -- [60]
+											{
+												["value"] = "grizzlyhills_mushroom03_chair.m2",
+												["text"] = "grizzlyhills_mushroom03_chair.m2",
+											}, -- [61]
 										},
 									}, -- [6]
 									{
@@ -41087,6 +47849,10 @@ WeakAuras.ModelPaths = {
 												["value"] = "IceCrown_Icewall.m2",
 												["text"] = "IceCrown_Icewall.m2",
 											}, -- [1]
+											{
+												["value"] = "icecrown_icewall_v2.m2",
+												["text"] = "icecrown_icewall_v2.m2",
+											}, -- [2]
 										},
 									}, -- [28]
 									{
@@ -41169,6 +47935,10 @@ WeakAuras.ModelPaths = {
 												["value"] = "IcrCrown_ChemistrySet_04.m2",
 												["text"] = "IcrCrown_ChemistrySet_04.m2",
 											}, -- [19]
+											{
+												["value"] = "icecrown_teslacoil_orange_newsound.m2",
+												["text"] = "icecrown_teslacoil_orange_newsound.m2",
+											}, -- [20]
 										},
 									}, -- [29]
 									{
@@ -42021,6 +48791,10 @@ WeakAuras.ModelPaths = {
 										["value"] = "nexus_White_Bush_A.m2",
 										["text"] = "nexus_White_Bush_A.m2",
 									}, -- [68]
+									{
+										["value"] = "nexus_library_mainfx_origin.m2",
+										["text"] = "nexus_library_mainfx_origin.m2",
+									}, -- [69]
 								},
 							}, -- [17]
 							{
@@ -44793,6 +51567,10 @@ WeakAuras.ModelPaths = {
 												["value"] = "ZulDrak_Lightray_01.m2",
 												["text"] = "ZulDrak_Lightray_01.m2",
 											}, -- [5]
+											{
+												["value"] = "zuldrak_fog_blue_toggleable.m2",
+												["text"] = "zuldrak_fog_blue_toggleable.m2",
+											}, -- [6]
 										},
 									}, -- [5]
 									{
@@ -45035,6 +51813,10 @@ WeakAuras.ModelPaths = {
 												["value"] = "ZulDrak_VinePlane_01.m2",
 												["text"] = "ZulDrak_VinePlane_01.m2",
 											}, -- [36]
+											{
+												["value"] = "zuldrak_bush_07_int.m2",
+												["text"] = "zuldrak_bush_07_int.m2",
+											}, -- [37]
 										},
 									}, -- [10]
 									{
@@ -45331,6 +52113,22 @@ WeakAuras.ModelPaths = {
 									}, -- [12]
 								},
 							}, -- [31]
+							{
+								["value"] = "uldum",
+								["text"] = "uldum",
+								["children"] = {
+									{
+										["value"] = "ul_powerorb_fusion",
+										["text"] = "ul_powerorb_fusion",
+										["children"] = {
+											{
+												["value"] = "ul_powerorb_fusion.m2",
+												["text"] = "ul_powerorb_fusion.m2",
+											}, -- [1]
+										},
+									}, -- [1]
+								},
+							}, -- [32]
 						},
 					}, -- [1]
 				},
@@ -45369,6 +52167,18 @@ WeakAuras.ModelPaths = {
 												["value"] = "TwilightsHammer_BannerCataclysm_02.m2",
 												["text"] = "TwilightsHammer_BannerCataclysm_02.m2",
 											}, -- [2]
+											{
+												["value"] = "twilighthammer_orb_01.m2",
+												["text"] = "twilighthammer_orb_01.m2",
+											}, -- [3]
+											{
+												["value"] = "twilightshammer_barricades01.m2",
+												["text"] = "twilightshammer_barricades01.m2",
+											}, -- [4]
+											{
+												["value"] = "twilightshammer_barricades02.m2",
+												["text"] = "twilightshammer_barricades02.m2",
+											}, -- [5]
 										},
 									}, -- [2]
 									{
@@ -45391,6 +52201,42 @@ WeakAuras.ModelPaths = {
 												["value"] = "TwilightsHammer_MagicalDevice_04Water.m2",
 												["text"] = "TwilightsHammer_MagicalDevice_04Water.m2",
 											}, -- [4]
+											{
+												["value"] = "twilightshammer_largedevice_02.m2",
+												["text"] = "twilightshammer_largedevice_02.m2",
+											}, -- [5]
+											{
+												["value"] = "twilightshammer_magicaldevice_01.m2",
+												["text"] = "twilightshammer_magicaldevice_01.m2",
+											}, -- [6]
+											{
+												["value"] = "twilightshammer_magicaldevice_02.m2",
+												["text"] = "twilightshammer_magicaldevice_02.m2",
+											}, -- [7]
+											{
+												["value"] = "twilightshammer_magicaldevice_02air.m2",
+												["text"] = "twilightshammer_magicaldevice_02air.m2",
+											}, -- [8]
+											{
+												["value"] = "twilightshammer_magicaldevice_02earth.m2",
+												["text"] = "twilightshammer_magicaldevice_02earth.m2",
+											}, -- [9]
+											{
+												["value"] = "twilightshammer_magicaldevice_02fire.m2",
+												["text"] = "twilightshammer_magicaldevice_02fire.m2",
+											}, -- [10]
+											{
+												["value"] = "twilightshammer_magicaldevice_02water.m2",
+												["text"] = "twilightshammer_magicaldevice_02water.m2",
+											}, -- [11]
+											{
+												["value"] = "twilightshammer_magicaldevice_03.m2",
+												["text"] = "twilightshammer_magicaldevice_03.m2",
+											}, -- [12]
+											{
+												["value"] = "twilightshammer_magicaldevice_04.m2",
+												["text"] = "twilightshammer_magicaldevice_04.m2",
+											}, -- [13]
 										},
 									}, -- [3]
 									{
@@ -45415,8 +52261,3080 @@ WeakAuras.ModelPaths = {
 											}, -- [4]
 										},
 									}, -- [4]
+									{
+										["value"] = "barrel",
+										["text"] = "barrel",
+										["children"] = {
+											{
+												["value"] = "twilightshammer_barrel01.m2",
+												["text"] = "twilightshammer_barrel01.m2",
+											}, -- [1]
+										},
+									}, -- [5]
+									{
+										["value"] = "brazier",
+										["text"] = "brazier",
+										["children"] = {
+											{
+												["value"] = "twilightshammer_brazier_01.m2",
+												["text"] = "twilightshammer_brazier_01.m2",
+											}, -- [1]
+										},
+									}, -- [6]
+									{
+										["value"] = "cage",
+										["text"] = "cage",
+										["children"] = {
+											{
+												["value"] = "twilightshammer_cage_01.m2",
+												["text"] = "twilightshammer_cage_01.m2",
+											}, -- [1]
+											{
+												["value"] = "twilightshammer_cage_02.m2",
+												["text"] = "twilightshammer_cage_02.m2",
+											}, -- [2]
+										},
+									}, -- [7]
+									{
+										["value"] = "chest",
+										["text"] = "chest",
+										["children"] = {
+											{
+												["value"] = "twilightshammer_chest.m2",
+												["text"] = "twilightshammer_chest.m2",
+											}, -- [1]
+										},
+									}, -- [8]
+									{
+										["value"] = "crate",
+										["text"] = "crate",
+										["children"] = {
+											{
+												["value"] = "twilightshammer_crate02.m2",
+												["text"] = "twilightshammer_crate02.m2",
+											}, -- [1]
+											{
+												["value"] = "twilightshammer_crate03.m2",
+												["text"] = "twilightshammer_crate03.m2",
+											}, -- [2]
+										},
+									}, -- [9]
+									{
+										["value"] = "dragoneggs",
+										["text"] = "dragoneggs",
+										["children"] = {
+											{
+												["value"] = "twilightshammer_dragonegg_01.m2",
+												["text"] = "twilightshammer_dragonegg_01.m2",
+											}, -- [1]
+											{
+												["value"] = "twilightshammer_dragonegg_02.m2",
+												["text"] = "twilightshammer_dragonegg_02.m2",
+											}, -- [2]
+											{
+												["value"] = "twilightshammer_dragonegg_03.m2",
+												["text"] = "twilightshammer_dragonegg_03.m2",
+											}, -- [3]
+											{
+												["value"] = "twilightshammer_dragonegg_05.m2",
+												["text"] = "twilightshammer_dragonegg_05.m2",
+											}, -- [4]
+											{
+												["value"] = "twilightshammer_dragonegg_red_01.m2",
+												["text"] = "twilightshammer_dragonegg_red_01.m2",
+											}, -- [5]
+										},
+									}, -- [10]
+									{
+										["value"] = "elementalgates",
+										["text"] = "elementalgates",
+										["children"] = {
+											{
+												["value"] = "twilightshammer_elementalgate.m2",
+												["text"] = "twilightshammer_elementalgate.m2",
+											}, -- [1]
+										},
+									}, -- [11]
+									{
+										["value"] = "fence",
+										["text"] = "fence",
+										["children"] = {
+											{
+												["value"] = "twilightshammer_fence_post_01.m2",
+												["text"] = "twilightshammer_fence_post_01.m2",
+											}, -- [1]
+											{
+												["value"] = "twilightshammer_fence_post_02.m2",
+												["text"] = "twilightshammer_fence_post_02.m2",
+											}, -- [2]
+										},
+									}, -- [12]
+									{
+										["value"] = "lamppost",
+										["text"] = "lamppost",
+										["children"] = {
+											{
+												["value"] = "twilightshammer_crate01.m2",
+												["text"] = "twilightshammer_crate01.m2",
+											}, -- [1]
+											{
+												["value"] = "twilightshammer_lamppost_01.m2",
+												["text"] = "twilightshammer_lamppost_01.m2",
+											}, -- [2]
+											{
+												["value"] = "twilightshammer_lamppost_02.m2",
+												["text"] = "twilightshammer_lamppost_02.m2",
+											}, -- [3]
+											{
+												["value"] = "twilightshammer_lamppost_03.m2",
+												["text"] = "twilightshammer_lamppost_03.m2",
+											}, -- [4]
+											{
+												["value"] = "twilightshammer_lamppost_water_01.m2",
+												["text"] = "twilightshammer_lamppost_water_01.m2",
+											}, -- [5]
+											{
+												["value"] = "twilightshammer_lava_bucket.m2",
+												["text"] = "twilightshammer_lava_bucket.m2",
+											}, -- [6]
+											{
+												["value"] = "twilightshammer_lava_magicball.m2",
+												["text"] = "twilightshammer_lava_magicball.m2",
+											}, -- [7]
+											{
+												["value"] = "twilightshammer_lava_pole.m2",
+												["text"] = "twilightshammer_lava_pole.m2",
+											}, -- [8]
+											{
+												["value"] = "twilightshammer_pillar03.m2",
+												["text"] = "twilightshammer_pillar03.m2",
+											}, -- [9]
+										},
+									}, -- [13]
+									{
+										["value"] = "sand",
+										["text"] = "sand",
+										["children"] = {
+											{
+												["value"] = "twilightshammer_bannercataclysm_sand_01.m2",
+												["text"] = "twilightshammer_bannercataclysm_sand_01.m2",
+											}, -- [1]
+											{
+												["value"] = "twilightshammer_barricades_sand02.m2",
+												["text"] = "twilightshammer_barricades_sand02.m2",
+											}, -- [2]
+											{
+												["value"] = "twilightshammer_brazier_sand.m2",
+												["text"] = "twilightshammer_brazier_sand.m2",
+											}, -- [3]
+											{
+												["value"] = "twilightshammer_cage_sand01.m2",
+												["text"] = "twilightshammer_cage_sand01.m2",
+											}, -- [4]
+											{
+												["value"] = "twilightshammer_cage_sand02.m2",
+												["text"] = "twilightshammer_cage_sand02.m2",
+											}, -- [5]
+											{
+												["value"] = "twilightshammer_crate_sand01.m2",
+												["text"] = "twilightshammer_crate_sand01.m2",
+											}, -- [6]
+											{
+												["value"] = "twilightshammer_crate_sand02.m2",
+												["text"] = "twilightshammer_crate_sand02.m2",
+											}, -- [7]
+											{
+												["value"] = "twilightshammer_largedevice_sand01.m2",
+												["text"] = "twilightshammer_largedevice_sand01.m2",
+											}, -- [8]
+											{
+												["value"] = "twilightshammer_pillar_sand_01.m2",
+												["text"] = "twilightshammer_pillar_sand_01.m2",
+											}, -- [9]
+											{
+												["value"] = "twilightshammer_tent_sand_01.m2",
+												["text"] = "twilightshammer_tent_sand_01.m2",
+											}, -- [10]
+											{
+												["value"] = "twilightshammer_tent_sand_02.m2",
+												["text"] = "twilightshammer_tent_sand_02.m2",
+											}, -- [11]
+										},
+									}, -- [14]
+									{
+										["value"] = "signpost",
+										["text"] = "signpost",
+										["children"] = {
+											{
+												["value"] = "twilightshammer_signpost_sign_upper_02.m2",
+												["text"] = "twilightshammer_signpost_sign_upper_02.m2",
+											}, -- [1]
+										},
+									}, -- [15]
+									{
+										["value"] = "spikes",
+										["text"] = "spikes",
+										["children"] = {
+											{
+												["value"] = "twilightshammer_spike_01.m2",
+												["text"] = "twilightshammer_spike_01.m2",
+											}, -- [1]
+											{
+												["value"] = "twilightshammer_spike_02.m2",
+												["text"] = "twilightshammer_spike_02.m2",
+											}, -- [2]
+											{
+												["value"] = "twilightshammer_spike_03.m2",
+												["text"] = "twilightshammer_spike_03.m2",
+											}, -- [3]
+											{
+												["value"] = "twilightshammer_spike_05.m2",
+												["text"] = "twilightshammer_spike_05.m2",
+											}, -- [4]
+											{
+												["value"] = "twilightshammer_spike_06.m2",
+												["text"] = "twilightshammer_spike_06.m2",
+											}, -- [5]
+											{
+												["value"] = "twilightshammer_spike_07.m2",
+												["text"] = "twilightshammer_spike_07.m2",
+											}, -- [6]
+											{
+												["value"] = "twilightshammer_spike_08.m2",
+												["text"] = "twilightshammer_spike_08.m2",
+											}, -- [7]
+										},
+									}, -- [16]
+									{
+										["value"] = "wagons",
+										["text"] = "wagons",
+										["children"] = {
+											{
+												["value"] = "twilightshammer_wagon_01.m2",
+												["text"] = "twilightshammer_wagon_01.m2",
+											}, -- [1]
+											{
+												["value"] = "twilightshammer_wagon_02.m2",
+												["text"] = "twilightshammer_wagon_02.m2",
+											}, -- [2]
+										},
+									}, -- [17]
 								},
 							}, -- [1]
+							{
+								["value"] = "abyssalmaw",
+								["text"] = "abyssalmaw",
+								["children"] = {
+									{
+										["value"] = "abyssal_leviathan_tentacle.m2",
+										["text"] = "abyssal_leviathan_tentacle.m2",
+									}, -- [1]
+									{
+										["value"] = "abyssal_leviathan_tentacle_frombelow.m2",
+										["text"] = "abyssal_leviathan_tentacle_frombelow.m2",
+									}, -- [2]
+									{
+										["value"] = "coral",
+										["text"] = "coral",
+										["children"] = {
+											{
+												["value"] = "abyssal_coral_chunk_ceiling01_break.m2",
+												["text"] = "abyssal_coral_chunk_ceiling01_break.m2",
+											}, -- [1]
+											{
+												["value"] = "abyssal_jellyfish_elevator.m2",
+												["text"] = "abyssal_jellyfish_elevator.m2",
+											}, -- [2]
+											{
+												["value"] = "abyssal_maw_shell_fountain.m2",
+												["text"] = "abyssal_maw_shell_fountain.m2",
+											}, -- [3]
+											{
+												["value"] = "abyssal_seaweed_blue_01.m2",
+												["text"] = "abyssal_seaweed_blue_01.m2",
+											}, -- [4]
+											{
+												["value"] = "abyssal_seaweedlong_01.m2",
+												["text"] = "abyssal_seaweedlong_01.m2",
+											}, -- [5]
+											{
+												["value"] = "abyssal_starfish_red.m2",
+												["text"] = "abyssal_starfish_red.m2",
+											}, -- [6]
+										},
+									}, -- [3]
+									{
+										["value"] = "doors",
+										["text"] = "doors",
+										["children"] = {
+											{
+												["value"] = "abyssal_maw_door_01.m2",
+												["text"] = "abyssal_maw_door_01.m2",
+											}, -- [1]
+										},
+									}, -- [4]
+								},
+							}, -- [2]
+							{
+								["value"] = "archaeology",
+								["text"] = "archaeology",
+								["children"] = {
+									{
+										["value"] = "tradeskill_archaeology_surveytool_green.m2",
+										["text"] = "tradeskill_archaeology_surveytool_green.m2",
+									}, -- [1]
+									{
+										["value"] = "tradeskill_archaeology_surveytool_red.m2",
+										["text"] = "tradeskill_archaeology_surveytool_red.m2",
+									}, -- [2]
+									{
+										["value"] = "tradeskill_archaeology_surveytool_yellow.m2",
+										["text"] = "tradeskill_archaeology_surveytool_yellow.m2",
+									}, -- [3]
+								},
+							}, -- [3]
+							{
+								["value"] = "battleofgilneas",
+								["text"] = "battleofgilneas",
+								["children"] = {
+									{
+										["value"] = "worgen_gate_wood_01.m2",
+										["text"] = "worgen_gate_wood_01.m2",
+									}, -- [1]
+								},
+							}, -- [4]
+							{
+								["value"] = "braziers",
+								["text"] = "braziers",
+								["children"] = {
+									{
+										["value"] = "uldum_brazier.m2",
+										["text"] = "uldum_brazier.m2",
+									}, -- [1]
+								},
+							}, -- [5]
+							{
+								["value"] = "darkshorerework",
+								["text"] = "darkshorerework",
+								["children"] = {
+									{
+										["value"] = "duskwood_magetower_brick.m2",
+										["text"] = "duskwood_magetower_brick.m2",
+									}, -- [1]
+								},
+							}, -- [6]
+							{
+								["value"] = "deepholm",
+								["text"] = "deepholm",
+								["children"] = {
+									{
+										["value"] = "archstones",
+										["text"] = "archstones",
+										["children"] = {
+											{
+												["value"] = "deepholm_archstone_01.m2",
+												["text"] = "deepholm_archstone_01.m2",
+											}, -- [1]
+											{
+												["value"] = "deepholm_archstonecombined_01.m2",
+												["text"] = "deepholm_archstonecombined_01.m2",
+											}, -- [2]
+											{
+												["value"] = "deepholm_archstonecombined_02.m2",
+												["text"] = "deepholm_archstonecombined_02.m2",
+											}, -- [3]
+											{
+												["value"] = "deepholm_archstonefragment_01.m2",
+												["text"] = "deepholm_archstonefragment_01.m2",
+											}, -- [4]
+											{
+												["value"] = "deepholm_archstonefragment_02.m2",
+												["text"] = "deepholm_archstonefragment_02.m2",
+											}, -- [5]
+											{
+												["value"] = "deepholm_archstonefragment_03.m2",
+												["text"] = "deepholm_archstonefragment_03.m2",
+											}, -- [6]
+										},
+									}, -- [1]
+									{
+										["value"] = "boulders",
+										["text"] = "boulders",
+										["children"] = {
+											{
+												["value"] = "deepholm_boulder05.m2",
+												["text"] = "deepholm_boulder05.m2",
+											}, -- [1]
+										},
+									}, -- [2]
+									{
+										["value"] = "crystals",
+										["text"] = "crystals",
+										["children"] = {
+											{
+												["value"] = "deepholm_crystalblock01_chalk.m2",
+												["text"] = "deepholm_crystalblock01_chalk.m2",
+											}, -- [1]
+											{
+												["value"] = "deepholm_crystalblock01_red.m2",
+												["text"] = "deepholm_crystalblock01_red.m2",
+											}, -- [2]
+											{
+												["value"] = "deepholm_crystalblock02_chalk.m2",
+												["text"] = "deepholm_crystalblock02_chalk.m2",
+											}, -- [3]
+											{
+												["value"] = "deepholm_crystalblock03_orange.m2",
+												["text"] = "deepholm_crystalblock03_orange.m2",
+											}, -- [4]
+											{
+												["value"] = "deepholm_crystals07.m2",
+												["text"] = "deepholm_crystals07.m2",
+											}, -- [5]
+										},
+									}, -- [3]
+									{
+										["value"] = "deepholm_cluster.m2",
+										["text"] = "deepholm_cluster.m2",
+									}, -- [4]
+									{
+										["value"] = "deepholm_rockdoor_break.m2",
+										["text"] = "deepholm_rockdoor_break.m2",
+									}, -- [5]
+									{
+										["value"] = "deepholm_rockwall.m2",
+										["text"] = "deepholm_rockwall.m2",
+									}, -- [6]
+									{
+										["value"] = "gems",
+										["text"] = "gems",
+										["children"] = {
+											{
+												["value"] = "deepholm_gems01.m2",
+												["text"] = "deepholm_gems01.m2",
+											}, -- [1]
+											{
+												["value"] = "deepholm_gems02.m2",
+												["text"] = "deepholm_gems02.m2",
+											}, -- [2]
+											{
+												["value"] = "deepholm_gems03.m2",
+												["text"] = "deepholm_gems03.m2",
+											}, -- [3]
+										},
+									}, -- [7]
+									{
+										["value"] = "mercurypools",
+										["text"] = "mercurypools",
+										["children"] = {
+											{
+												["value"] = "deepholm_mercurypool01.m2",
+												["text"] = "deepholm_mercurypool01.m2",
+											}, -- [1]
+										},
+									}, -- [8]
+									{
+										["value"] = "minerals",
+										["text"] = "minerals",
+										["children"] = {
+											{
+												["value"] = "deepholm_mineralcrystal01_chalk.m2",
+												["text"] = "deepholm_mineralcrystal01_chalk.m2",
+											}, -- [1]
+											{
+												["value"] = "deepholm_mineralcrystal01_green.m2",
+												["text"] = "deepholm_mineralcrystal01_green.m2",
+											}, -- [2]
+											{
+												["value"] = "deepholm_mineralcrystal01_orange.m2",
+												["text"] = "deepholm_mineralcrystal01_orange.m2",
+											}, -- [3]
+											{
+												["value"] = "deepholm_mineralcrystal01_red.m2",
+												["text"] = "deepholm_mineralcrystal01_red.m2",
+											}, -- [4]
+											{
+												["value"] = "deepholm_mineralcrystal02_blue.m2",
+												["text"] = "deepholm_mineralcrystal02_blue.m2",
+											}, -- [5]
+											{
+												["value"] = "deepholm_mineralcrystal02_chalk.m2",
+												["text"] = "deepholm_mineralcrystal02_chalk.m2",
+											}, -- [6]
+											{
+												["value"] = "deepholm_mineralcrystal02_green.m2",
+												["text"] = "deepholm_mineralcrystal02_green.m2",
+											}, -- [7]
+											{
+												["value"] = "deepholm_mineralcrystal02_orange.m2",
+												["text"] = "deepholm_mineralcrystal02_orange.m2",
+											}, -- [8]
+											{
+												["value"] = "deepholm_mineralcrystal02_red.m2",
+												["text"] = "deepholm_mineralcrystal02_red.m2",
+											}, -- [9]
+											{
+												["value"] = "deepholm_mineralcrystal02_silver.m2",
+												["text"] = "deepholm_mineralcrystal02_silver.m2",
+											}, -- [10]
+											{
+												["value"] = "deepholm_mineralrocks07.m2",
+												["text"] = "deepholm_mineralrocks07.m2",
+											}, -- [11]
+											{
+												["value"] = "deepholm_mineralrocks10.m2",
+												["text"] = "deepholm_mineralrocks10.m2",
+											}, -- [12]
+											{
+												["value"] = "deepholm_mineralrocks23.m2",
+												["text"] = "deepholm_mineralrocks23.m2",
+											}, -- [13]
+											{
+												["value"] = "deepholm_mineralrocks25.m2",
+												["text"] = "deepholm_mineralrocks25.m2",
+											}, -- [14]
+										},
+									}, -- [9]
+									{
+										["value"] = "moltensphere",
+										["text"] = "moltensphere",
+										["children"] = {
+											{
+												["value"] = "deepholm_moltensphere01.m2",
+												["text"] = "deepholm_moltensphere01.m2",
+											}, -- [1]
+										},
+									}, -- [10]
+									{
+										["value"] = "mushrooms",
+										["text"] = "mushrooms",
+										["children"] = {
+											{
+												["value"] = "deepholm_mossymushroom01.m2",
+												["text"] = "deepholm_mossymushroom01.m2",
+											}, -- [1]
+											{
+												["value"] = "deepholm_mushroomgroup01.m2",
+												["text"] = "deepholm_mushroomgroup01.m2",
+											}, -- [2]
+											{
+												["value"] = "deepholm_mushroomgroup04.m2",
+												["text"] = "deepholm_mushroomgroup04.m2",
+											}, -- [3]
+											{
+												["value"] = "deepholm_mushroomgroup06.m2",
+												["text"] = "deepholm_mushroomgroup06.m2",
+											}, -- [4]
+											{
+												["value"] = "deepholm_mushrooms06.m2",
+												["text"] = "deepholm_mushrooms06.m2",
+											}, -- [5]
+											{
+												["value"] = "deepholm_mushrooms07.m2",
+												["text"] = "deepholm_mushrooms07.m2",
+											}, -- [6]
+											{
+												["value"] = "deepholm_mushrooms08.m2",
+												["text"] = "deepholm_mushrooms08.m2",
+											}, -- [7]
+											{
+												["value"] = "deepholm_mushrooms09.m2",
+												["text"] = "deepholm_mushrooms09.m2",
+											}, -- [8]
+										},
+									}, -- [11]
+									{
+										["value"] = "stalagmites",
+										["text"] = "stalagmites",
+										["children"] = {
+											{
+												["value"] = "deepholm_stalagmite01.m2",
+												["text"] = "deepholm_stalagmite01.m2",
+											}, -- [1]
+										},
+									}, -- [12]
+									{
+										["value"] = "stalagtites",
+										["text"] = "stalagtites",
+										["children"] = {
+											{
+												["value"] = "deepholm_stalagtite01.m2",
+												["text"] = "deepholm_stalagtite01.m2",
+											}, -- [1]
+											{
+												["value"] = "deepholm_stalagtite02.m2",
+												["text"] = "deepholm_stalagtite02.m2",
+											}, -- [2]
+										},
+									}, -- [13]
+									{
+										["value"] = "therazane_crystal_01.m2",
+										["text"] = "therazane_crystal_01.m2",
+									}, -- [14]
+								},
+							}, -- [7]
+							{
+								["value"] = "doors",
+								["text"] = "doors",
+								["children"] = {
+									{
+										["value"] = "db_icewalldoor_01.m2",
+										["text"] = "db_icewalldoor_01.m2",
+									}, -- [1]
+								},
+							}, -- [8]
+							{
+								["value"] = "dragonmaw",
+								["text"] = "dragonmaw",
+								["children"] = {
+									{
+										["value"] = "banners",
+										["text"] = "banners",
+										["children"] = {
+											{
+												["value"] = "dragonmaw_banner01.m2",
+												["text"] = "dragonmaw_banner01.m2",
+											}, -- [1]
+										},
+									}, -- [1]
+								},
+							}, -- [9]
+							{
+								["value"] = "earthen",
+								["text"] = "earthen",
+								["children"] = {
+									{
+										["value"] = "banners",
+										["text"] = "banners",
+										["children"] = {
+											{
+												["value"] = "earthen_rock_banner_01.m2",
+												["text"] = "earthen_rock_banner_01.m2",
+											}, -- [1]
+										},
+									}, -- [1]
+									{
+										["value"] = "earthen_light_01.m2",
+										["text"] = "earthen_light_01.m2",
+									}, -- [2]
+									{
+										["value"] = "earthen_onager_arm.m2",
+										["text"] = "earthen_onager_arm.m2",
+									}, -- [3]
+									{
+										["value"] = "earthen_onager_beam_01.m2",
+										["text"] = "earthen_onager_beam_01.m2",
+									}, -- [4]
+									{
+										["value"] = "earthen_onager_beam_02.m2",
+										["text"] = "earthen_onager_beam_02.m2",
+									}, -- [5]
+									{
+										["value"] = "earthen_onager_trunk_01.m2",
+										["text"] = "earthen_onager_trunk_01.m2",
+									}, -- [6]
+									{
+										["value"] = "earthen_onager_trunk_02.m2",
+										["text"] = "earthen_onager_trunk_02.m2",
+									}, -- [7]
+									{
+										["value"] = "earthen_onager_wheel_01.m2",
+										["text"] = "earthen_onager_wheel_01.m2",
+									}, -- [8]
+									{
+										["value"] = "earthen_projectile_01.m2",
+										["text"] = "earthen_projectile_01.m2",
+									}, -- [9]
+									{
+										["value"] = "earthen_pylon_01.m2",
+										["text"] = "earthen_pylon_01.m2",
+									}, -- [10]
+									{
+										["value"] = "earthen_pylon_02.m2",
+										["text"] = "earthen_pylon_02.m2",
+									}, -- [11]
+									{
+										["value"] = "earthen_pylon_03.m2",
+										["text"] = "earthen_pylon_03.m2",
+									}, -- [12]
+									{
+										["value"] = "earthen_pylon_04.m2",
+										["text"] = "earthen_pylon_04.m2",
+									}, -- [13]
+									{
+										["value"] = "portal",
+										["text"] = "portal",
+										["children"] = {
+											{
+												["value"] = "earthen_portal_deepholm.m2",
+												["text"] = "earthen_portal_deepholm.m2",
+											}, -- [1]
+											{
+												["value"] = "earthen_portal_hyjal.m2",
+												["text"] = "earthen_portal_hyjal.m2",
+											}, -- [2]
+											{
+												["value"] = "earthen_portal_twilight_highlands.m2",
+												["text"] = "earthen_portal_twilight_highlands.m2",
+											}, -- [3]
+											{
+												["value"] = "earthen_portal_uldum.m2",
+												["text"] = "earthen_portal_uldum.m2",
+											}, -- [4]
+											{
+												["value"] = "earthen_portal_vashjir.m2",
+												["text"] = "earthen_portal_vashjir.m2",
+											}, -- [5]
+										},
+									}, -- [14]
+									{
+										["value"] = "twilightshammer_earthen_pylon_01.m2",
+										["text"] = "twilightshammer_earthen_pylon_01.m2",
+									}, -- [15]
+									{
+										["value"] = "twilightshammer_earthen_pylon_02.m2",
+										["text"] = "twilightshammer_earthen_pylon_02.m2",
+									}, -- [16]
+									{
+										["value"] = "twilightshammer_earthen_pylon_03.m2",
+										["text"] = "twilightshammer_earthen_pylon_03.m2",
+									}, -- [17]
+									{
+										["value"] = "twilightshammer_earthen_pylon_04.m2",
+										["text"] = "twilightshammer_earthen_pylon_04.m2",
+									}, -- [18]
+								},
+							}, -- [10]
+							{
+								["value"] = "firelands",
+								["text"] = "firelands",
+								["children"] = {
+									{
+										["value"] = "brazierflame_big",
+										["text"] = "brazierflame_big",
+										["children"] = {
+											{
+												["value"] = "firelands_brazierflame_big_02.m2",
+												["text"] = "firelands_brazierflame_big_02.m2",
+											}, -- [1]
+										},
+									}, -- [1]
+									{
+										["value"] = "breakable_rock_platform",
+										["text"] = "breakable_rock_platform",
+										["children"] = {
+											{
+												["value"] = "firelands_breakable_rock_platform_01.m2",
+												["text"] = "firelands_breakable_rock_platform_01.m2",
+											}, -- [1]
+										},
+									}, -- [2]
+									{
+										["value"] = "chest",
+										["text"] = "chest",
+										["children"] = {
+											{
+												["value"] = "chest_sulfuron.m2",
+												["text"] = "chest_sulfuron.m2",
+											}, -- [1]
+										},
+									}, -- [3]
+									{
+										["value"] = "door",
+										["text"] = "door",
+										["children"] = {
+											{
+												["value"] = "firelands_door_01.m2",
+												["text"] = "firelands_door_01.m2",
+											}, -- [1]
+										},
+									}, -- [4]
+									{
+										["value"] = "druid_fire_portal",
+										["text"] = "druid_fire_portal",
+										["children"] = {
+											{
+												["value"] = "firelands_druid_fire_portal.m2",
+												["text"] = "firelands_druid_fire_portal.m2",
+											}, -- [1]
+										},
+									}, -- [5]
+									{
+										["value"] = "druid_hyjal_portal",
+										["text"] = "druid_hyjal_portal",
+										["children"] = {
+											{
+												["value"] = "firelands_druid_hyjal_portal.m2",
+												["text"] = "firelands_druid_hyjal_portal.m2",
+											}, -- [1]
+										},
+									}, -- [6]
+									{
+										["value"] = "druid_portal",
+										["text"] = "druid_portal",
+										["children"] = {
+											{
+												["value"] = "firelands_druid_portal.m2",
+												["text"] = "firelands_druid_portal.m2",
+											}, -- [1]
+										},
+									}, -- [7]
+									{
+										["value"] = "druidtree",
+										["text"] = "druidtree",
+										["children"] = {
+											{
+												["value"] = "firelands_druidtree_scale.m2",
+												["text"] = "firelands_druidtree_scale.m2",
+											}, -- [1]
+											{
+												["value"] = "firelands_druidtree_supports.m2",
+												["text"] = "firelands_druidtree_supports.m2",
+											}, -- [2]
+										},
+									}, -- [8]
+									{
+										["value"] = "fireclouds",
+										["text"] = "fireclouds",
+										["children"] = {
+											{
+												["value"] = "firelands_fireclouds.m2",
+												["text"] = "firelands_fireclouds.m2",
+											}, -- [1]
+										},
+									}, -- [9]
+									{
+										["value"] = "firelands_gate",
+										["text"] = "firelands_gate",
+										["children"] = {
+											{
+												["value"] = "firelands_gate_end.m2",
+												["text"] = "firelands_gate_end.m2",
+											}, -- [1]
+										},
+									}, -- [10]
+									{
+										["value"] = "fl_thermal_air.m2",
+										["text"] = "fl_thermal_air.m2",
+									}, -- [11]
+									{
+										["value"] = "floatingrocks",
+										["text"] = "floatingrocks",
+										["children"] = {
+											{
+												["value"] = "firelands_floatingrocksmall01.m2",
+												["text"] = "firelands_floatingrocksmall01.m2",
+											}, -- [1]
+											{
+												["value"] = "firelands_floatingrocksmall02.m2",
+												["text"] = "firelands_floatingrocksmall02.m2",
+											}, -- [2]
+										},
+									}, -- [12]
+									{
+										["value"] = "globeofazeroth",
+										["text"] = "globeofazeroth",
+										["children"] = {
+											{
+												["value"] = "globeofazeroth.m2",
+												["text"] = "globeofazeroth.m2",
+											}, -- [1]
+										},
+									}, -- [13]
+									{
+										["value"] = "lava",
+										["text"] = "lava",
+										["children"] = {
+											{
+												["value"] = "firelands_lava_ball_02.m2",
+												["text"] = "firelands_lava_ball_02.m2",
+											}, -- [1]
+											{
+												["value"] = "firelands_lavafissure01.m2",
+												["text"] = "firelands_lavafissure01.m2",
+											}, -- [2]
+										},
+									}, -- [14]
+									{
+										["value"] = "lavaboss_bridge_anim",
+										["text"] = "lavaboss_bridge_anim",
+										["children"] = {
+											{
+												["value"] = "firelands_lavaboss_bridge_anim.m2",
+												["text"] = "firelands_lavaboss_bridge_anim.m2",
+											}, -- [1]
+										},
+									}, -- [15]
+									{
+										["value"] = "lavapool",
+										["text"] = "lavapool",
+										["children"] = {
+											{
+												["value"] = "firelands_lavapool_hard_lavahole.m2",
+												["text"] = "firelands_lavapool_hard_lavahole.m2",
+											}, -- [1]
+										},
+									}, -- [16]
+									{
+										["value"] = "ragnaros_firewall",
+										["text"] = "ragnaros_firewall",
+										["children"] = {
+											{
+												["value"] = "ragnaros_firewall.m2",
+												["text"] = "ragnaros_firewall.m2",
+											}, -- [1]
+										},
+									}, -- [17]
+									{
+										["value"] = "rocks",
+										["text"] = "rocks",
+										["children"] = {
+											{
+												["value"] = "firelands_flatrock_04.m2",
+												["text"] = "firelands_flatrock_04.m2",
+											}, -- [1]
+											{
+												["value"] = "firelands_rock05.m2",
+												["text"] = "firelands_rock05.m2",
+											}, -- [2]
+											{
+												["value"] = "firelands_rock06.m2",
+												["text"] = "firelands_rock06.m2",
+											}, -- [3]
+										},
+									}, -- [18]
+									{
+										["value"] = "sulfuronkeep_door",
+										["text"] = "sulfuronkeep_door",
+										["children"] = {
+											{
+												["value"] = "firelands_sulfuronkeep_door.m2",
+												["text"] = "firelands_sulfuronkeep_door.m2",
+											}, -- [1]
+										},
+									}, -- [19]
+									{
+										["value"] = "volcano",
+										["text"] = "volcano",
+										["children"] = {
+											{
+												["value"] = "firelands_volcano_doodad.m2",
+												["text"] = "firelands_volcano_doodad.m2",
+											}, -- [1]
+											{
+												["value"] = "firelands_volcano_doodad_active.m2",
+												["text"] = "firelands_volcano_doodad_active.m2",
+											}, -- [2]
+										},
+									}, -- [20]
+									{
+										["value"] = "webbedcreature",
+										["text"] = "webbedcreature",
+										["children"] = {
+											{
+												["value"] = "firelands_webbedcreature_01.m2",
+												["text"] = "firelands_webbedcreature_01.m2",
+											}, -- [1]
+										},
+									}, -- [21]
+									{
+										["value"] = "webdoor",
+										["text"] = "webdoor",
+										["children"] = {
+											{
+												["value"] = "firelands_webdoor_01.m2",
+												["text"] = "firelands_webdoor_01.m2",
+											}, -- [1]
+										},
+									}, -- [22]
+									{
+										["value"] = "webs",
+										["text"] = "webs",
+										["children"] = {
+											{
+												["value"] = "firelands_spideregg01.m2",
+												["text"] = "firelands_spideregg01.m2",
+											}, -- [1]
+											{
+												["value"] = "firelands_spideregg02.m2",
+												["text"] = "firelands_spideregg02.m2",
+											}, -- [2]
+											{
+												["value"] = "firelands_spideregg03.m2",
+												["text"] = "firelands_spideregg03.m2",
+											}, -- [3]
+										},
+									}, -- [23]
+								},
+							}, -- [11]
+							{
+								["value"] = "generic",
+								["text"] = "generic",
+								["children"] = {
+									{
+										["value"] = "alliance_ship01.m2",
+										["text"] = "alliance_ship01.m2",
+									}, -- [1]
+									{
+										["value"] = "alliance_ship02.m2",
+										["text"] = "alliance_ship02.m2",
+									}, -- [2]
+									{
+										["value"] = "alliance_submarine.m2",
+										["text"] = "alliance_submarine.m2",
+									}, -- [3]
+									{
+										["value"] = "alliance_submarine_door.m2",
+										["text"] = "alliance_submarine_door.m2",
+									}, -- [4]
+									{
+										["value"] = "alliance_submarine_sealed.m2",
+										["text"] = "alliance_submarine_sealed.m2",
+									}, -- [5]
+									{
+										["value"] = "alliance_submarinedoor_bottom.m2",
+										["text"] = "alliance_submarinedoor_bottom.m2",
+									}, -- [6]
+									{
+										["value"] = "alliance_taskboard.m2",
+										["text"] = "alliance_taskboard.m2",
+									}, -- [7]
+									{
+										["value"] = "alliance_taskboard_pillars.m2",
+										["text"] = "alliance_taskboard_pillars.m2",
+									}, -- [8]
+									{
+										["value"] = "axe_2h_war_c_01_quest.m2",
+										["text"] = "axe_2h_war_c_01_quest.m2",
+									}, -- [9]
+									{
+										["value"] = "clickable_box.m2",
+										["text"] = "clickable_box.m2",
+									}, -- [10]
+									{
+										["value"] = "clickable_box2.m2",
+										["text"] = "clickable_box2.m2",
+									}, -- [11]
+									{
+										["value"] = "elementiumore",
+										["text"] = "elementiumore",
+										["children"] = {
+											{
+												["value"] = "elementium_ore_01.m2",
+												["text"] = "elementium_ore_01.m2",
+											}, -- [1]
+											{
+												["value"] = "elementium_ore_02.m2",
+												["text"] = "elementium_ore_02.m2",
+											}, -- [2]
+											{
+												["value"] = "elementium_ore_03.m2",
+												["text"] = "elementium_ore_03.m2",
+											}, -- [3]
+											{
+												["value"] = "elementium_ore_04.m2",
+												["text"] = "elementium_ore_04.m2",
+											}, -- [4]
+										},
+									}, -- [12]
+									{
+										["value"] = "flying_horde_zeppelin.m2",
+										["text"] = "flying_horde_zeppelin.m2",
+									}, -- [13]
+									{
+										["value"] = "flying_zeppelin.m2",
+										["text"] = "flying_zeppelin.m2",
+									}, -- [14]
+									{
+										["value"] = "horde_ship01.m2",
+										["text"] = "horde_ship01.m2",
+									}, -- [15]
+									{
+										["value"] = "horde_submarine.m2",
+										["text"] = "horde_submarine.m2",
+									}, -- [16]
+									{
+										["value"] = "horde_submarinedoor_bottom.m2",
+										["text"] = "horde_submarinedoor_bottom.m2",
+									}, -- [17]
+									{
+										["value"] = "horde_taskboard.m2",
+										["text"] = "horde_taskboard.m2",
+									}, -- [18]
+									{
+										["value"] = "horde_taskboard_pillars.m2",
+										["text"] = "horde_taskboard_pillars.m2",
+									}, -- [19]
+									{
+										["value"] = "icecream",
+										["text"] = "icecream",
+										["children"] = {
+											{
+												["value"] = "icecream_01.m2",
+												["text"] = "icecream_01.m2",
+											}, -- [1]
+											{
+												["value"] = "icecream_02.m2",
+												["text"] = "icecream_02.m2",
+											}, -- [2]
+											{
+												["value"] = "icecream_03.m2",
+												["text"] = "icecream_03.m2",
+											}, -- [3]
+											{
+												["value"] = "icecream_04.m2",
+												["text"] = "icecream_04.m2",
+											}, -- [4]
+										},
+									}, -- [20]
+									{
+										["value"] = "maelstrom",
+										["text"] = "maelstrom",
+										["children"] = {
+											{
+												["value"] = "maelstrom_lightning01.m2",
+												["text"] = "maelstrom_lightning01.m2",
+											}, -- [1]
+											{
+												["value"] = "maelstrom_lightning02.m2",
+												["text"] = "maelstrom_lightning02.m2",
+											}, -- [2]
+											{
+												["value"] = "maelstrom_sunrays01.m2",
+												["text"] = "maelstrom_sunrays01.m2",
+											}, -- [3]
+											{
+												["value"] = "maelstromsmallsplash01.m2",
+												["text"] = "maelstromsmallsplash01.m2",
+											}, -- [4]
+										},
+									}, -- [21]
+									{
+										["value"] = "metal_ring_01.m2",
+										["text"] = "metal_ring_01.m2",
+									}, -- [22]
+									{
+										["value"] = "rustyspeargun",
+										["text"] = "rustyspeargun",
+										["children"] = {
+											{
+												["value"] = "rustyspeargunrust.m2",
+												["text"] = "rustyspeargunrust.m2",
+											}, -- [1]
+										},
+									}, -- [23]
+									{
+										["value"] = "seahorsestand.m2",
+										["text"] = "seahorsestand.m2",
+									}, -- [24]
+									{
+										["value"] = "spyglass.m2",
+										["text"] = "spyglass.m2",
+									}, -- [25]
+									{
+										["value"] = "transport_pirate_ship_sails.m2",
+										["text"] = "transport_pirate_ship_sails.m2",
+									}, -- [26]
+								},
+							}, -- [12]
+							{
+								["value"] = "gilneas",
+								["text"] = "gilneas",
+								["children"] = {
+									{
+										["value"] = "banners",
+										["text"] = "banners",
+										["children"] = {
+											{
+												["value"] = "gilneas_horde_banner_01.m2",
+												["text"] = "gilneas_horde_banner_01.m2",
+											}, -- [1]
+										},
+									}, -- [1]
+									{
+										["value"] = "bushes",
+										["text"] = "bushes",
+										["children"] = {
+											{
+												["value"] = "gilneas_bush_01.m2",
+												["text"] = "gilneas_bush_01.m2",
+											}, -- [1]
+											{
+												["value"] = "gilneas_bush_02.m2",
+												["text"] = "gilneas_bush_02.m2",
+											}, -- [2]
+											{
+												["value"] = "gilneas_bush_03.m2",
+												["text"] = "gilneas_bush_03.m2",
+											}, -- [3]
+											{
+												["value"] = "gilneas_bush_04.m2",
+												["text"] = "gilneas_bush_04.m2",
+											}, -- [4]
+											{
+												["value"] = "gilneas_bush_05.m2",
+												["text"] = "gilneas_bush_05.m2",
+											}, -- [5]
+											{
+												["value"] = "gilneas_bush_green_02.m2",
+												["text"] = "gilneas_bush_green_02.m2",
+											}, -- [6]
+											{
+												["value"] = "gilneas_bush_purplerose.m2",
+												["text"] = "gilneas_bush_purplerose.m2",
+											}, -- [7]
+											{
+												["value"] = "gilneas_bush_whiterose.m2",
+												["text"] = "gilneas_bush_whiterose.m2",
+											}, -- [8]
+											{
+												["value"] = "gilneas_corn_01.m2",
+												["text"] = "gilneas_corn_01.m2",
+											}, -- [9]
+											{
+												["value"] = "gilneas_groundfog_01.m2",
+												["text"] = "gilneas_groundfog_01.m2",
+											}, -- [10]
+											{
+												["value"] = "gilneas_groundfog_02.m2",
+												["text"] = "gilneas_groundfog_02.m2",
+											}, -- [11]
+										},
+									}, -- [2]
+									{
+										["value"] = "cathedralwindows",
+										["text"] = "cathedralwindows",
+										["children"] = {
+											{
+												["value"] = "gilneas_cathedralwindow_small_01.m2",
+												["text"] = "gilneas_cathedralwindow_small_01.m2",
+											}, -- [1]
+										},
+									}, -- [3]
+									{
+										["value"] = "cobblestones",
+										["text"] = "cobblestones",
+										["children"] = {
+											{
+												["value"] = "cobblestones05.m2",
+												["text"] = "cobblestones05.m2",
+											}, -- [1]
+											{
+												["value"] = "cobblestones_dark_07.m2",
+												["text"] = "cobblestones_dark_07.m2",
+											}, -- [2]
+										},
+									}, -- [4]
+									{
+										["value"] = "gilneas_barricade_collision.m2",
+										["text"] = "gilneas_barricade_collision.m2",
+									}, -- [5]
+									{
+										["value"] = "lilypads",
+										["text"] = "lilypads",
+										["children"] = {
+											{
+												["value"] = "gilneas_lilypads02.m2",
+												["text"] = "gilneas_lilypads02.m2",
+											}, -- [1]
+										},
+									}, -- [6]
+									{
+										["value"] = "rocks",
+										["text"] = "rocks",
+										["children"] = {
+											{
+												["value"] = "gn_rocks_06.m2",
+												["text"] = "gn_rocks_06.m2",
+											}, -- [1]
+										},
+									}, -- [7]
+									{
+										["value"] = "trees",
+										["text"] = "trees",
+										["children"] = {
+											{
+												["value"] = "darkforesttree_roots_04.m2",
+												["text"] = "darkforesttree_roots_04.m2",
+											}, -- [1]
+											{
+												["value"] = "oaktree01.m2",
+												["text"] = "oaktree01.m2",
+											}, -- [2]
+											{
+												["value"] = "pinetree05.m2",
+												["text"] = "pinetree05.m2",
+											}, -- [3]
+										},
+									}, -- [8]
+								},
+							}, -- [13]
+							{
+								["value"] = "grimbatol",
+								["text"] = "grimbatol",
+								["children"] = {
+									{
+										["value"] = "banners",
+										["text"] = "banners",
+										["children"] = {
+											{
+												["value"] = "dwarven_grimbatol_banner_01.m2",
+												["text"] = "dwarven_grimbatol_banner_01.m2",
+											}, -- [1]
+										},
+									}, -- [1]
+									{
+										["value"] = "grimbatol_raid_door_01.m2",
+										["text"] = "grimbatol_raid_door_01.m2",
+									}, -- [2]
+									{
+										["value"] = "rubble",
+										["text"] = "rubble",
+										["children"] = {
+											{
+												["value"] = "grimbatol_rubble02.m2",
+												["text"] = "grimbatol_rubble02.m2",
+											}, -- [1]
+										},
+									}, -- [3]
+								},
+							}, -- [14]
+							{
+								["value"] = "grimbatolraid",
+								["text"] = "grimbatolraid",
+								["children"] = {
+									{
+										["value"] = "grimbatolraid_chogall_throne.m2",
+										["text"] = "grimbatolraid_chogall_throne.m2",
+									}, -- [1]
+									{
+										["value"] = "grimbatolraid_fire_wall_01.m2",
+										["text"] = "grimbatolraid_fire_wall_01.m2",
+									}, -- [2]
+									{
+										["value"] = "grimbatolraid_fire_wall_02.m2",
+										["text"] = "grimbatolraid_fire_wall_02.m2",
+									}, -- [3]
+									{
+										["value"] = "grimbatolraid_portal.m2",
+										["text"] = "grimbatolraid_portal.m2",
+									}, -- [4]
+									{
+										["value"] = "grimbatolraid_trapdoor.m2",
+										["text"] = "grimbatolraid_trapdoor.m2",
+									}, -- [5]
+								},
+							}, -- [15]
+							{
+								["value"] = "lostisles",
+								["text"] = "lostisles",
+								["children"] = {
+									{
+										["value"] = "bushes",
+										["text"] = "bushes",
+										["children"] = {
+											{
+												["value"] = "li_aloe01.m2",
+												["text"] = "li_aloe01.m2",
+											}, -- [1]
+											{
+												["value"] = "li_bush02.m2",
+												["text"] = "li_bush02.m2",
+											}, -- [2]
+											{
+												["value"] = "li_bushburnt02.m2",
+												["text"] = "li_bushburnt02.m2",
+											}, -- [3]
+											{
+												["value"] = "lostisles_carnivorousplant01.m2",
+												["text"] = "lostisles_carnivorousplant01.m2",
+											}, -- [4]
+											{
+												["value"] = "lostisles_carnivorousplant_02.m2",
+												["text"] = "lostisles_carnivorousplant_02.m2",
+											}, -- [5]
+											{
+												["value"] = "lostisles_giantflower_02.m2",
+												["text"] = "lostisles_giantflower_02.m2",
+											}, -- [6]
+											{
+												["value"] = "lostisles_giantflower_03.m2",
+												["text"] = "lostisles_giantflower_03.m2",
+											}, -- [7]
+										},
+									}, -- [1]
+									{
+										["value"] = "cactus",
+										["text"] = "cactus",
+										["children"] = {
+											{
+												["value"] = "lostisles_cactuspalm_05.m2",
+												["text"] = "lostisles_cactuspalm_05.m2",
+											}, -- [1]
+										},
+									}, -- [2]
+									{
+										["value"] = "trees",
+										["text"] = "trees",
+										["children"] = {
+											{
+												["value"] = "lostisles_treefire_02.m2",
+												["text"] = "lostisles_treefire_02.m2",
+											}, -- [1]
+											{
+												["value"] = "lostisles_vine01.m2",
+												["text"] = "lostisles_vine01.m2",
+											}, -- [2]
+										},
+									}, -- [3]
+								},
+							}, -- [16]
+							{
+								["value"] = "ogre",
+								["text"] = "ogre",
+								["children"] = {
+									{
+										["value"] = "om_chair_01_gray.m2",
+										["text"] = "om_chair_01_gray.m2",
+									}, -- [1]
+									{
+										["value"] = "om_forge_01_gray.m2",
+										["text"] = "om_forge_01_gray.m2",
+									}, -- [2]
+								},
+							}, -- [17]
+							{
+								["value"] = "pygmy",
+								["text"] = "pygmy",
+								["children"] = {
+									{
+										["value"] = "cookpot",
+										["text"] = "cookpot",
+										["children"] = {
+											{
+												["value"] = "pygmy_cookpot_01.m2",
+												["text"] = "pygmy_cookpot_01.m2",
+											}, -- [1]
+										},
+									}, -- [1]
+									{
+										["value"] = "drums",
+										["text"] = "drums",
+										["children"] = {
+											{
+												["value"] = "pygmy_drums_stage.m2",
+												["text"] = "pygmy_drums_stage.m2",
+											}, -- [1]
+										},
+									}, -- [2]
+									{
+										["value"] = "items",
+										["text"] = "items",
+										["children"] = {
+											{
+												["value"] = "pygmy_drums_01.m2",
+												["text"] = "pygmy_drums_01.m2",
+											}, -- [1]
+											{
+												["value"] = "pygmy_drums_02.m2",
+												["text"] = "pygmy_drums_02.m2",
+											}, -- [2]
+											{
+												["value"] = "pygmy_warriorhelm.m2",
+												["text"] = "pygmy_warriorhelm.m2",
+											}, -- [3]
+										},
+									}, -- [3]
+									{
+										["value"] = "kongdoor.m2",
+										["text"] = "kongdoor.m2",
+									}, -- [4]
+								},
+							}, -- [18]
+							{
+								["value"] = "skywall",
+								["text"] = "skywall",
+								["children"] = {
+									{
+										["value"] = "djinn",
+										["text"] = "djinn",
+										["children"] = {
+											{
+												["value"] = "skywall_djinn_frost.m2",
+												["text"] = "skywall_djinn_frost.m2",
+											}, -- [1]
+											{
+												["value"] = "skywall_djinn_healing.m2",
+												["text"] = "skywall_djinn_healing.m2",
+											}, -- [2]
+											{
+												["value"] = "skywall_djinn_tornado.m2",
+												["text"] = "skywall_djinn_tornado.m2",
+											}, -- [3]
+										},
+									}, -- [1]
+									{
+										["value"] = "lamps",
+										["text"] = "lamps",
+										["children"] = {
+											{
+												["value"] = "skywall_wall_lamps_01.m2",
+												["text"] = "skywall_wall_lamps_01.m2",
+											}, -- [1]
+										},
+									}, -- [2]
+									{
+										["value"] = "skywall_alakirplatform_collision.m2",
+										["text"] = "skywall_alakirplatform_collision.m2",
+									}, -- [3]
+									{
+										["value"] = "skywall_cyclone_jump_draft.m2",
+										["text"] = "skywall_cyclone_jump_draft.m2",
+									}, -- [4]
+									{
+										["value"] = "skywall_lightball_01.m2",
+										["text"] = "skywall_lightball_01.m2",
+									}, -- [5]
+									{
+										["value"] = "skywall_lightball_02.m2",
+										["text"] = "skywall_lightball_02.m2",
+									}, -- [6]
+									{
+										["value"] = "skywall_wind_drafteffect_01.m2",
+										["text"] = "skywall_wind_drafteffect_01.m2",
+									}, -- [7]
+									{
+										["value"] = "skywall_wisps_01.m2",
+										["text"] = "skywall_wisps_01.m2",
+									}, -- [8]
+									{
+										["value"] = "steam",
+										["text"] = "steam",
+										["children"] = {
+											{
+												["value"] = "skywall_cloud_steam_01.m2",
+												["text"] = "skywall_cloud_steam_01.m2",
+											}, -- [1]
+										},
+									}, -- [9]
+								},
+							}, -- [19]
+							{
+								["value"] = "steamwheedle",
+								["text"] = "steamwheedle",
+								["children"] = {
+									{
+										["value"] = "steamwheedle_banner_01.m2",
+										["text"] = "steamwheedle_banner_01.m2",
+									}, -- [1]
+								},
+							}, -- [20]
+							{
+								["value"] = "stranglethorndiamondmine",
+								["text"] = "stranglethorndiamondmine",
+								["children"] = {
+									{
+										["value"] = "diamondmine_minecart_01.m2",
+										["text"] = "diamondmine_minecart_01.m2",
+									}, -- [1]
+									{
+										["value"] = "diamondmine_minedepot.m2",
+										["text"] = "diamondmine_minedepot.m2",
+									}, -- [2]
+									{
+										["value"] = "diamondmine_trackswitch.m2",
+										["text"] = "diamondmine_trackswitch.m2",
+									}, -- [3]
+								},
+							}, -- [21]
+							{
+								["value"] = "tolbarad",
+								["text"] = "tolbarad",
+								["children"] = {
+									{
+										["value"] = "barricade",
+										["text"] = "barricade",
+										["children"] = {
+											{
+												["value"] = "tolbarad_vehicle_barricade_04.m2",
+												["text"] = "tolbarad_vehicle_barricade_04.m2",
+											}, -- [1]
+										},
+									}, -- [1]
+									{
+										["value"] = "battlestandard_alliance_tolbarad.m2",
+										["text"] = "battlestandard_alliance_tolbarad.m2",
+									}, -- [2]
+									{
+										["value"] = "battlestandard_horde_tolbarad.m2",
+										["text"] = "battlestandard_horde_tolbarad.m2",
+									}, -- [3]
+									{
+										["value"] = "doors",
+										["text"] = "doors",
+										["children"] = {
+											{
+												["value"] = "tolbarad_door_01.m2",
+												["text"] = "tolbarad_door_01.m2",
+											}, -- [1]
+											{
+												["value"] = "tolbarad_door_02.m2",
+												["text"] = "tolbarad_door_02.m2",
+											}, -- [2]
+										},
+									}, -- [4]
+									{
+										["value"] = "tolbarad_banner_alliance01.m2",
+										["text"] = "tolbarad_banner_alliance01.m2",
+									}, -- [5]
+									{
+										["value"] = "tolbarad_banner_horde01.m2",
+										["text"] = "tolbarad_banner_horde01.m2",
+									}, -- [6]
+									{
+										["value"] = "tolbarad_door_04.m2",
+										["text"] = "tolbarad_door_04.m2",
+									}, -- [7]
+									{
+										["value"] = "tolbarad_gates_01.m2",
+										["text"] = "tolbarad_gates_01.m2",
+									}, -- [8]
+									{
+										["value"] = "tolbarad_gates_02.m2",
+										["text"] = "tolbarad_gates_02.m2",
+									}, -- [9]
+									{
+										["value"] = "tolbarad_gates_03.m2",
+										["text"] = "tolbarad_gates_03.m2",
+									}, -- [10]
+									{
+										["value"] = "tolbarad_searchlight_03.m2",
+										["text"] = "tolbarad_searchlight_03.m2",
+									}, -- [11]
+									{
+										["value"] = "tolbarad_searchlight_03_nocollision.m2",
+										["text"] = "tolbarad_searchlight_03_nocollision.m2",
+									}, -- [12]
+								},
+							}, -- [22]
+							{
+								["value"] = "tolvir",
+								["text"] = "tolvir",
+								["children"] = {
+									{
+										["value"] = "tolvir_backarmor_jackel.m2",
+										["text"] = "tolvir_backarmor_jackel.m2",
+									}, -- [1]
+									{
+										["value"] = "tolvir_city_dome01.m2",
+										["text"] = "tolvir_city_dome01.m2",
+									}, -- [2]
+									{
+										["value"] = "tolvir_helm_jackel.m2",
+										["text"] = "tolvir_helm_jackel.m2",
+									}, -- [3]
+								},
+							}, -- [23]
+							{
+								["value"] = "trogg",
+								["text"] = "trogg",
+								["children"] = {
+									{
+										["value"] = "cage",
+										["text"] = "cage",
+										["children"] = {
+											{
+												["value"] = "trog_cage_01.m2",
+												["text"] = "trog_cage_01.m2",
+											}, -- [1]
+										},
+									}, -- [1]
+									{
+										["value"] = "crates",
+										["text"] = "crates",
+										["children"] = {
+											{
+												["value"] = "trog_crate_01.m2",
+												["text"] = "trog_crate_01.m2",
+											}, -- [1]
+										},
+									}, -- [2]
+									{
+										["value"] = "dwelings",
+										["text"] = "dwelings",
+										["children"] = {
+											{
+												["value"] = "deepholm_trogdwelling02.m2",
+												["text"] = "deepholm_trogdwelling02.m2",
+											}, -- [1]
+										},
+									}, -- [3]
+								},
+							}, -- [24]
+							{
+								["value"] = "twilighthighlands",
+								["text"] = "twilighthighlands",
+								["children"] = {
+									{
+										["value"] = "bushes",
+										["text"] = "bushes",
+										["children"] = {
+											{
+												["value"] = "th_obsidianbush03.m2",
+												["text"] = "th_obsidianbush03.m2",
+											}, -- [1]
+										},
+									}, -- [1]
+									{
+										["value"] = "drowneddwarves",
+										["text"] = "drowneddwarves",
+										["children"] = {
+											{
+												["value"] = "drowneddwarfmale01.m2",
+												["text"] = "drowneddwarfmale01.m2",
+											}, -- [1]
+											{
+												["value"] = "drowneddwarfmale02.m2",
+												["text"] = "drowneddwarfmale02.m2",
+											}, -- [2]
+											{
+												["value"] = "drowneddwarfmale03.m2",
+												["text"] = "drowneddwarfmale03.m2",
+											}, -- [3]
+											{
+												["value"] = "drowneddwarfmale04.m2",
+												["text"] = "drowneddwarfmale04.m2",
+											}, -- [4]
+											{
+												["value"] = "drowneddwarfmale05.m2",
+												["text"] = "drowneddwarfmale05.m2",
+											}, -- [5]
+											{
+												["value"] = "drowninganchor.m2",
+												["text"] = "drowninganchor.m2",
+											}, -- [6]
+										},
+									}, -- [2]
+									{
+										["value"] = "flowers",
+										["text"] = "flowers",
+										["children"] = {
+											{
+												["value"] = "th_lowlandflower01.m2",
+												["text"] = "th_lowlandflower01.m2",
+											}, -- [1]
+										},
+									}, -- [3]
+									{
+										["value"] = "rocks",
+										["text"] = "rocks",
+										["children"] = {
+											{
+												["value"] = "th_obsidianrock01.m2",
+												["text"] = "th_obsidianrock01.m2",
+											}, -- [1]
+											{
+												["value"] = "th_obsidianrock02.m2",
+												["text"] = "th_obsidianrock02.m2",
+											}, -- [2]
+											{
+												["value"] = "th_pebblepile01.m2",
+												["text"] = "th_pebblepile01.m2",
+											}, -- [3]
+										},
+									}, -- [4]
+									{
+										["value"] = "tentacles",
+										["text"] = "tentacles",
+										["children"] = {
+											{
+												["value"] = "th_tentacle_02.m2",
+												["text"] = "th_tentacle_02.m2",
+											}, -- [1]
+											{
+												["value"] = "th_tentacle_02_lootable.m2",
+												["text"] = "th_tentacle_02_lootable.m2",
+											}, -- [2]
+										},
+									}, -- [5]
+								},
+							}, -- [25]
+							{
+								["value"] = "twinpeaks",
+								["text"] = "twinpeaks",
+								["children"] = {
+									{
+										["value"] = "twinpeaks_dwarven_gate_01.m2",
+										["text"] = "twinpeaks_dwarven_gate_01.m2",
+									}, -- [1]
+									{
+										["value"] = "twinpeaks_dwarven_gate_02.m2",
+										["text"] = "twinpeaks_dwarven_gate_02.m2",
+									}, -- [2]
+									{
+										["value"] = "twinpeaks_dwarven_gate_03.m2",
+										["text"] = "twinpeaks_dwarven_gate_03.m2",
+									}, -- [3]
+									{
+										["value"] = "twinpeaks_orc_gate_01.m2",
+										["text"] = "twinpeaks_orc_gate_01.m2",
+									}, -- [4]
+									{
+										["value"] = "twinpeaks_orc_gate_02.m2",
+										["text"] = "twinpeaks_orc_gate_02.m2",
+									}, -- [5]
+									{
+										["value"] = "twinpeaks_orc_gate_03.m2",
+										["text"] = "twinpeaks_orc_gate_03.m2",
+									}, -- [6]
+								},
+							}, -- [26]
+							{
+								["value"] = "uldum",
+								["text"] = "uldum",
+								["children"] = {
+									{
+										["value"] = "baskets",
+										["text"] = "baskets",
+										["children"] = {
+											{
+												["value"] = "uldum_basket_02.m2",
+												["text"] = "uldum_basket_02.m2",
+											}, -- [1]
+											{
+												["value"] = "uldum_basket_03.m2",
+												["text"] = "uldum_basket_03.m2",
+											}, -- [2]
+											{
+												["value"] = "uldum_basket_08.m2",
+												["text"] = "uldum_basket_08.m2",
+											}, -- [3]
+										},
+									}, -- [1]
+									{
+										["value"] = "beams",
+										["text"] = "beams",
+										["children"] = {
+											{
+												["value"] = "uldum_laserbeams.m2",
+												["text"] = "uldum_laserbeams.m2",
+											}, -- [1]
+											{
+												["value"] = "uldum_laserbeams_02.m2",
+												["text"] = "uldum_laserbeams_02.m2",
+											}, -- [2]
+											{
+												["value"] = "uldum_laserbeams_03.m2",
+												["text"] = "uldum_laserbeams_03.m2",
+											}, -- [3]
+											{
+												["value"] = "uldum_laserbeams_04.m2",
+												["text"] = "uldum_laserbeams_04.m2",
+											}, -- [4]
+											{
+												["value"] = "uldum_micro_laserbeams.m2",
+												["text"] = "uldum_micro_laserbeams.m2",
+											}, -- [5]
+											{
+												["value"] = "uldum_titan_micro_moon_beam.m2",
+												["text"] = "uldum_titan_micro_moon_beam.m2",
+											}, -- [6]
+											{
+												["value"] = "uldum_titan_micro_stars_beam.m2",
+												["text"] = "uldum_titan_micro_stars_beam.m2",
+											}, -- [7]
+											{
+												["value"] = "uldum_titan_micro_sun_beam.m2",
+												["text"] = "uldum_titan_micro_sun_beam.m2",
+											}, -- [8]
+										},
+									}, -- [2]
+									{
+										["value"] = "bread",
+										["text"] = "bread",
+										["children"] = {
+											{
+												["value"] = "uldum_bread_02.m2",
+												["text"] = "uldum_bread_02.m2",
+											}, -- [1]
+											{
+												["value"] = "uldum_bread_03.m2",
+												["text"] = "uldum_bread_03.m2",
+											}, -- [2]
+										},
+									}, -- [3]
+									{
+										["value"] = "bush",
+										["text"] = "bush",
+										["children"] = {
+											{
+												["value"] = "uldum_oasisbush_01b.m2",
+												["text"] = "uldum_oasisbush_01b.m2",
+											}, -- [1]
+										},
+									}, -- [4]
+									{
+										["value"] = "coffins",
+										["text"] = "coffins",
+										["children"] = {
+											{
+												["value"] = "uldum_crypt_coffin_02.m2",
+												["text"] = "uldum_crypt_coffin_02.m2",
+											}, -- [1]
+										},
+									}, -- [5]
+									{
+										["value"] = "crates",
+										["text"] = "crates",
+										["children"] = {
+											{
+												["value"] = "uldum_crate_01.m2",
+												["text"] = "uldum_crate_01.m2",
+											}, -- [1]
+											{
+												["value"] = "uldum_crate_02.m2",
+												["text"] = "uldum_crate_02.m2",
+											}, -- [2]
+											{
+												["value"] = "uldum_crate_03.m2",
+												["text"] = "uldum_crate_03.m2",
+											}, -- [3]
+											{
+												["value"] = "uldum_crate_05.m2",
+												["text"] = "uldum_crate_05.m2",
+											}, -- [4]
+										},
+									}, -- [6]
+									{
+										["value"] = "doors",
+										["text"] = "doors",
+										["children"] = {
+											{
+												["value"] = "uldum_door_01.m2",
+												["text"] = "uldum_door_01.m2",
+											}, -- [1]
+											{
+												["value"] = "uldum_door_02.m2",
+												["text"] = "uldum_door_02.m2",
+											}, -- [2]
+											{
+												["value"] = "uldum_door_03.m2",
+												["text"] = "uldum_door_03.m2",
+											}, -- [3]
+										},
+									}, -- [7]
+									{
+										["value"] = "elevators",
+										["text"] = "elevators",
+										["children"] = {
+											{
+												["value"] = "uldum_elevator_burialchamber.m2",
+												["text"] = "uldum_elevator_burialchamber.m2",
+											}, -- [1]
+											{
+												["value"] = "uldum_elevator_burialchamber_col.m2",
+												["text"] = "uldum_elevator_burialchamber_col.m2",
+											}, -- [2]
+											{
+												["value"] = "uldum_elevator_glass_star.m2",
+												["text"] = "uldum_elevator_glass_star.m2",
+											}, -- [3]
+										},
+									}, -- [8]
+									{
+										["value"] = "farming",
+										["text"] = "farming",
+										["children"] = {
+											{
+												["value"] = "uldum_farming_02.m2",
+												["text"] = "uldum_farming_02.m2",
+											}, -- [1]
+											{
+												["value"] = "uldum_farming_03.m2",
+												["text"] = "uldum_farming_03.m2",
+											}, -- [2]
+										},
+									}, -- [9]
+									{
+										["value"] = "fish",
+										["text"] = "fish",
+										["children"] = {
+											{
+												["value"] = "uldum_fish_01.m2",
+												["text"] = "uldum_fish_01.m2",
+											}, -- [1]
+											{
+												["value"] = "uldum_fish_02.m2",
+												["text"] = "uldum_fish_02.m2",
+											}, -- [2]
+											{
+												["value"] = "uldum_fish_04.m2",
+												["text"] = "uldum_fish_04.m2",
+											}, -- [3]
+											{
+												["value"] = "uldum_hanging_fish.m2",
+												["text"] = "uldum_hanging_fish.m2",
+											}, -- [4]
+										},
+									}, -- [10]
+									{
+										["value"] = "flagstones",
+										["text"] = "flagstones",
+										["children"] = {
+											{
+												["value"] = "uldum_flagstone01.m2",
+												["text"] = "uldum_flagstone01.m2",
+											}, -- [1]
+										},
+									}, -- [11]
+									{
+										["value"] = "grass",
+										["text"] = "grass",
+										["children"] = {
+											{
+												["value"] = "uldum_grassreeds02.m2",
+												["text"] = "uldum_grassreeds02.m2",
+											}, -- [1]
+										},
+									}, -- [12]
+									{
+										["value"] = "heads",
+										["text"] = "heads",
+										["children"] = {
+											{
+												["value"] = "uldum_head_god_01.m2",
+												["text"] = "uldum_head_god_01.m2",
+											}, -- [1]
+											{
+												["value"] = "uldum_head_wall_01.m2",
+												["text"] = "uldum_head_wall_01.m2",
+											}, -- [2]
+										},
+									}, -- [13]
+									{
+										["value"] = "lamps",
+										["text"] = "lamps",
+										["children"] = {
+											{
+												["value"] = "uldum_floor_lamp_active.m2",
+												["text"] = "uldum_floor_lamp_active.m2",
+											}, -- [1]
+										},
+									}, -- [14]
+									{
+										["value"] = "lasermachine",
+										["text"] = "lasermachine",
+										["children"] = {
+											{
+												["value"] = "uldum_lasermachine.m2",
+												["text"] = "uldum_lasermachine.m2",
+											}, -- [1]
+										},
+									}, -- [15]
+									{
+										["value"] = "lightmachines",
+										["text"] = "lightmachines",
+										["children"] = {
+											{
+												["value"] = "uldum_lightmachine_01.m2",
+												["text"] = "uldum_lightmachine_01.m2",
+											}, -- [1]
+										},
+									}, -- [16]
+									{
+										["value"] = "mailbox",
+										["text"] = "mailbox",
+										["children"] = {
+											{
+												["value"] = "uld_mailbox.m2",
+												["text"] = "uld_mailbox.m2",
+											}, -- [1]
+										},
+									}, -- [17]
+									{
+										["value"] = "marketstand",
+										["text"] = "marketstand",
+										["children"] = {
+											{
+												["value"] = "uldum_market_table_01.m2",
+												["text"] = "uldum_market_table_01.m2",
+											}, -- [1]
+										},
+									}, -- [18]
+									{
+										["value"] = "mirrors",
+										["text"] = "mirrors",
+										["children"] = {
+											{
+												["value"] = "uldum_mirror01.m2",
+												["text"] = "uldum_mirror01.m2",
+											}, -- [1]
+											{
+												["value"] = "uldum_mirror02.m2",
+												["text"] = "uldum_mirror02.m2",
+											}, -- [2]
+											{
+												["value"] = "uldum_mirror_sun_01.m2",
+												["text"] = "uldum_mirror_sun_01.m2",
+											}, -- [3]
+										},
+									}, -- [19]
+									{
+										["value"] = "movingmachines",
+										["text"] = "movingmachines",
+										["children"] = {
+											{
+												["value"] = "uldum_movingmachines_01.m2",
+												["text"] = "uldum_movingmachines_01.m2",
+											}, -- [1]
+											{
+												["value"] = "uldum_movingmachines_02.m2",
+												["text"] = "uldum_movingmachines_02.m2",
+											}, -- [2]
+											{
+												["value"] = "uldum_movingmachines_03.m2",
+												["text"] = "uldum_movingmachines_03.m2",
+											}, -- [3]
+											{
+												["value"] = "uldum_movingmachines_04.m2",
+												["text"] = "uldum_movingmachines_04.m2",
+											}, -- [4]
+											{
+												["value"] = "uldum_movingmachines_05.m2",
+												["text"] = "uldum_movingmachines_05.m2",
+											}, -- [5]
+											{
+												["value"] = "uldum_movingmachines_06.m2",
+												["text"] = "uldum_movingmachines_06.m2",
+											}, -- [6]
+										},
+									}, -- [20]
+									{
+										["value"] = "oasiswhiteflowers",
+										["text"] = "oasiswhiteflowers",
+										["children"] = {
+											{
+												["value"] = "uldum_oasiswhiteflower01.m2",
+												["text"] = "uldum_oasiswhiteflower01.m2",
+											}, -- [1]
+											{
+												["value"] = "uldum_oasiswhiteflower06.m2",
+												["text"] = "uldum_oasiswhiteflower06.m2",
+											}, -- [2]
+											{
+												["value"] = "uldum_oasiswhiteflower07.m2",
+												["text"] = "uldum_oasiswhiteflower07.m2",
+											}, -- [3]
+											{
+												["value"] = "uldum_oasiswhiteflower08.m2",
+												["text"] = "uldum_oasiswhiteflower08.m2",
+											}, -- [4]
+										},
+									}, -- [21]
+									{
+										["value"] = "obelisks",
+										["text"] = "obelisks",
+										["children"] = {
+											{
+												["value"] = "uldum_obelisk_04.m2",
+												["text"] = "uldum_obelisk_04.m2",
+											}, -- [1]
+											{
+												["value"] = "uldum_obelisk_broken_03.m2",
+												["text"] = "uldum_obelisk_broken_03.m2",
+											}, -- [2]
+											{
+												["value"] = "uldum_obelisk_broken_04.m2",
+												["text"] = "uldum_obelisk_broken_04.m2",
+											}, -- [3]
+										},
+									}, -- [22]
+									{
+										["value"] = "pillars",
+										["text"] = "pillars",
+										["children"] = {
+											{
+												["value"] = "uldum_pillar_brick_01.m2",
+												["text"] = "uldum_pillar_brick_01.m2",
+											}, -- [1]
+										},
+									}, -- [23]
+									{
+										["value"] = "pots",
+										["text"] = "pots",
+										["children"] = {
+											{
+												["value"] = "uldum_pot_01.m2",
+												["text"] = "uldum_pot_01.m2",
+											}, -- [1]
+										},
+									}, -- [24]
+									{
+										["value"] = "pyramidpeak",
+										["text"] = "pyramidpeak",
+										["children"] = {
+											{
+												["value"] = "uldum_pyramid_peak.m2",
+												["text"] = "uldum_pyramid_peak.m2",
+											}, -- [1]
+										},
+									}, -- [25]
+									{
+										["value"] = "riverlotus",
+										["text"] = "riverlotus",
+										["children"] = {
+											{
+												["value"] = "uldum_riverlotus02.m2",
+												["text"] = "uldum_riverlotus02.m2",
+											}, -- [1]
+											{
+												["value"] = "uldum_riverlotus08.m2",
+												["text"] = "uldum_riverlotus08.m2",
+											}, -- [2]
+										},
+									}, -- [26]
+									{
+										["value"] = "rugs",
+										["text"] = "rugs",
+										["children"] = {
+											{
+												["value"] = "uldum_rug_01.m2",
+												["text"] = "uldum_rug_01.m2",
+											}, -- [1]
+											{
+												["value"] = "uldum_rug_03.m2",
+												["text"] = "uldum_rug_03.m2",
+											}, -- [2]
+											{
+												["value"] = "uldum_rug_06.m2",
+												["text"] = "uldum_rug_06.m2",
+											}, -- [3]
+											{
+												["value"] = "uldum_rug_08.m2",
+												["text"] = "uldum_rug_08.m2",
+											}, -- [4]
+											{
+												["value"] = "uldum_rug_09.m2",
+												["text"] = "uldum_rug_09.m2",
+											}, -- [5]
+											{
+												["value"] = "uldum_rug_10.m2",
+												["text"] = "uldum_rug_10.m2",
+											}, -- [6]
+										},
+									}, -- [27]
+									{
+										["value"] = "sacks",
+										["text"] = "sacks",
+										["children"] = {
+											{
+												["value"] = "uldum_sack_01.m2",
+												["text"] = "uldum_sack_01.m2",
+											}, -- [1]
+											{
+												["value"] = "uldum_sack_07.m2",
+												["text"] = "uldum_sack_07.m2",
+											}, -- [2]
+											{
+												["value"] = "uldum_sack_09.m2",
+												["text"] = "uldum_sack_09.m2",
+											}, -- [3]
+											{
+												["value"] = "uldum_sack_10.m2",
+												["text"] = "uldum_sack_10.m2",
+											}, -- [4]
+											{
+												["value"] = "uldum_sack_11.m2",
+												["text"] = "uldum_sack_11.m2",
+											}, -- [5]
+											{
+												["value"] = "uldum_sack_sign_03.m2",
+												["text"] = "uldum_sack_sign_03.m2",
+											}, -- [6]
+											{
+												["value"] = "uldum_sack_sign_04.m2",
+												["text"] = "uldum_sack_sign_04.m2",
+											}, -- [7]
+										},
+									}, -- [28]
+									{
+										["value"] = "sandstorm",
+										["text"] = "sandstorm",
+										["children"] = {
+											{
+												["value"] = "uldum_sandstorm01.m2",
+												["text"] = "uldum_sandstorm01.m2",
+											}, -- [1]
+										},
+									}, -- [29]
+									{
+										["value"] = "statues",
+										["text"] = "statues",
+										["children"] = {
+											{
+												["value"] = "uldum_ammunae_statue_01.m2",
+												["text"] = "uldum_ammunae_statue_01.m2",
+											}, -- [1]
+											{
+												["value"] = "uldum_ammunae_statue_02.m2",
+												["text"] = "uldum_ammunae_statue_02.m2",
+											}, -- [2]
+											{
+												["value"] = "uldum_crocodile_statue_01.m2",
+												["text"] = "uldum_crocodile_statue_01.m2",
+											}, -- [3]
+											{
+												["value"] = "uldum_falcon_01.m2",
+												["text"] = "uldum_falcon_01.m2",
+											}, -- [4]
+											{
+												["value"] = "uldum_falcon_statue_02.m2",
+												["text"] = "uldum_falcon_statue_02.m2",
+											}, -- [5]
+											{
+												["value"] = "uldum_falcon_statue_04.m2",
+												["text"] = "uldum_falcon_statue_04.m2",
+											}, -- [6]
+											{
+												["value"] = "uldum_jackal_statue_01.m2",
+												["text"] = "uldum_jackal_statue_01.m2",
+											}, -- [7]
+											{
+												["value"] = "uldum_jackal_statue_02.m2",
+												["text"] = "uldum_jackal_statue_02.m2",
+											}, -- [8]
+											{
+												["value"] = "uldum_titan_statue06.m2",
+												["text"] = "uldum_titan_statue06.m2",
+											}, -- [9]
+											{
+												["value"] = "uldum_titan_statue07.m2",
+												["text"] = "uldum_titan_statue07.m2",
+											}, -- [10]
+										},
+									}, -- [30]
+									{
+										["value"] = "tents",
+										["text"] = "tents",
+										["children"] = {
+											{
+												["value"] = "uldum_tent_01.m2",
+												["text"] = "uldum_tent_01.m2",
+											}, -- [1]
+											{
+												["value"] = "uldum_tent_03.m2",
+												["text"] = "uldum_tent_03.m2",
+											}, -- [2]
+										},
+									}, -- [31]
+									{
+										["value"] = "titan",
+										["text"] = "titan",
+										["children"] = {
+											{
+												["value"] = "uldum_titan_chest01.m2",
+												["text"] = "uldum_titan_chest01.m2",
+											}, -- [1]
+											{
+												["value"] = "uldum_titan_chest02.m2",
+												["text"] = "uldum_titan_chest02.m2",
+											}, -- [2]
+											{
+												["value"] = "uldum_titan_statue04.m2",
+												["text"] = "uldum_titan_statue04.m2",
+											}, -- [3]
+											{
+												["value"] = "uldum_titan_statue05.m2",
+												["text"] = "uldum_titan_statue05.m2",
+											}, -- [4]
+										},
+									}, -- [32]
+									{
+										["value"] = "tombstones",
+										["text"] = "tombstones",
+										["children"] = {
+											{
+												["value"] = "uldum_tomb_dirt_02.m2",
+												["text"] = "uldum_tomb_dirt_02.m2",
+											}, -- [1]
+											{
+												["value"] = "uldum_tomb_dirt_04.m2",
+												["text"] = "uldum_tomb_dirt_04.m2",
+											}, -- [2]
+											{
+												["value"] = "uldum_tombstone_01.m2",
+												["text"] = "uldum_tombstone_01.m2",
+											}, -- [3]
+											{
+												["value"] = "uldum_tombstone_07.m2",
+												["text"] = "uldum_tombstone_07.m2",
+											}, -- [4]
+											{
+												["value"] = "uldum_tombstone_08.m2",
+												["text"] = "uldum_tombstone_08.m2",
+											}, -- [5]
+										},
+									}, -- [33]
+									{
+										["value"] = "torches",
+										["text"] = "torches",
+										["children"] = {
+											{
+												["value"] = "uldum_torch_01.m2",
+												["text"] = "uldum_torch_01.m2",
+											}, -- [1]
+											{
+												["value"] = "uldum_torch_03.m2",
+												["text"] = "uldum_torch_03.m2",
+											}, -- [2]
+											{
+												["value"] = "uldum_torch_04.m2",
+												["text"] = "uldum_torch_04.m2",
+											}, -- [3]
+										},
+									}, -- [34]
+									{
+										["value"] = "trees",
+										["text"] = "trees",
+										["children"] = {
+											{
+												["value"] = "uldum_palmtree_04.m2",
+												["text"] = "uldum_palmtree_04.m2",
+											}, -- [1]
+										},
+									}, -- [35]
+									{
+										["value"] = "uldum_anvil.m2",
+										["text"] = "uldum_anvil.m2",
+									}, -- [36]
+									{
+										["value"] = "uldum_anvil_02.m2",
+										["text"] = "uldum_anvil_02.m2",
+									}, -- [37]
+									{
+										["value"] = "uldum_elevator_01.m2",
+										["text"] = "uldum_elevator_01.m2",
+									}, -- [38]
+									{
+										["value"] = "uldum_star_portal_01.m2",
+										["text"] = "uldum_star_portal_01.m2",
+									}, -- [39]
+									{
+										["value"] = "uldum_wagon.m2",
+										["text"] = "uldum_wagon.m2",
+									}, -- [40]
+									{
+										["value"] = "urns",
+										["text"] = "urns",
+										["children"] = {
+											{
+												["value"] = "uldum_urn_01.m2",
+												["text"] = "uldum_urn_01.m2",
+											}, -- [1]
+											{
+												["value"] = "uldum_urn_01_nocol.m2",
+												["text"] = "uldum_urn_01_nocol.m2",
+											}, -- [2]
+											{
+												["value"] = "uldum_urn_02.m2",
+												["text"] = "uldum_urn_02.m2",
+											}, -- [3]
+										},
+									}, -- [41]
+									{
+										["value"] = "whitelotus",
+										["text"] = "whitelotus",
+										["children"] = {
+											{
+												["value"] = "uldum_whitelotus02.m2",
+												["text"] = "uldum_whitelotus02.m2",
+											}, -- [1]
+											{
+												["value"] = "uldum_whitelotus03.m2",
+												["text"] = "uldum_whitelotus03.m2",
+											}, -- [2]
+										},
+									}, -- [42]
+								},
+							}, -- [27]
+							{
+								["value"] = "vashjir",
+								["text"] = "vashjir",
+								["children"] = {
+									{
+										["value"] = "corals",
+										["text"] = "corals",
+										["children"] = {
+											{
+												["value"] = "vj_coralspikey_02.m2",
+												["text"] = "vj_coralspikey_02.m2",
+											}, -- [1]
+											{
+												["value"] = "vj_giantclam01.m2",
+												["text"] = "vj_giantclam01.m2",
+											}, -- [2]
+										},
+									}, -- [1]
+									{
+										["value"] = "demigod",
+										["text"] = "demigod",
+										["children"] = {
+											{
+												["value"] = "vj_demigod_door.m2",
+												["text"] = "vj_demigod_door.m2",
+											}, -- [1]
+										},
+									}, -- [2]
+									{
+										["value"] = "kelp",
+										["text"] = "kelp",
+										["children"] = {
+											{
+												["value"] = "vj_kelp01.m2",
+												["text"] = "vj_kelp01.m2",
+											}, -- [1]
+											{
+												["value"] = "vj_kelpyellow01.m2",
+												["text"] = "vj_kelpyellow01.m2",
+											}, -- [2]
+											{
+												["value"] = "vj_seaweed_01.m2",
+												["text"] = "vj_seaweed_01.m2",
+											}, -- [3]
+											{
+												["value"] = "vj_seaweed_02.m2",
+												["text"] = "vj_seaweed_02.m2",
+											}, -- [4]
+										},
+									}, -- [3]
+									{
+										["value"] = "pearl",
+										["text"] = "pearl",
+										["children"] = {
+											{
+												["value"] = "vj_giantpearl.m2",
+												["text"] = "vj_giantpearl.m2",
+											}, -- [1]
+										},
+									}, -- [4]
+									{
+										["value"] = "sand",
+										["text"] = "sand",
+										["children"] = {
+											{
+												["value"] = "vj_whitesandpile01.m2",
+												["text"] = "vj_whitesandpile01.m2",
+											}, -- [1]
+										},
+									}, -- [5]
+									{
+										["value"] = "seamonster",
+										["text"] = "seamonster",
+										["children"] = {
+											{
+												["value"] = "vj_seamonster_bonesskull_01.m2",
+												["text"] = "vj_seamonster_bonesskull_01.m2",
+											}, -- [1]
+										},
+									}, -- [6]
+									{
+										["value"] = "shells",
+										["text"] = "shells",
+										["children"] = {
+											{
+												["value"] = "vj_giant_shells08.m2",
+												["text"] = "vj_giant_shells08.m2",
+											}, -- [1]
+											{
+												["value"] = "vj_giant_shells08_tilt.m2",
+												["text"] = "vj_giant_shells08_tilt.m2",
+											}, -- [2]
+										},
+									}, -- [7]
+									{
+										["value"] = "vj_quest_mushroom.m2",
+										["text"] = "vj_quest_mushroom.m2",
+									}, -- [8]
+									{
+										["value"] = "volcano",
+										["text"] = "volcano",
+										["children"] = {
+											{
+												["value"] = "vj_volcanicvent_steam_01.m2",
+												["text"] = "vj_volcanicvent_steam_01.m2",
+											}, -- [1]
+										},
+									}, -- [9]
+									{
+										["value"] = "vortex",
+										["text"] = "vortex",
+										["children"] = {
+											{
+												["value"] = "vj_vortexwind_03.m2",
+												["text"] = "vj_vortexwind_03.m2",
+											}, -- [1]
+										},
+									}, -- [10]
+								},
+							}, -- [28]
+							{
+								["value"] = "wildhammer",
+								["text"] = "wildhammer",
+								["children"] = {
+									{
+										["value"] = "banner",
+										["text"] = "banner",
+										["children"] = {
+											{
+												["value"] = "wildhammer_banner_01.m2",
+												["text"] = "wildhammer_banner_01.m2",
+											}, -- [1]
+											{
+												["value"] = "wildhammer_banner_02.m2",
+												["text"] = "wildhammer_banner_02.m2",
+											}, -- [2]
+										},
+									}, -- [1]
+									{
+										["value"] = "roadmarker",
+										["text"] = "roadmarker",
+										["children"] = {
+											{
+												["value"] = "wildhammer_road_marker_01.m2",
+												["text"] = "wildhammer_road_marker_01.m2",
+											}, -- [1]
+										},
+									}, -- [2]
+									{
+										["value"] = "stove",
+										["text"] = "stove",
+										["children"] = {
+											{
+												["value"] = "wildhammer_stove.m2",
+												["text"] = "wildhammer_stove.m2",
+											}, -- [1]
+										},
+									}, -- [3]
+									{
+										["value"] = "wildhammer_fog.m2",
+										["text"] = "wildhammer_fog.m2",
+									}, -- [4]
+								},
+							}, -- [29]
+							{
+								["value"] = "worgen",
+								["text"] = "worgen",
+								["children"] = {
+									{
+										["value"] = "farm",
+										["text"] = "farm",
+										["children"] = {
+											{
+												["value"] = "worgen_chickencoup_02.m2",
+												["text"] = "worgen_chickencoup_02.m2",
+											}, -- [1]
+											{
+												["value"] = "worgen_chickencoup_03.m2",
+												["text"] = "worgen_chickencoup_03.m2",
+											}, -- [2]
+											{
+												["value"] = "worgen_chickencoup_all.m2",
+												["text"] = "worgen_chickencoup_all.m2",
+											}, -- [3]
+										},
+									}, -- [1]
+									{
+										["value"] = "fences",
+										["text"] = "fences",
+										["children"] = {
+											{
+												["value"] = "worgen_townfence_03.m2",
+												["text"] = "worgen_townfence_03.m2",
+											}, -- [1]
+											{
+												["value"] = "worgen_townlamp_03.m2",
+												["text"] = "worgen_townlamp_03.m2",
+											}, -- [2]
+										},
+									}, -- [2]
+									{
+										["value"] = "items",
+										["text"] = "items",
+										["children"] = {
+											{
+												["value"] = "worgen_anvil_01.m2",
+												["text"] = "worgen_anvil_01.m2",
+											}, -- [1]
+											{
+												["value"] = "worgen_banner_01.m2",
+												["text"] = "worgen_banner_01.m2",
+											}, -- [2]
+											{
+												["value"] = "worgen_barrel_01.m2",
+												["text"] = "worgen_barrel_01.m2",
+											}, -- [3]
+											{
+												["value"] = "worgen_barrel_apple_01.m2",
+												["text"] = "worgen_barrel_apple_01.m2",
+											}, -- [4]
+											{
+												["value"] = "worgen_barrel_broken.m2",
+												["text"] = "worgen_barrel_broken.m2",
+											}, -- [5]
+											{
+												["value"] = "worgen_barrel_corn_01.m2",
+												["text"] = "worgen_barrel_corn_01.m2",
+											}, -- [6]
+											{
+												["value"] = "worgen_barricade_01.m2",
+												["text"] = "worgen_barricade_01.m2",
+											}, -- [7]
+											{
+												["value"] = "worgen_barricade_02.m2",
+												["text"] = "worgen_barricade_02.m2",
+											}, -- [8]
+											{
+												["value"] = "worgen_barricade_03.m2",
+												["text"] = "worgen_barricade_03.m2",
+											}, -- [9]
+											{
+												["value"] = "worgen_bench_01.m2",
+												["text"] = "worgen_bench_01.m2",
+											}, -- [10]
+											{
+												["value"] = "worgen_bench_02.m2",
+												["text"] = "worgen_bench_02.m2",
+											}, -- [11]
+											{
+												["value"] = "worgen_bottle_01.m2",
+												["text"] = "worgen_bottle_01.m2",
+											}, -- [12]
+											{
+												["value"] = "worgen_bottle_02.m2",
+												["text"] = "worgen_bottle_02.m2",
+											}, -- [13]
+											{
+												["value"] = "worgen_bottle_03.m2",
+												["text"] = "worgen_bottle_03.m2",
+											}, -- [14]
+											{
+												["value"] = "worgen_bottle_04.m2",
+												["text"] = "worgen_bottle_04.m2",
+											}, -- [15]
+											{
+												["value"] = "worgen_bottle_05.m2",
+												["text"] = "worgen_bottle_05.m2",
+											}, -- [16]
+											{
+												["value"] = "worgen_bottle_06.m2",
+												["text"] = "worgen_bottle_06.m2",
+											}, -- [17]
+											{
+												["value"] = "worgen_bottle_07.m2",
+												["text"] = "worgen_bottle_07.m2",
+											}, -- [18]
+											{
+												["value"] = "worgen_bottle_10.m2",
+												["text"] = "worgen_bottle_10.m2",
+											}, -- [19]
+											{
+												["value"] = "worgen_brazier_01.m2",
+												["text"] = "worgen_brazier_01.m2",
+											}, -- [20]
+											{
+												["value"] = "worgen_brick.m2",
+												["text"] = "worgen_brick.m2",
+											}, -- [21]
+											{
+												["value"] = "worgen_cage_01.m2",
+												["text"] = "worgen_cage_01.m2",
+											}, -- [22]
+											{
+												["value"] = "worgen_cage_01_active.m2",
+												["text"] = "worgen_cage_01_active.m2",
+											}, -- [23]
+											{
+												["value"] = "worgen_cage_02_active.m2",
+												["text"] = "worgen_cage_02_active.m2",
+											}, -- [24]
+											{
+												["value"] = "worgen_candle.m2",
+												["text"] = "worgen_candle.m2",
+											}, -- [25]
+											{
+												["value"] = "worgen_cauldron_01.m2",
+												["text"] = "worgen_cauldron_01.m2",
+											}, -- [26]
+											{
+												["value"] = "worgen_cauldron_01_nocollision.m2",
+												["text"] = "worgen_cauldron_01_nocollision.m2",
+											}, -- [27]
+											{
+												["value"] = "worgen_cellar_door_01.m2",
+												["text"] = "worgen_cellar_door_01.m2",
+											}, -- [28]
+											{
+												["value"] = "worgen_chair_01.m2",
+												["text"] = "worgen_chair_01.m2",
+											}, -- [29]
+											{
+												["value"] = "worgen_clothes_03.m2",
+												["text"] = "worgen_clothes_03.m2",
+											}, -- [30]
+											{
+												["value"] = "worgen_clothes_04.m2",
+												["text"] = "worgen_clothes_04.m2",
+											}, -- [31]
+											{
+												["value"] = "worgen_clothes_05.m2",
+												["text"] = "worgen_clothes_05.m2",
+											}, -- [32]
+											{
+												["value"] = "worgen_crate01.m2",
+												["text"] = "worgen_crate01.m2",
+											}, -- [33]
+											{
+												["value"] = "worgen_crate_broken_01.m2",
+												["text"] = "worgen_crate_broken_01.m2",
+											}, -- [34]
+											{
+												["value"] = "worgen_debris_01_fire.m2",
+												["text"] = "worgen_debris_01_fire.m2",
+											}, -- [35]
+											{
+												["value"] = "worgen_debris_02_fire.m2",
+												["text"] = "worgen_debris_02_fire.m2",
+											}, -- [36]
+											{
+												["value"] = "worgen_door_01.m2",
+												["text"] = "worgen_door_01.m2",
+											}, -- [37]
+											{
+												["value"] = "worgen_farmmoth_01.m2",
+												["text"] = "worgen_farmmoth_01.m2",
+											}, -- [38]
+											{
+												["value"] = "worgen_fish_barrel.m2",
+												["text"] = "worgen_fish_barrel.m2",
+											}, -- [39]
+											{
+												["value"] = "worgen_fishing_rack_01.m2",
+												["text"] = "worgen_fishing_rack_01.m2",
+											}, -- [40]
+											{
+												["value"] = "worgen_floatingcrate_01.m2",
+												["text"] = "worgen_floatingcrate_01.m2",
+											}, -- [41]
+											{
+												["value"] = "worgen_flowersdry_01.m2",
+												["text"] = "worgen_flowersdry_01.m2",
+											}, -- [42]
+											{
+												["value"] = "worgen_forge_01.m2",
+												["text"] = "worgen_forge_01.m2",
+											}, -- [43]
+											{
+												["value"] = "worgen_gallows2.m2",
+												["text"] = "worgen_gallows2.m2",
+											}, -- [44]
+											{
+												["value"] = "worgen_guillotine.m2",
+												["text"] = "worgen_guillotine.m2",
+											}, -- [45]
+											{
+												["value"] = "worgen_luggage_01.m2",
+												["text"] = "worgen_luggage_01.m2",
+											}, -- [46]
+											{
+												["value"] = "worgen_luggage_03.m2",
+												["text"] = "worgen_luggage_03.m2",
+											}, -- [47]
+											{
+												["value"] = "worgen_luggage_04.m2",
+												["text"] = "worgen_luggage_04.m2",
+											}, -- [48]
+											{
+												["value"] = "worgen_luggage_05.m2",
+												["text"] = "worgen_luggage_05.m2",
+											}, -- [49]
+											{
+												["value"] = "worgen_mailbox.m2",
+												["text"] = "worgen_mailbox.m2",
+											}, -- [50]
+											{
+												["value"] = "worgen_paper_01.m2",
+												["text"] = "worgen_paper_01.m2",
+											}, -- [51]
+											{
+												["value"] = "worgen_paper_02.m2",
+												["text"] = "worgen_paper_02.m2",
+											}, -- [52]
+											{
+												["value"] = "worgen_paper_03.m2",
+												["text"] = "worgen_paper_03.m2",
+											}, -- [53]
+											{
+												["value"] = "worgen_paper_06.m2",
+												["text"] = "worgen_paper_06.m2",
+											}, -- [54]
+											{
+												["value"] = "worgen_paper_pile_02.m2",
+												["text"] = "worgen_paper_pile_02.m2",
+											}, -- [55]
+											{
+												["value"] = "worgen_paper_quest.m2",
+												["text"] = "worgen_paper_quest.m2",
+											}, -- [56]
+											{
+												["value"] = "worgen_pillow_04.m2",
+												["text"] = "worgen_pillow_04.m2",
+											}, -- [57]
+											{
+												["value"] = "worgen_pitchfork_01.m2",
+												["text"] = "worgen_pitchfork_01.m2",
+											}, -- [58]
+											{
+												["value"] = "worgen_plank_01.m2",
+												["text"] = "worgen_plank_01.m2",
+											}, -- [59]
+											{
+												["value"] = "worgen_poodad_horse.m2",
+												["text"] = "worgen_poodad_horse.m2",
+											}, -- [60]
+											{
+												["value"] = "worgen_rockingchair.m2",
+												["text"] = "worgen_rockingchair.m2",
+											}, -- [61]
+											{
+												["value"] = "worgen_rowboat01.m2",
+												["text"] = "worgen_rowboat01.m2",
+											}, -- [62]
+											{
+												["value"] = "worgen_rowboat03.m2",
+												["text"] = "worgen_rowboat03.m2",
+											}, -- [63]
+											{
+												["value"] = "worgen_sign01.m2",
+												["text"] = "worgen_sign01.m2",
+											}, -- [64]
+											{
+												["value"] = "worgen_stagecoach_01.m2",
+												["text"] = "worgen_stagecoach_01.m2",
+											}, -- [65]
+											{
+												["value"] = "worgen_stocks_02.m2",
+												["text"] = "worgen_stocks_02.m2",
+											}, -- [66]
+											{
+												["value"] = "worgen_tablelamp_01.m2",
+												["text"] = "worgen_tablelamp_01.m2",
+											}, -- [67]
+											{
+												["value"] = "worgen_tacklebox_01.m2",
+												["text"] = "worgen_tacklebox_01.m2",
+											}, -- [68]
+											{
+												["value"] = "worgen_telescope.m2",
+												["text"] = "worgen_telescope.m2",
+											}, -- [69]
+											{
+												["value"] = "worgen_trellis_01.m2",
+												["text"] = "worgen_trellis_01.m2",
+											}, -- [70]
+											{
+												["value"] = "worgen_trellis_03.m2",
+												["text"] = "worgen_trellis_03.m2",
+											}, -- [71]
+											{
+												["value"] = "worgen_trough.m2",
+												["text"] = "worgen_trough.m2",
+											}, -- [72]
+											{
+												["value"] = "worgen_warning_sign01.m2",
+												["text"] = "worgen_warning_sign01.m2",
+											}, -- [73]
+											{
+												["value"] = "worgen_wheel.m2",
+												["text"] = "worgen_wheel.m2",
+											}, -- [74]
+											{
+												["value"] = "worgen_wheelbarrow01.m2",
+												["text"] = "worgen_wheelbarrow01.m2",
+											}, -- [75]
+										},
+									}, -- [3]
+									{
+										["value"] = "market",
+										["text"] = "market",
+										["children"] = {
+											{
+												["value"] = "worgen_marketstall_01.m2",
+												["text"] = "worgen_marketstall_01.m2",
+											}, -- [1]
+										},
+									}, -- [4]
+									{
+										["value"] = "paintings",
+										["text"] = "paintings",
+										["children"] = {
+											{
+												["value"] = "worgen_painting_01.m2",
+												["text"] = "worgen_painting_01.m2",
+											}, -- [1]
+											{
+												["value"] = "worgen_painting_03.m2",
+												["text"] = "worgen_painting_03.m2",
+											}, -- [2]
+											{
+												["value"] = "worgen_painting_08.m2",
+												["text"] = "worgen_painting_08.m2",
+											}, -- [3]
+										},
+									}, -- [5]
+									{
+										["value"] = "walls",
+										["text"] = "walls",
+										["children"] = {
+											{
+												["value"] = "worgen_citygate01.m2",
+												["text"] = "worgen_citygate01.m2",
+											}, -- [1]
+											{
+												["value"] = "worgen_citygate02.m2",
+												["text"] = "worgen_citygate02.m2",
+											}, -- [2]
+										},
+									}, -- [6]
+									{
+										["value"] = "windows",
+										["text"] = "windows",
+										["children"] = {
+											{
+												["value"] = "worgen_housewindow_01.m2",
+												["text"] = "worgen_housewindow_01.m2",
+											}, -- [1]
+											{
+												["value"] = "worgen_windowanimated_01.m2",
+												["text"] = "worgen_windowanimated_01.m2",
+											}, -- [2]
+											{
+												["value"] = "worgen_windowanimated_05.m2",
+												["text"] = "worgen_windowanimated_05.m2",
+											}, -- [3]
+										},
+									}, -- [7]
+									{
+										["value"] = "worgenmicro",
+										["text"] = "worgenmicro",
+										["children"] = {
+											{
+												["value"] = "worgen_minecar_01.m2",
+												["text"] = "worgen_minecar_01.m2",
+											}, -- [1]
+										},
+									}, -- [8]
+								},
+							}, -- [30]
 						},
 					}, -- [1]
 				},
@@ -46021,6 +55939,18 @@ WeakAuras.ModelPaths = {
 										["value"] = "Portal_WarsongGulchHorde.m2",
 										["text"] = "Portal_WarsongGulchHorde.m2",
 									}, -- [29]
+									{
+										["value"] = "mageportal_ogrimmar2.m2",
+										["text"] = "mageportal_ogrimmar2.m2",
+									}, -- [30]
+									{
+										["value"] = "mageportal_tolbarad.m2",
+										["text"] = "mageportal_tolbarad.m2",
+									}, -- [31]
+									{
+										["value"] = "mageportal_valeofeternalblossoms.m2",
+										["text"] = "mageportal_valeofeternalblossoms.m2",
+									}, -- [32]
 								},
 							}, -- [14]
 							{
@@ -46043,6 +55973,20 @@ WeakAuras.ModelPaths = {
 									}, -- [1]
 								},
 							}, -- [16]
+							{
+								["value"] = "pandarenchests",
+								["text"] = "pandarenchests",
+								["children"] = {
+									{
+										["value"] = "treasurechest_pa_01.m2",
+										["text"] = "treasurechest_pa_01.m2",
+									}, -- [1]
+									{
+										["value"] = "treasurechest_pa_goldendragon.m2",
+										["text"] = "treasurechest_pa_goldendragon.m2",
+									}, -- [2]
+								},
+							}, -- [17]
 						},
 					}, -- [1]
 					{
@@ -46689,6 +56633,20 @@ WeakAuras.ModelPaths = {
 											}, -- [4]
 										},
 									}, -- [20]
+									{
+										["value"] = "banners",
+										["text"] = "banners",
+										["children"] = {
+											{
+												["value"] = "darkiron_banner_01.m2",
+												["text"] = "darkiron_banner_01.m2",
+											}, -- [1]
+											{
+												["value"] = "darkiron_wallbanner_01.m2",
+												["text"] = "darkiron_wallbanner_01.m2",
+											}, -- [2]
+										},
+									}, -- [21]
 								},
 							}, -- [2]
 						},
@@ -46713,6 +56671,16 @@ WeakAuras.ModelPaths = {
 									}, -- [1]
 								},
 							}, -- [1]
+							{
+								["value"] = "greench_stash",
+								["text"] = "greench_stash",
+								["children"] = {
+									{
+										["value"] = "g_greench_stash.m2",
+										["text"] = "g_greench_stash.m2",
+									}, -- [1]
+								},
+							}, -- [2]
 						},
 					}, -- [8]
 					{
@@ -47553,6 +57521,10 @@ WeakAuras.ModelPaths = {
 												["value"] = "Fossil01.m2",
 												["text"] = "Fossil01.m2",
 											}, -- [1]
+											{
+												["value"] = "fossil01_nocol.m2",
+												["text"] = "fossil01_nocol.m2",
+											}, -- [2]
 										},
 									}, -- [36]
 									{
@@ -48329,6 +58301,10 @@ WeakAuras.ModelPaths = {
 												["value"] = "GnomeHazardLightRed_02.m2",
 												["text"] = "GnomeHazardLightRed_02.m2",
 											}, -- [4]
+											{
+												["value"] = "gnomehazardlightred_03.m2",
+												["text"] = "gnomehazardlightred_03.m2",
+											}, -- [5]
 										},
 									}, -- [10]
 									{
@@ -48413,6 +58389,14 @@ WeakAuras.ModelPaths = {
 												["value"] = "GnomeSteelPlate05.m2",
 												["text"] = "GnomeSteelPlate05.m2",
 											}, -- [14]
+											{
+												["value"] = "gnome_engine.m2",
+												["text"] = "gnome_engine.m2",
+											}, -- [15]
+											{
+												["value"] = "gnome_tesla.m2",
+												["text"] = "gnome_tesla.m2",
+											}, -- [16]
 										},
 									}, -- [12]
 									{
@@ -48539,8 +58523,22 @@ WeakAuras.ModelPaths = {
 												["value"] = "GnomeTool06.m2",
 												["text"] = "GnomeTool06.m2",
 											}, -- [6]
+											{
+												["value"] = "gnometool03_nocol.m2",
+												["text"] = "gnometool03_nocol.m2",
+											}, -- [7]
 										},
 									}, -- [19]
+									{
+										["value"] = "mercurypool",
+										["text"] = "mercurypool",
+										["children"] = {
+											{
+												["value"] = "gnomeregan_mercurypool01.m2",
+												["text"] = "gnomeregan_mercurypool01.m2",
+											}, -- [1]
+										},
+									}, -- [20]
 								},
 							}, -- [2]
 						},
@@ -48691,6 +58689,760 @@ WeakAuras.ModelPaths = {
 											}, -- [1]
 										},
 									}, -- [7]
+									{
+										["value"] = "battlemaps",
+										["text"] = "battlemaps",
+										["children"] = {
+											{
+												["value"] = "goblin_battlemap_01.m2",
+												["text"] = "goblin_battlemap_01.m2",
+											}, -- [1]
+										},
+									}, -- [8]
+									{
+										["value"] = "bbq",
+										["text"] = "bbq",
+										["children"] = {
+											{
+												["value"] = "goblin_bbq_01.m2",
+												["text"] = "goblin_bbq_01.m2",
+											}, -- [1]
+											{
+												["value"] = "goblin_bbq_01_nocollision.m2",
+												["text"] = "goblin_bbq_01_nocollision.m2",
+											}, -- [2]
+											{
+												["value"] = "goblin_bbq_02.m2",
+												["text"] = "goblin_bbq_02.m2",
+											}, -- [3]
+											{
+												["value"] = "goblin_bbq_03.m2",
+												["text"] = "goblin_bbq_03.m2",
+											}, -- [4]
+										},
+									}, -- [9]
+									{
+										["value"] = "beanbags",
+										["text"] = "beanbags",
+										["children"] = {
+											{
+												["value"] = "goblin_beanbag_01.m2",
+												["text"] = "goblin_beanbag_01.m2",
+											}, -- [1]
+											{
+												["value"] = "goblin_beanbag_02.m2",
+												["text"] = "goblin_beanbag_02.m2",
+											}, -- [2]
+											{
+												["value"] = "goblin_beanbag_03.m2",
+												["text"] = "goblin_beanbag_03.m2",
+											}, -- [3]
+											{
+												["value"] = "goblin_beanbag_04.m2",
+												["text"] = "goblin_beanbag_04.m2",
+											}, -- [4]
+										},
+									}, -- [10]
+									{
+										["value"] = "beds",
+										["text"] = "beds",
+										["children"] = {
+											{
+												["value"] = "goblin_horde_ornatebed_01.m2",
+												["text"] = "goblin_horde_ornatebed_01.m2",
+											}, -- [1]
+										},
+									}, -- [11]
+									{
+										["value"] = "clock",
+										["text"] = "clock",
+										["children"] = {
+											{
+												["value"] = "goblin_clock_01.m2",
+												["text"] = "goblin_clock_01.m2",
+											}, -- [1]
+										},
+									}, -- [12]
+									{
+										["value"] = "crazymachines",
+										["text"] = "crazymachines",
+										["children"] = {
+											{
+												["value"] = "goblin_batterymachine.m2",
+												["text"] = "goblin_batterymachine.m2",
+											}, -- [1]
+											{
+												["value"] = "goblin_catapult_01.m2",
+												["text"] = "goblin_catapult_01.m2",
+											}, -- [2]
+											{
+												["value"] = "goblin_crazymachine_02.m2",
+												["text"] = "goblin_crazymachine_02.m2",
+											}, -- [3]
+											{
+												["value"] = "goblin_crazymachine_03.m2",
+												["text"] = "goblin_crazymachine_03.m2",
+											}, -- [4]
+											{
+												["value"] = "goblin_crazymachine_04.m2",
+												["text"] = "goblin_crazymachine_04.m2",
+											}, -- [5]
+											{
+												["value"] = "goblin_crazymachine_07.m2",
+												["text"] = "goblin_crazymachine_07.m2",
+											}, -- [6]
+										},
+									}, -- [13]
+									{
+										["value"] = "diagrams",
+										["text"] = "diagrams",
+										["children"] = {
+											{
+												["value"] = "goblin_diagram_01.m2",
+												["text"] = "goblin_diagram_01.m2",
+											}, -- [1]
+											{
+												["value"] = "goblin_diagram_03.m2",
+												["text"] = "goblin_diagram_03.m2",
+											}, -- [2]
+											{
+												["value"] = "goblin_diagram_04.m2",
+												["text"] = "goblin_diagram_04.m2",
+											}, -- [3]
+										},
+									}, -- [14]
+									{
+										["value"] = "elevator",
+										["text"] = "elevator",
+										["children"] = {
+											{
+												["value"] = "goblin_elevator.m2",
+												["text"] = "goblin_elevator.m2",
+											}, -- [1]
+										},
+									}, -- [15]
+									{
+										["value"] = "food",
+										["text"] = "food",
+										["children"] = {
+											{
+												["value"] = "goblin_bucketofood_01.m2",
+												["text"] = "goblin_bucketofood_01.m2",
+											}, -- [1]
+											{
+												["value"] = "goblin_bucketofood_01_nocollision.m2",
+												["text"] = "goblin_bucketofood_01_nocollision.m2",
+											}, -- [2]
+											{
+												["value"] = "goblin_bucketofood_02.m2",
+												["text"] = "goblin_bucketofood_02.m2",
+											}, -- [3]
+											{
+												["value"] = "goblin_food_01.m2",
+												["text"] = "goblin_food_01.m2",
+											}, -- [4]
+											{
+												["value"] = "goblin_food_02.m2",
+												["text"] = "goblin_food_02.m2",
+											}, -- [5]
+											{
+												["value"] = "goblin_food_03.m2",
+												["text"] = "goblin_food_03.m2",
+											}, -- [6]
+										},
+									}, -- [16]
+									{
+										["value"] = "goblin_tradeskilltrainer",
+										["text"] = "goblin_tradeskilltrainer",
+										["children"] = {
+											{
+												["value"] = "goblin_tradeskilltrainer.m2",
+												["text"] = "goblin_tradeskilltrainer.m2",
+											}, -- [1]
+										},
+									}, -- [17]
+									{
+										["value"] = "goblinparts",
+										["text"] = "goblinparts",
+										["children"] = {
+											{
+												["value"] = "goblin_cog_01.m2",
+												["text"] = "goblin_cog_01.m2",
+											}, -- [1]
+											{
+												["value"] = "goblin_nut_01.m2",
+												["text"] = "goblin_nut_01.m2",
+											}, -- [2]
+										},
+									}, -- [18]
+									{
+										["value"] = "kezan",
+										["text"] = "kezan",
+										["children"] = {
+											{
+												["value"] = "astroturf",
+												["text"] = "astroturf",
+												["children"] = {
+													{
+														["value"] = "goblin_kezan_astroturf.m2",
+														["text"] = "goblin_kezan_astroturf.m2",
+													}, -- [1]
+												},
+											}, -- [1]
+											{
+												["value"] = "chairs",
+												["text"] = "chairs",
+												["children"] = {
+													{
+														["value"] = "goblin_kezan_beachchair_01.m2",
+														["text"] = "goblin_kezan_beachchair_01.m2",
+													}, -- [1]
+													{
+														["value"] = "goblin_kezan_beachchair_02.m2",
+														["text"] = "goblin_kezan_beachchair_02.m2",
+													}, -- [2]
+												},
+											}, -- [2]
+											{
+												["value"] = "items",
+												["text"] = "items",
+												["children"] = {
+													{
+														["value"] = "goblin_beachbucket_01.m2",
+														["text"] = "goblin_beachbucket_01.m2",
+													}, -- [1]
+													{
+														["value"] = "goblin_beachbucket_02.m2",
+														["text"] = "goblin_beachbucket_02.m2",
+													}, -- [2]
+													{
+														["value"] = "goblin_beachparasol_01.m2",
+														["text"] = "goblin_beachparasol_01.m2",
+													}, -- [3]
+													{
+														["value"] = "goblin_can_01.m2",
+														["text"] = "goblin_can_01.m2",
+													}, -- [4]
+													{
+														["value"] = "goblin_can_02.m2",
+														["text"] = "goblin_can_02.m2",
+													}, -- [5]
+													{
+														["value"] = "goblin_can_03.m2",
+														["text"] = "goblin_can_03.m2",
+													}, -- [6]
+													{
+														["value"] = "goblin_can_stack_01.m2",
+														["text"] = "goblin_can_stack_01.m2",
+													}, -- [7]
+													{
+														["value"] = "goblin_forge_01.m2",
+														["text"] = "goblin_forge_01.m2",
+													}, -- [8]
+													{
+														["value"] = "goblin_kezan_anvil_01.m2",
+														["text"] = "goblin_kezan_anvil_01.m2",
+													}, -- [9]
+													{
+														["value"] = "goblin_kezan_chair_01.m2",
+														["text"] = "goblin_kezan_chair_01.m2",
+													}, -- [10]
+													{
+														["value"] = "goblin_kezan_conveyorbelt_01.m2",
+														["text"] = "goblin_kezan_conveyorbelt_01.m2",
+													}, -- [11]
+													{
+														["value"] = "goblin_kezan_oilpump.m2",
+														["text"] = "goblin_kezan_oilpump.m2",
+													}, -- [12]
+													{
+														["value"] = "goblin_kezan_painting_02.m2",
+														["text"] = "goblin_kezan_painting_02.m2",
+													}, -- [13]
+													{
+														["value"] = "goblin_kezan_uncle_sam_01.m2",
+														["text"] = "goblin_kezan_uncle_sam_01.m2",
+													}, -- [14]
+													{
+														["value"] = "goblin_kezan_warning_sign_01.m2",
+														["text"] = "goblin_kezan_warning_sign_01.m2",
+													}, -- [15]
+													{
+														["value"] = "goblin_kezan_warning_sign_02.m2",
+														["text"] = "goblin_kezan_warning_sign_02.m2",
+													}, -- [16]
+													{
+														["value"] = "goblin_kezan_warning_sign_03.m2",
+														["text"] = "goblin_kezan_warning_sign_03.m2",
+													}, -- [17]
+													{
+														["value"] = "goblin_kezan_wheel_01.m2",
+														["text"] = "goblin_kezan_wheel_01.m2",
+													}, -- [18]
+													{
+														["value"] = "goblin_waterbobber_01.m2",
+														["text"] = "goblin_waterbobber_01.m2",
+													}, -- [19]
+													{
+														["value"] = "goblin_waterbobber_02.m2",
+														["text"] = "goblin_waterbobber_02.m2",
+													}, -- [20]
+													{
+														["value"] = "horde_submarinedoor.m2",
+														["text"] = "horde_submarinedoor.m2",
+													}, -- [21]
+												},
+											}, -- [3]
+											{
+												["value"] = "litter",
+												["text"] = "litter",
+												["children"] = {
+													{
+														["value"] = "floatinglitter06.m2",
+														["text"] = "floatinglitter06.m2",
+													}, -- [1]
+												},
+											}, -- [4]
+											{
+												["value"] = "poolpony",
+												["text"] = "poolpony",
+												["children"] = {
+													{
+														["value"] = "goblin_kezan_poolpony_floating_blue_01.m2",
+														["text"] = "goblin_kezan_poolpony_floating_blue_01.m2",
+													}, -- [1]
+													{
+														["value"] = "goblin_kezan_poolpony_floating_green_01.m2",
+														["text"] = "goblin_kezan_poolpony_floating_green_01.m2",
+													}, -- [2]
+													{
+														["value"] = "goblin_kezan_poolpony_floating_orange_01.m2",
+														["text"] = "goblin_kezan_poolpony_floating_orange_01.m2",
+													}, -- [3]
+													{
+														["value"] = "goblin_kezan_poolpony_stationary_blue_01.m2",
+														["text"] = "goblin_kezan_poolpony_stationary_blue_01.m2",
+													}, -- [4]
+												},
+											}, -- [5]
+											{
+												["value"] = "targetdummy",
+												["text"] = "targetdummy",
+												["children"] = {
+													{
+														["value"] = "goblin_kezan_target_dummy_01.m2",
+														["text"] = "goblin_kezan_target_dummy_01.m2",
+													}, -- [1]
+												},
+											}, -- [6]
+											{
+												["value"] = "tents",
+												["text"] = "tents",
+												["children"] = {
+													{
+														["value"] = "goblin_kezan_telegraphpole_01.m2",
+														["text"] = "goblin_kezan_telegraphpole_01.m2",
+													}, -- [1]
+													{
+														["value"] = "goblin_kezan_telegraphpole_stoplight_01.m2",
+														["text"] = "goblin_kezan_telegraphpole_stoplight_01.m2",
+													}, -- [2]
+												},
+											}, -- [7]
+										},
+									}, -- [19]
+									{
+										["value"] = "launchramp",
+										["text"] = "launchramp",
+										["children"] = {
+											{
+												["value"] = "goblin_horde_launchramp_02.m2",
+												["text"] = "goblin_horde_launchramp_02.m2",
+											}, -- [1]
+										},
+									}, -- [20]
+									{
+										["value"] = "lostisles",
+										["text"] = "lostisles",
+										["children"] = {
+											{
+												["value"] = "divinghelm.m2",
+												["text"] = "divinghelm.m2",
+											}, -- [1]
+											{
+												["value"] = "goblin_bamboo_tombstone_08.m2",
+												["text"] = "goblin_bamboo_tombstone_08.m2",
+											}, -- [2]
+											{
+												["value"] = "goblin_banner_01.m2",
+												["text"] = "goblin_banner_01.m2",
+											}, -- [3]
+											{
+												["value"] = "goblin_banner_02.m2",
+												["text"] = "goblin_banner_02.m2",
+											}, -- [4]
+											{
+												["value"] = "goblin_banner_hanging_01.m2",
+												["text"] = "goblin_banner_hanging_01.m2",
+											}, -- [5]
+											{
+												["value"] = "goblin_barricade_01.m2",
+												["text"] = "goblin_barricade_01.m2",
+											}, -- [6]
+											{
+												["value"] = "goblin_barricade_02.m2",
+												["text"] = "goblin_barricade_02.m2",
+											}, -- [7]
+											{
+												["value"] = "goblin_barricade_03.m2",
+												["text"] = "goblin_barricade_03.m2",
+											}, -- [8]
+											{
+												["value"] = "goblin_cage_01.m2",
+												["text"] = "goblin_cage_01.m2",
+											}, -- [9]
+											{
+												["value"] = "goblin_cage_02.m2",
+												["text"] = "goblin_cage_02.m2",
+											}, -- [10]
+											{
+												["value"] = "goblin_crate_01.m2",
+												["text"] = "goblin_crate_01.m2",
+											}, -- [11]
+											{
+												["value"] = "goblin_crate_02.m2",
+												["text"] = "goblin_crate_02.m2",
+											}, -- [12]
+											{
+												["value"] = "goblin_crate_04.m2",
+												["text"] = "goblin_crate_04.m2",
+											}, -- [13]
+											{
+												["value"] = "goblin_crate_05.m2",
+												["text"] = "goblin_crate_05.m2",
+											}, -- [14]
+											{
+												["value"] = "goblin_crate_06.m2",
+												["text"] = "goblin_crate_06.m2",
+											}, -- [15]
+											{
+												["value"] = "goblin_crate_07.m2",
+												["text"] = "goblin_crate_07.m2",
+											}, -- [16]
+											{
+												["value"] = "goblin_escapepod.m2",
+												["text"] = "goblin_escapepod.m2",
+											}, -- [17]
+											{
+												["value"] = "goblin_escapepod_fire_orange.m2",
+												["text"] = "goblin_escapepod_fire_orange.m2",
+											}, -- [18]
+											{
+												["value"] = "goblin_escapepod_floating.m2",
+												["text"] = "goblin_escapepod_floating.m2",
+											}, -- [19]
+											{
+												["value"] = "goblin_escapepod_green.m2",
+												["text"] = "goblin_escapepod_green.m2",
+											}, -- [20]
+											{
+												["value"] = "goblin_fence_brown_02.m2",
+												["text"] = "goblin_fence_brown_02.m2",
+											}, -- [21]
+											{
+												["value"] = "goblin_fence_brown_04.m2",
+												["text"] = "goblin_fence_brown_04.m2",
+											}, -- [22]
+											{
+												["value"] = "goblin_fence_brown_05.m2",
+												["text"] = "goblin_fence_brown_05.m2",
+											}, -- [23]
+											{
+												["value"] = "goblin_fence_brown_06.m2",
+												["text"] = "goblin_fence_brown_06.m2",
+											}, -- [24]
+											{
+												["value"] = "goblin_fence_brown_07.m2",
+												["text"] = "goblin_fence_brown_07.m2",
+											}, -- [25]
+											{
+												["value"] = "goblin_fence_brown_08.m2",
+												["text"] = "goblin_fence_brown_08.m2",
+											}, -- [26]
+											{
+												["value"] = "goblin_fence_brown_09.m2",
+												["text"] = "goblin_fence_brown_09.m2",
+											}, -- [27]
+											{
+												["value"] = "goblin_fence_brown_10.m2",
+												["text"] = "goblin_fence_brown_10.m2",
+											}, -- [28]
+											{
+												["value"] = "goblin_guardtower_01.m2",
+												["text"] = "goblin_guardtower_01.m2",
+											}, -- [29]
+											{
+												["value"] = "goblin_keg_brown_01.m2",
+												["text"] = "goblin_keg_brown_01.m2",
+											}, -- [30]
+											{
+												["value"] = "goblin_keg_brown_02.m2",
+												["text"] = "goblin_keg_brown_02.m2",
+											}, -- [31]
+											{
+												["value"] = "goblin_keg_brown_03.m2",
+												["text"] = "goblin_keg_brown_03.m2",
+											}, -- [32]
+											{
+												["value"] = "goblin_keg_brown_05.m2",
+												["text"] = "goblin_keg_brown_05.m2",
+											}, -- [33]
+											{
+												["value"] = "goblin_keg_green_01.m2",
+												["text"] = "goblin_keg_green_01.m2",
+											}, -- [34]
+											{
+												["value"] = "goblin_keg_green_02.m2",
+												["text"] = "goblin_keg_green_02.m2",
+											}, -- [35]
+											{
+												["value"] = "goblin_kezan_pipe_cap_03.m2",
+												["text"] = "goblin_kezan_pipe_cap_03.m2",
+											}, -- [36]
+											{
+												["value"] = "goblin_kezan_pipe_top_03.m2",
+												["text"] = "goblin_kezan_pipe_top_03.m2",
+											}, -- [37]
+											{
+												["value"] = "goblin_lamppost_01.m2",
+												["text"] = "goblin_lamppost_01.m2",
+											}, -- [38]
+											{
+												["value"] = "goblin_lamppost_02.m2",
+												["text"] = "goblin_lamppost_02.m2",
+											}, -- [39]
+											{
+												["value"] = "goblin_lamppost_03.m2",
+												["text"] = "goblin_lamppost_03.m2",
+											}, -- [40]
+											{
+												["value"] = "goblin_lamppost_04.m2",
+												["text"] = "goblin_lamppost_04.m2",
+											}, -- [41]
+											{
+												["value"] = "goblin_lostisles_minecart.m2",
+												["text"] = "goblin_lostisles_minecart.m2",
+											}, -- [42]
+											{
+												["value"] = "goblin_lostisles_minecart_broken.m2",
+												["text"] = "goblin_lostisles_minecart_broken.m2",
+											}, -- [43]
+											{
+												["value"] = "goblin_lostisles_wreckage_01.m2",
+												["text"] = "goblin_lostisles_wreckage_01.m2",
+											}, -- [44]
+											{
+												["value"] = "goblin_paper_01.m2",
+												["text"] = "goblin_paper_01.m2",
+											}, -- [45]
+											{
+												["value"] = "goblin_paper_04.m2",
+												["text"] = "goblin_paper_04.m2",
+											}, -- [46]
+											{
+												["value"] = "goblin_paper_05.m2",
+												["text"] = "goblin_paper_05.m2",
+											}, -- [47]
+											{
+												["value"] = "goblin_paper_06.m2",
+												["text"] = "goblin_paper_06.m2",
+											}, -- [48]
+											{
+												["value"] = "goblin_poolelevator.m2",
+												["text"] = "goblin_poolelevator.m2",
+											}, -- [49]
+											{
+												["value"] = "goblin_prisonwall_01.m2",
+												["text"] = "goblin_prisonwall_01.m2",
+											}, -- [50]
+											{
+												["value"] = "goblin_signpost_01.m2",
+												["text"] = "goblin_signpost_01.m2",
+											}, -- [51]
+											{
+												["value"] = "goblin_signpost_02.m2",
+												["text"] = "goblin_signpost_02.m2",
+											}, -- [52]
+											{
+												["value"] = "goblin_signpost_03.m2",
+												["text"] = "goblin_signpost_03.m2",
+											}, -- [53]
+											{
+												["value"] = "goblin_table_brown.m2",
+												["text"] = "goblin_table_brown.m2",
+											}, -- [54]
+											{
+												["value"] = "goblin_table_green.m2",
+												["text"] = "goblin_table_green.m2",
+											}, -- [55]
+											{
+												["value"] = "goblin_wagon_02.m2",
+												["text"] = "goblin_wagon_02.m2",
+											}, -- [56]
+											{
+												["value"] = "goblinbattery_01.m2",
+												["text"] = "goblinbattery_01.m2",
+											}, -- [57]
+											{
+												["value"] = "goblinbattery_01_onside_quest.m2",
+												["text"] = "goblinbattery_01_onside_quest.m2",
+											}, -- [58]
+											{
+												["value"] = "goblinbattery_02.m2",
+												["text"] = "goblinbattery_02.m2",
+											}, -- [59]
+											{
+												["value"] = "goblinbottle_01.m2",
+												["text"] = "goblinbottle_01.m2",
+											}, -- [60]
+											{
+												["value"] = "goblincup_01.m2",
+												["text"] = "goblincup_01.m2",
+											}, -- [61]
+											{
+												["value"] = "goblincup_02.m2",
+												["text"] = "goblincup_02.m2",
+											}, -- [62]
+											{
+												["value"] = "postboxgoblin.m2",
+												["text"] = "postboxgoblin.m2",
+											}, -- [63]
+											{
+												["value"] = "spool",
+												["text"] = "spool",
+												["children"] = {
+													{
+														["value"] = "goblin_spool_01.m2",
+														["text"] = "goblin_spool_01.m2",
+													}, -- [1]
+													{
+														["value"] = "goblin_spool_02.m2",
+														["text"] = "goblin_spool_02.m2",
+													}, -- [2]
+												},
+											}, -- [64]
+										},
+									}, -- [21]
+									{
+										["value"] = "minicannon",
+										["text"] = "minicannon",
+										["children"] = {
+											{
+												["value"] = "horde_goblin_minicannon01.m2",
+												["text"] = "horde_goblin_minicannon01.m2",
+											}, -- [1]
+										},
+									}, -- [22]
+									{
+										["value"] = "mortar",
+										["text"] = "mortar",
+										["children"] = {
+											{
+												["value"] = "goblin_horde_mortar_01.m2",
+												["text"] = "goblin_horde_mortar_01.m2",
+											}, -- [1]
+										},
+									}, -- [23]
+									{
+										["value"] = "oildrum",
+										["text"] = "oildrum",
+										["children"] = {
+											{
+												["value"] = "goblin_floatingoildrum_exploder01.m2",
+												["text"] = "goblin_floatingoildrum_exploder01.m2",
+											}, -- [1]
+											{
+												["value"] = "goblin_floatingoildrum_exploder02.m2",
+												["text"] = "goblin_floatingoildrum_exploder02.m2",
+											}, -- [2]
+											{
+												["value"] = "goblin_oildrum_01.m2",
+												["text"] = "goblin_oildrum_01.m2",
+											}, -- [3]
+										},
+									}, -- [24]
+									{
+										["value"] = "pinupcalendar",
+										["text"] = "pinupcalendar",
+										["children"] = {
+											{
+												["value"] = "goblin_horde_pinupcalendar_01.m2",
+												["text"] = "goblin_horde_pinupcalendar_01.m2",
+											}, -- [1]
+											{
+												["value"] = "goblin_horde_pinupcalendar_02.m2",
+												["text"] = "goblin_horde_pinupcalendar_02.m2",
+											}, -- [2]
+										},
+									}, -- [25]
+									{
+										["value"] = "plunger",
+										["text"] = "plunger",
+										["children"] = {
+											{
+												["value"] = "goblin_plunger.m2",
+												["text"] = "goblin_plunger.m2",
+											}, -- [1]
+										},
+									}, -- [26]
+									{
+										["value"] = "rugs",
+										["text"] = "rugs",
+										["children"] = {
+											{
+												["value"] = "goblin_horde_shagthrowrug_01.m2",
+												["text"] = "goblin_horde_shagthrowrug_01.m2",
+											}, -- [1]
+										},
+									}, -- [27]
+									{
+										["value"] = "steelplates",
+										["text"] = "steelplates",
+										["children"] = {
+											{
+												["value"] = "goblinsteelplate01.m2",
+												["text"] = "goblinsteelplate01.m2",
+											}, -- [1]
+											{
+												["value"] = "goblinsteelplate04.m2",
+												["text"] = "goblinsteelplate04.m2",
+											}, -- [2]
+										},
+									}, -- [28]
+									{
+										["value"] = "table",
+										["text"] = "table",
+										["children"] = {
+											{
+												["value"] = "goblin_table_01.m2",
+												["text"] = "goblin_table_01.m2",
+											}, -- [1]
+											{
+												["value"] = "goblin_table_small_01.m2",
+												["text"] = "goblin_table_small_01.m2",
+											}, -- [2]
+										},
+									}, -- [29]
+									{
+										["value"] = "towninabox",
+										["text"] = "towninabox",
+										["children"] = {
+											{
+												["value"] = "goblin_towninabox.m2",
+												["text"] = "goblin_towninabox.m2",
+											}, -- [1]
+										},
+									}, -- [30]
 								},
 							}, -- [1]
 						},
@@ -48795,6 +59547,10 @@ WeakAuras.ModelPaths = {
 												["value"] = "WroughtIronDoor02.m2",
 												["text"] = "WroughtIronDoor02.m2",
 											}, -- [14]
+											{
+												["value"] = "portcullisactive_stormwindbank.m2",
+												["text"] = "portcullisactive_stormwindbank.m2",
+											}, -- [15]
 										},
 									}, -- [1]
 									{
@@ -49625,6 +60381,14 @@ WeakAuras.ModelPaths = {
 												["value"] = "Inscription_BookOfPower_01.m2",
 												["text"] = "Inscription_BookOfPower_01.m2",
 											}, -- [42]
+											{
+												["value"] = "book_dwarf_darkiron_01.m2",
+												["text"] = "book_dwarf_darkiron_01.m2",
+											}, -- [43]
+											{
+												["value"] = "book_dwarf_darkiron_02.m2",
+												["text"] = "book_dwarf_darkiron_02.m2",
+											}, -- [44]
 										},
 									}, -- [16]
 									{
@@ -49763,6 +60527,10 @@ WeakAuras.ModelPaths = {
 												["value"] = "DeadMinesCannon01.m2",
 												["text"] = "DeadMinesCannon01.m2",
 											}, -- [3]
+											{
+												["value"] = "cannon03.m2",
+												["text"] = "cannon03.m2",
+											}, -- [4]
 										},
 									}, -- [23]
 									{
@@ -50281,6 +61049,10 @@ WeakAuras.ModelPaths = {
 												["value"] = "FirewoodPile04.m2",
 												["text"] = "FirewoodPile04.m2",
 											}, -- [3]
+											{
+												["value"] = "firewoodpile-indoor-only.m2",
+												["text"] = "firewoodpile-indoor-only.m2",
+											}, -- [4]
 										},
 									}, -- [48]
 									{
@@ -50869,6 +61641,26 @@ WeakAuras.ModelPaths = {
 												["value"] = "BloodyMeat02.m2",
 												["text"] = "BloodyMeat02.m2",
 											}, -- [2]
+											{
+												["value"] = "meat_01.m2",
+												["text"] = "meat_01.m2",
+											}, -- [3]
+											{
+												["value"] = "meat_03.m2",
+												["text"] = "meat_03.m2",
+											}, -- [4]
+											{
+												["value"] = "meat_04.m2",
+												["text"] = "meat_04.m2",
+											}, -- [5]
+											{
+												["value"] = "meat_06.m2",
+												["text"] = "meat_06.m2",
+											}, -- [6]
+											{
+												["value"] = "meat_07.m2",
+												["text"] = "meat_07.m2",
+											}, -- [7]
 										},
 									}, -- [72]
 									{
@@ -51155,6 +61947,10 @@ WeakAuras.ModelPaths = {
 												["value"] = "MissingPoster02.m2",
 												["text"] = "MissingPoster02.m2",
 											}, -- [2]
+											{
+												["value"] = "missingposter01_nocollision.m2",
+												["text"] = "missingposter01_nocollision.m2",
+											}, -- [3]
 										},
 									}, -- [89]
 									{
@@ -51595,6 +62391,10 @@ WeakAuras.ModelPaths = {
 												["value"] = "UtherStatue.m2",
 												["text"] = "UtherStatue.m2",
 											}, -- [15]
+											{
+												["value"] = "statuedanath_brokenfeet.m2",
+												["text"] = "statuedanath_brokenfeet.m2",
+											}, -- [16]
 										},
 									}, -- [107]
 									{
@@ -51699,6 +62499,58 @@ WeakAuras.ModelPaths = {
 												["value"] = "TreeFacade02.m2",
 												["text"] = "TreeFacade02.m2",
 											}, -- [7]
+											{
+												["value"] = "auctionhouse01.m2",
+												["text"] = "auctionhouse01.m2",
+											}, -- [8]
+											{
+												["value"] = "stormwind_brick_03.m2",
+												["text"] = "stormwind_brick_03.m2",
+											}, -- [9]
+											{
+												["value"] = "stormwind_brick_04.m2",
+												["text"] = "stormwind_brick_04.m2",
+											}, -- [10]
+											{
+												["value"] = "stormwind_enchantingshop01.m2",
+												["text"] = "stormwind_enchantingshop01.m2",
+											}, -- [11]
+											{
+												["value"] = "stormwind_gravestone_03.m2",
+												["text"] = "stormwind_gravestone_03.m2",
+											}, -- [12]
+											{
+												["value"] = "stormwind_gravestone_07.m2",
+												["text"] = "stormwind_gravestone_07.m2",
+											}, -- [13]
+											{
+												["value"] = "stormwind_gravestone_09.m2",
+												["text"] = "stormwind_gravestone_09.m2",
+											}, -- [14]
+											{
+												["value"] = "stormwind_gravestone_10.m2",
+												["text"] = "stormwind_gravestone_10.m2",
+											}, -- [15]
+											{
+												["value"] = "stormwind_gravestone_14_cap.m2",
+												["text"] = "stormwind_gravestone_14_cap.m2",
+											}, -- [16]
+											{
+												["value"] = "stormwind_inscriptionshop01.m2",
+												["text"] = "stormwind_inscriptionshop01.m2",
+											}, -- [17]
+											{
+												["value"] = "stormwind_jewelcraftingshop01.m2",
+												["text"] = "stormwind_jewelcraftingshop01.m2",
+											}, -- [18]
+											{
+												["value"] = "stormwind_miningshop01.m2",
+												["text"] = "stormwind_miningshop01.m2",
+											}, -- [19]
+											{
+												["value"] = "stormwind_trellis_02.m2",
+												["text"] = "stormwind_trellis_02.m2",
+											}, -- [20]
 										},
 									}, -- [113]
 									{
@@ -52093,6 +62945,52 @@ WeakAuras.ModelPaths = {
 											}, -- [6]
 										},
 									}, -- [134]
+									{
+										["value"] = "hauler",
+										["text"] = "hauler",
+										["children"] = {
+											{
+												["value"] = "hauler_platform.m2",
+												["text"] = "hauler_platform.m2",
+											}, -- [1]
+											{
+												["value"] = "hauler_railing.m2",
+												["text"] = "hauler_railing.m2",
+											}, -- [2]
+											{
+												["value"] = "hauler_railing_nocollision.m2",
+												["text"] = "hauler_railing_nocollision.m2",
+											}, -- [3]
+										},
+									}, -- [135]
+									{
+										["value"] = "humanturnip",
+										["text"] = "humanturnip",
+										["children"] = {
+											{
+												["value"] = "humanturnip01.m2",
+												["text"] = "humanturnip01.m2",
+											}, -- [1]
+											{
+												["value"] = "humanturnip02.m2",
+												["text"] = "humanturnip02.m2",
+											}, -- [2]
+											{
+												["value"] = "humanturnip03.m2",
+												["text"] = "humanturnip03.m2",
+											}, -- [3]
+										},
+									}, -- [136]
+									{
+										["value"] = "stretchhuman",
+										["text"] = "stretchhuman",
+										["children"] = {
+											{
+												["value"] = "stretchhuman.m2",
+												["text"] = "stretchhuman.m2",
+											}, -- [1]
+										},
+									}, -- [137]
 								},
 							}, -- [2]
 							{
@@ -52521,6 +63419,10 @@ WeakAuras.ModelPaths = {
 												["value"] = "NightElfGlaiveThrowerBlade_Doodad01.m2",
 												["text"] = "NightElfGlaiveThrowerBlade_Doodad01.m2",
 											}, -- [2]
+											{
+												["value"] = "nightelfglaivethrowdestroyed.m2",
+												["text"] = "nightelfglaivethrowdestroyed.m2",
+											}, -- [3]
 										},
 									}, -- [14]
 									{
@@ -52657,6 +63559,10 @@ WeakAuras.ModelPaths = {
 												["value"] = "ElvenPottery04.m2",
 												["text"] = "ElvenPottery04.m2",
 											}, -- [4]
+											{
+												["value"] = "elvenpottery01_nocol.m2",
+												["text"] = "elvenpottery01_nocol.m2",
+											}, -- [5]
 										},
 									}, -- [20]
 									{
@@ -52785,6 +63691,10 @@ WeakAuras.ModelPaths = {
 												["value"] = "NightElfRuins07.m2",
 												["text"] = "NightElfRuins07.m2",
 											}, -- [26]
+											{
+												["value"] = "azrelfruin_uw09.m2",
+												["text"] = "azrelfruin_uw09.m2",
+											}, -- [27]
 										},
 									}, -- [22]
 									{
@@ -53931,6 +64841,10 @@ WeakAuras.ModelPaths = {
 												["value"] = "JarOrc06.m2",
 												["text"] = "JarOrc06.m2",
 											}, -- [6]
+											{
+												["value"] = "jarorc01_nocol.m2",
+												["text"] = "jarorc01_nocol.m2",
+											}, -- [7]
 										},
 									}, -- [19]
 									{
@@ -54399,6 +65313,98 @@ WeakAuras.ModelPaths = {
 												["value"] = "OrcSign_Wyvern.m2",
 												["text"] = "OrcSign_Wyvern.m2",
 											}, -- [43]
+											{
+												["value"] = "orc_streetsign_01.m2",
+												["text"] = "orc_streetsign_01.m2",
+											}, -- [44]
+											{
+												["value"] = "orc_streetsign_02.m2",
+												["text"] = "orc_streetsign_02.m2",
+											}, -- [45]
+											{
+												["value"] = "orcsign_alchemist_new_01.m2",
+												["text"] = "orcsign_alchemist_new_01.m2",
+											}, -- [46]
+											{
+												["value"] = "orcsign_bags_new_01.m2",
+												["text"] = "orcsign_bags_new_01.m2",
+											}, -- [47]
+											{
+												["value"] = "orcsign_blacksmith_new_01.m2",
+												["text"] = "orcsign_blacksmith_new_01.m2",
+											}, -- [48]
+											{
+												["value"] = "orcsign_bows_new_01.m2",
+												["text"] = "orcsign_bows_new_01.m2",
+											}, -- [49]
+											{
+												["value"] = "orcsign_cooking_new_01.m2",
+												["text"] = "orcsign_cooking_new_01.m2",
+											}, -- [50]
+											{
+												["value"] = "orcsign_daggers_new_01.m2",
+												["text"] = "orcsign_daggers_new_01.m2",
+											}, -- [51]
+											{
+												["value"] = "orcsign_enchanting_new_01.m2",
+												["text"] = "orcsign_enchanting_new_01.m2",
+											}, -- [52]
+											{
+												["value"] = "orcsign_engineering_new_01.m2",
+												["text"] = "orcsign_engineering_new_01.m2",
+											}, -- [53]
+											{
+												["value"] = "orcsign_fishing_new_01.m2",
+												["text"] = "orcsign_fishing_new_01.m2",
+											}, -- [54]
+											{
+												["value"] = "orcsign_herbalist_new_01.m2",
+												["text"] = "orcsign_herbalist_new_01.m2",
+											}, -- [55]
+											{
+												["value"] = "orcsign_inscribing_new_01.m2",
+												["text"] = "orcsign_inscribing_new_01.m2",
+											}, -- [56]
+											{
+												["value"] = "orcsign_leatherarmor_new_01.m2",
+												["text"] = "orcsign_leatherarmor_new_01.m2",
+											}, -- [57]
+											{
+												["value"] = "orcsign_magicshop_new_01.m2",
+												["text"] = "orcsign_magicshop_new_01.m2",
+											}, -- [58]
+											{
+												["value"] = "orcsign_meat_new_01.m2",
+												["text"] = "orcsign_meat_new_01.m2",
+											}, -- [59]
+											{
+												["value"] = "orcsign_mining_new_01.m2",
+												["text"] = "orcsign_mining_new_01.m2",
+											}, -- [60]
+											{
+												["value"] = "orcsign_misc_new_01.m2",
+												["text"] = "orcsign_misc_new_01.m2",
+											}, -- [61]
+											{
+												["value"] = "orcsign_poisons_new_01.m2",
+												["text"] = "orcsign_poisons_new_01.m2",
+											}, -- [62]
+											{
+												["value"] = "orcsign_staves_new_01.m2",
+												["text"] = "orcsign_staves_new_01.m2",
+											}, -- [63]
+											{
+												["value"] = "orcsign_tabards_new_01.m2",
+												["text"] = "orcsign_tabards_new_01.m2",
+											}, -- [64]
+											{
+												["value"] = "orcsign_tailor_new_01.m2",
+												["text"] = "orcsign_tailor_new_01.m2",
+											}, -- [65]
+											{
+												["value"] = "orcsign_winery_new_01.m2",
+												["text"] = "orcsign_winery_new_01.m2",
+											}, -- [66]
 										},
 									}, -- [39]
 									{
@@ -54609,6 +65615,10 @@ WeakAuras.ModelPaths = {
 												["value"] = "orctent02.m2",
 												["text"] = "orctent02.m2",
 											}, -- [4]
+											{
+												["value"] = "orctent03.m2",
+												["text"] = "orctent03.m2",
+											}, -- [5]
 										},
 									}, -- [47]
 									{
@@ -54679,6 +65689,10 @@ WeakAuras.ModelPaths = {
 												["value"] = "VoodooDrum03.m2",
 												["text"] = "VoodooDrum03.m2",
 											}, -- [9]
+											{
+												["value"] = "skullcandle01_nocollide.m2",
+												["text"] = "skullcandle01_nocollide.m2",
+											}, -- [10]
 										},
 									}, -- [50]
 									{
@@ -54819,6 +65833,48 @@ WeakAuras.ModelPaths = {
 											}, -- [2]
 										},
 									}, -- [55]
+									{
+										["value"] = "barricade",
+										["text"] = "barricade",
+										["children"] = {
+											{
+												["value"] = "orc_barricade_01.m2",
+												["text"] = "orc_barricade_01.m2",
+											}, -- [1]
+										},
+									}, -- [56]
+									{
+										["value"] = "cannons",
+										["text"] = "cannons",
+										["children"] = {
+											{
+												["value"] = "orc_cannon_01.m2",
+												["text"] = "orc_cannon_01.m2",
+											}, -- [1]
+										},
+									}, -- [57]
+									{
+										["value"] = "impaledorcs",
+										["text"] = "impaledorcs",
+										["children"] = {
+											{
+												["value"] = "orcmaleimpaled01.m2",
+												["text"] = "orcmaleimpaled01.m2",
+											}, -- [1]
+											{
+												["value"] = "orcmaleimpaled02.m2",
+												["text"] = "orcmaleimpaled02.m2",
+											}, -- [2]
+											{
+												["value"] = "orcmaleimpaled03.m2",
+												["text"] = "orcmaleimpaled03.m2",
+											}, -- [3]
+											{
+												["value"] = "orcmaleimpaled04.m2",
+												["text"] = "orcmaleimpaled04.m2",
+											}, -- [4]
+										},
+									}, -- [58]
 								},
 							}, -- [1]
 						},
@@ -55331,6 +66387,10 @@ WeakAuras.ModelPaths = {
 										["value"] = "Beerfest_MoleMachine_anim_set2.m2",
 										["text"] = "Beerfest_MoleMachine_anim_set2.m2",
 									}, -- [2]
+									{
+										["value"] = "beerfest_molemachine_anim_set3.m2",
+										["text"] = "beerfest_molemachine_anim_set3.m2",
+									}, -- [3]
 								},
 							}, -- [7]
 							{
@@ -55621,6 +66681,22 @@ WeakAuras.ModelPaths = {
 										["value"] = "VrykulMaleDeathSkeleton.m2",
 										["text"] = "VrykulMaleDeathSkeleton.m2",
 									}, -- [21]
+									{
+										["value"] = "nagafemaledeathskeleton.m2",
+										["text"] = "nagafemaledeathskeleton.m2",
+									}, -- [22]
+									{
+										["value"] = "nagamaledeathskeleton.m2",
+										["text"] = "nagamaledeathskeleton.m2",
+									}, -- [23]
+									{
+										["value"] = "pandarenmaledeathskeleton.m2",
+										["text"] = "pandarenmaledeathskeleton.m2",
+									}, -- [24]
+									{
+										["value"] = "worgenfemaledeathskeleton.m2",
+										["text"] = "worgenfemaledeathskeleton.m2",
+									}, -- [25]
 								},
 							}, -- [16]
 							{
@@ -55877,6 +66953,10 @@ WeakAuras.ModelPaths = {
 										["value"] = "FruitBowl_Mixed.m2",
 										["text"] = "FruitBowl_Mixed.m2",
 									}, -- [12]
+									{
+										["value"] = "fruit_apple_02.m2",
+										["text"] = "fruit_apple_02.m2",
+									}, -- [13]
 								},
 							}, -- [28]
 							{
@@ -55927,6 +67007,10 @@ WeakAuras.ModelPaths = {
 												["value"] = "TitanVase02.m2",
 												["text"] = "TitanVase02.m2",
 											}, -- [10]
+											{
+												["value"] = "titanvase02_nocol.m2",
+												["text"] = "titanvase02_nocol.m2",
+											}, -- [11]
 										},
 									}, -- [1]
 									{
@@ -55967,6 +67051,10 @@ WeakAuras.ModelPaths = {
 										["value"] = "GrayStone02.m2",
 										["text"] = "GrayStone02.m2",
 									}, -- [2]
+									{
+										["value"] = "graystone01_nocollision.m2",
+										["text"] = "graystone01_nocollision.m2",
+									}, -- [3]
 								},
 							}, -- [31]
 							{
@@ -56031,6 +67119,10 @@ WeakAuras.ModelPaths = {
 										["value"] = "HangingSkullLight02.m2",
 										["text"] = "HangingSkullLight02.m2",
 									}, -- [4]
+									{
+										["value"] = "burningwickerman01_standing.m2",
+										["text"] = "burningwickerman01_standing.m2",
+									}, -- [5]
 								},
 							}, -- [33]
 							{
@@ -56139,6 +67231,14 @@ WeakAuras.ModelPaths = {
 										["value"] = "Torch_out.m2",
 										["text"] = "Torch_out.m2",
 									}, -- [22]
+									{
+										["value"] = "candleblack01_nocol.m2",
+										["text"] = "candleblack01_nocol.m2",
+									}, -- [23]
+									{
+										["value"] = "generaltorch01_extinguished.m2",
+										["text"] = "generaltorch01_extinguished.m2",
+									}, -- [24]
 								},
 							}, -- [35]
 							{
@@ -57209,6 +68309,10 @@ WeakAuras.ModelPaths = {
 										["value"] = "GoldPilesmall01.m2",
 										["text"] = "GoldPilesmall01.m2",
 									}, -- [3]
+									{
+										["value"] = "goldpilesmall01_nocollide.m2",
+										["text"] = "goldpilesmall01_nocollide.m2",
+									}, -- [4]
 								},
 							}, -- [54]
 							{
@@ -57613,6 +68717,10 @@ WeakAuras.ModelPaths = {
 										["value"] = "WoodClub01.m2",
 										["text"] = "WoodClub01.m2",
 									}, -- [48]
+									{
+										["value"] = "naga_trident02.m2",
+										["text"] = "naga_trident02.m2",
+									}, -- [49]
 								},
 							}, -- [61]
 							{
@@ -57653,6 +68761,24 @@ WeakAuras.ModelPaths = {
 									}, -- [2]
 								},
 							}, -- [64]
+							{
+								["value"] = "coal",
+								["text"] = "coal",
+								["children"] = {
+									{
+										["value"] = "coalpilelarge_01.m2",
+										["text"] = "coalpilelarge_01.m2",
+									}, -- [1]
+									{
+										["value"] = "coalpilemedium_01.m2",
+										["text"] = "coalpilemedium_01.m2",
+									}, -- [2]
+									{
+										["value"] = "coalpilesmall_01.m2",
+										["text"] = "coalpilesmall_01.m2",
+									}, -- [3]
+								},
+							}, -- [65]
 						},
 					}, -- [24]
 					{
@@ -57785,6 +68911,22 @@ WeakAuras.ModelPaths = {
 										["value"] = "BattlefieldBannerNeutralPost.m2",
 										["text"] = "BattlefieldBannerNeutralPost.m2",
 									}, -- [25]
+									{
+										["value"] = "battlefieldbanneralliance_01.m2",
+										["text"] = "battlefieldbanneralliance_01.m2",
+									}, -- [26]
+									{
+										["value"] = "battlefieldbanneralliance_02.m2",
+										["text"] = "battlefieldbanneralliance_02.m2",
+									}, -- [27]
+									{
+										["value"] = "battlefieldbannerhorde_01.m2",
+										["text"] = "battlefieldbannerhorde_01.m2",
+									}, -- [28]
+									{
+										["value"] = "battlefieldbannerhorde_02.m2",
+										["text"] = "battlefieldbannerhorde_02.m2",
+									}, -- [29]
 								},
 							}, -- [1]
 							{
@@ -57959,6 +69101,10 @@ WeakAuras.ModelPaths = {
 										["value"] = "PVP_Rune_Speed_Icon.m2",
 										["text"] = "PVP_Rune_Speed_Icon.m2",
 									}, -- [5]
+									{
+										["value"] = "pvp_rune_guardian.m2",
+										["text"] = "pvp_rune_guardian.m2",
+									}, -- [6]
 								},
 							}, -- [8]
 							{
@@ -59093,6 +70239,10 @@ WeakAuras.ModelPaths = {
 												["value"] = "TaurenTotem09.m2",
 												["text"] = "TaurenTotem09.m2",
 											}, -- [15]
+											{
+												["value"] = "taurentotem09_nocol.m2",
+												["text"] = "taurentotem09_nocol.m2",
+											}, -- [16]
 										},
 									}, -- [43]
 									{
@@ -59221,6 +70371,10 @@ WeakAuras.ModelPaths = {
 												["value"] = "TaurenWindbreak04.m2",
 												["text"] = "TaurenWindbreak04.m2",
 											}, -- [4]
+											{
+												["value"] = "taurenwindbreak05.m2",
+												["text"] = "taurenwindbreak05.m2",
+											}, -- [5]
 										},
 									}, -- [47]
 									{
@@ -59241,6 +70395,16 @@ WeakAuras.ModelPaths = {
 											}, -- [3]
 										},
 									}, -- [48]
+									{
+										["value"] = "artifacts",
+										["text"] = "artifacts",
+										["children"] = {
+											{
+												["value"] = "tauren_artifact_01.m2",
+												["text"] = "tauren_artifact_01.m2",
+											}, -- [1]
+										},
+									}, -- [49]
 								},
 							}, -- [1]
 						},
@@ -59329,6 +70493,10 @@ WeakAuras.ModelPaths = {
 												["value"] = "TrollTablet.m2",
 												["text"] = "TrollTablet.m2",
 											}, -- [1]
+											{
+												["value"] = "trolltablet_nocol.m2",
+												["text"] = "trolltablet_nocol.m2",
+											}, -- [2]
 										},
 									}, -- [7]
 									{
@@ -59341,6 +70509,20 @@ WeakAuras.ModelPaths = {
 											}, -- [1]
 										},
 									}, -- [8]
+									{
+										["value"] = "canoe",
+										["text"] = "canoe",
+										["children"] = {
+											{
+												["value"] = "troll_canoe_01.m2",
+												["text"] = "troll_canoe_01.m2",
+											}, -- [1]
+											{
+												["value"] = "troll_canoe_02.m2",
+												["text"] = "troll_canoe_02.m2",
+											}, -- [2]
+										},
+									}, -- [9]
 								},
 							}, -- [1]
 						},
@@ -60163,6 +71345,26 @@ WeakAuras.ModelPaths = {
 							}, -- [15]
 						},
 					}, -- [33]
+					{
+						["value"] = "engineering",
+						["text"] = "engineering",
+						["children"] = {
+							{
+								["value"] = "engineering_cookbot.m2",
+								["text"] = "engineering_cookbot.m2",
+							}, -- [1]
+						},
+					}, -- [34]
+					{
+						["value"] = "hearthstone",
+						["text"] = "hearthstone",
+						["children"] = {
+							{
+								["value"] = "hearthstone_gameboard.m2",
+								["text"] = "hearthstone_gameboard.m2",
+							}, -- [1]
+						},
+					}, -- [35]
 				},
 			}, -- [12]
 			{
@@ -61005,6 +72207,26 @@ WeakAuras.ModelPaths = {
 						["value"] = "UD_FoamSword_01.m2",
 						["text"] = "UD_FoamSword_01.m2",
 					}, -- [209]
+					{
+						["value"] = "g_bomb_03.m2",
+						["text"] = "g_bomb_03.m2",
+					}, -- [210]
+					{
+						["value"] = "g_cage_arcane.m2",
+						["text"] = "g_cage_arcane.m2",
+					}, -- [211]
+					{
+						["value"] = "g_fireworklauncher02_nocollision.m2",
+						["text"] = "g_fireworklauncher02_nocollision.m2",
+					}, -- [212]
+					{
+						["value"] = "g_jewelblue_centered.m2",
+						["text"] = "g_jewelblue_centered.m2",
+					}, -- [213]
+					{
+						["value"] = "g_mortar_nofx.m2",
+						["text"] = "g_mortar_nofx.m2",
+					}, -- [214]
 				},
 			}, -- [13]
 			{
@@ -61155,6 +72377,10 @@ WeakAuras.ModelPaths = {
 												["value"] = "AshenvaleTree05.m2",
 												["text"] = "AshenvaleTree05.m2",
 											}, -- [7]
+											{
+												["value"] = "ashenvale_burnttree_03.m2",
+												["text"] = "ashenvale_burnttree_03.m2",
+											}, -- [8]
 										},
 									}, -- [5]
 									{
@@ -61547,6 +72773,10 @@ WeakAuras.ModelPaths = {
 												["value"] = "AZR_Tree07.m2",
 												["text"] = "AZR_Tree07.m2",
 											}, -- [7]
+											{
+												["value"] = "azsharafallingtree01.m2",
+												["text"] = "azsharafallingtree01.m2",
+											}, -- [8]
 										},
 									}, -- [13]
 								},
@@ -61829,6 +73059,26 @@ WeakAuras.ModelPaths = {
 											}, -- [1]
 										},
 									}, -- [10]
+									{
+										["value"] = "druidroot",
+										["text"] = "druidroot",
+										["children"] = {
+											{
+												["value"] = "barrens_druidroot_01.m2",
+												["text"] = "barrens_druidroot_01.m2",
+											}, -- [1]
+										},
+									}, -- [11]
+									{
+										["value"] = "fx",
+										["text"] = "fx",
+										["children"] = {
+											{
+												["value"] = "barrens_regrow_fx.m2",
+												["text"] = "barrens_regrow_fx.m2",
+											}, -- [1]
+										},
+									}, -- [12]
 								},
 							}, -- [1]
 						},
@@ -62039,6 +73289,16 @@ WeakAuras.ModelPaths = {
 									}, -- [2]
 								},
 							}, -- [1]
+							{
+								["value"] = "nightelf",
+								["text"] = "nightelf",
+								["children"] = {
+									{
+										["value"] = "nightelfmoonwell_nowater.m2",
+										["text"] = "nightelfmoonwell_nowater.m2",
+									}, -- [1]
+								},
+							}, -- [2]
 						},
 					}, -- [5]
 					{
@@ -63063,6 +74323,14 @@ WeakAuras.ModelPaths = {
 												["value"] = "BlackDragonEgg03.m2",
 												["text"] = "BlackDragonEgg03.m2",
 											}, -- [3]
+											{
+												["value"] = "blackdragonegg_large_01.m2",
+												["text"] = "blackdragonegg_large_01.m2",
+											}, -- [4]
+											{
+												["value"] = "blackdragonegg_large_02.m2",
+												["text"] = "blackdragonegg_large_02.m2",
+											}, -- [5]
 										},
 									}, -- [2]
 									{
@@ -63431,6 +74699,16 @@ WeakAuras.ModelPaths = {
 									}, -- [4]
 								},
 							}, -- [1]
+							{
+								["value"] = "theramore",
+								["text"] = "theramore",
+								["children"] = {
+									{
+										["value"] = "gate_theramore01.m2",
+										["text"] = "gate_theramore01.m2",
+									}, -- [1]
+								},
+							}, -- [2]
 						},
 					}, -- [11]
 					{
@@ -63791,6 +75069,16 @@ WeakAuras.ModelPaths = {
 											}, -- [13]
 										},
 									}, -- [3]
+									{
+										["value"] = "crystals",
+										["text"] = "crystals",
+										["children"] = {
+											{
+												["value"] = "feralas_stonegiantcrystal01.m2",
+												["text"] = "feralas_stonegiantcrystal01.m2",
+											}, -- [1]
+										},
+									}, -- [4]
 								},
 							}, -- [1]
 						},
@@ -63935,10 +75223,104 @@ WeakAuras.ModelPaths = {
 												["value"] = "HyjalTree05.m2",
 												["text"] = "HyjalTree05.m2",
 											}, -- [6]
+											{
+												["value"] = "hyjal_treesapling01.m2",
+												["text"] = "hyjal_treesapling01.m2",
+											}, -- [7]
+											{
+												["value"] = "hyjal_treesapling02.m2",
+												["text"] = "hyjal_treesapling02.m2",
+											}, -- [8]
+											{
+												["value"] = "hyjallogburning01.m2",
+												["text"] = "hyjallogburning01.m2",
+											}, -- [9]
+											{
+												["value"] = "hyjaltreeburning02.m2",
+												["text"] = "hyjaltreeburning02.m2",
+											}, -- [10]
+											{
+												["value"] = "hyjaltreeburning03.m2",
+												["text"] = "hyjaltreeburning03.m2",
+											}, -- [11]
+											{
+												["value"] = "hyjaltreeburnt01.m2",
+												["text"] = "hyjaltreeburnt01.m2",
+											}, -- [12]
+											{
+												["value"] = "hyjaltreeburnt02.m2",
+												["text"] = "hyjaltreeburnt02.m2",
+											}, -- [13]
+											{
+												["value"] = "hyjaltreenew05.m2",
+												["text"] = "hyjaltreenew05.m2",
+											}, -- [14]
 										},
 									}, -- [3]
+									{
+										["value"] = "bushes",
+										["text"] = "bushes",
+										["children"] = {
+											{
+												["value"] = "hyjalbush01.m2",
+												["text"] = "hyjalbush01.m2",
+											}, -- [1]
+											{
+												["value"] = "hyjalbushburning01.m2",
+												["text"] = "hyjalbushburning01.m2",
+											}, -- [2]
+										},
+									}, -- [4]
+									{
+										["value"] = "flowers",
+										["text"] = "flowers",
+										["children"] = {
+											{
+												["value"] = "hyjal_flower_05.m2",
+												["text"] = "hyjal_flower_05.m2",
+											}, -- [1]
+										},
+									}, -- [5]
+									{
+										["value"] = "lilypads",
+										["text"] = "lilypads",
+										["children"] = {
+											{
+												["value"] = "hyjal_lilypads02.m2",
+												["text"] = "hyjal_lilypads02.m2",
+											}, -- [1]
+										},
+									}, -- [6]
 								},
 							}, -- [2]
+							{
+								["value"] = "boulders",
+								["text"] = "boulders",
+								["children"] = {
+									{
+										["value"] = "hyjal_bouldera01.m2",
+										["text"] = "hyjal_bouldera01.m2",
+									}, -- [1]
+								},
+							}, -- [3]
+							{
+								["value"] = "lavaeffects",
+								["text"] = "lavaeffects",
+								["children"] = {
+									{
+										["value"] = "hyjal_hugesmoke01.m2",
+										["text"] = "hyjal_hugesmoke01.m2",
+									}, -- [1]
+									{
+										["value"] = "hyjal_hugesmoke02.m2",
+										["text"] = "hyjal_hugesmoke02.m2",
+									}, -- [2]
+									{
+										["value"] = "hyjal_lavasmoke01.m2",
+										["text"] = "hyjal_lavasmoke01.m2",
+									}, -- [3]
+								},
+							}, -- [4]
 						},
 					}, -- [15]
 					{
@@ -63957,6 +75339,14 @@ WeakAuras.ModelPaths = {
 												["value"] = "FelPineCone.m2",
 												["text"] = "FelPineCone.m2",
 											}, -- [1]
+											{
+												["value"] = "felpinecone_nosmoke.m2",
+												["text"] = "felpinecone_nosmoke.m2",
+											}, -- [2]
+											{
+												["value"] = "felpinecone_psmoke.m2",
+												["text"] = "felpinecone_psmoke.m2",
+											}, -- [3]
 										},
 									}, -- [1]
 									{
@@ -65189,6 +76579,156 @@ WeakAuras.ModelPaths = {
 											}, -- [1]
 										},
 									}, -- [11]
+									{
+										["value"] = "blackiron",
+										["text"] = "blackiron",
+										["children"] = {
+											{
+												["value"] = "blackironorc_catapult_01.m2",
+												["text"] = "blackironorc_catapult_01.m2",
+											}, -- [1]
+											{
+												["value"] = "blackironorc_wagon_02.m2",
+												["text"] = "blackironorc_wagon_02.m2",
+											}, -- [2]
+										},
+									}, -- [12]
+									{
+										["value"] = "elevator",
+										["text"] = "elevator",
+										["children"] = {
+											{
+												["value"] = "orgrimmar_elevator_02.m2",
+												["text"] = "orgrimmar_elevator_02.m2",
+											}, -- [1]
+											{
+												["value"] = "orgrimmar_raid_elevator.m2",
+												["text"] = "orgrimmar_raid_elevator.m2",
+											}, -- [2]
+										},
+									}, -- [13]
+									{
+										["value"] = "giantmetalsmelter",
+										["text"] = "giantmetalsmelter",
+										["children"] = {
+											{
+												["value"] = "orc_giantmetalsmelter_01.m2",
+												["text"] = "orc_giantmetalsmelter_01.m2",
+											}, -- [1]
+										},
+									}, -- [14]
+									{
+										["value"] = "orc_sconce_01.m2",
+										["text"] = "orc_sconce_01.m2",
+									}, -- [15]
+									{
+										["value"] = "signs",
+										["text"] = "signs",
+										["children"] = {
+											{
+												["value"] = "orcsign_armory_new_01.m2",
+												["text"] = "orcsign_armory_new_01.m2",
+											}, -- [1]
+											{
+												["value"] = "orcsign_auctionhouse_new_01.m2",
+												["text"] = "orcsign_auctionhouse_new_01.m2",
+											}, -- [2]
+											{
+												["value"] = "orcsign_bank_new_01.m2",
+												["text"] = "orcsign_bank_new_01.m2",
+											}, -- [3]
+											{
+												["value"] = "orcsign_general_new_01.m2",
+												["text"] = "orcsign_general_new_01.m2",
+											}, -- [4]
+											{
+												["value"] = "orcsign_tavern_new_01.m2",
+												["text"] = "orcsign_tavern_new_01.m2",
+											}, -- [5]
+											{
+												["value"] = "orcsign_weapons_new_01.m2",
+												["text"] = "orcsign_weapons_new_01.m2",
+											}, -- [6]
+										},
+									}, -- [16]
+									{
+										["value"] = "throne",
+										["text"] = "throne",
+										["children"] = {
+											{
+												["value"] = "orc_grommashthrone_01.m2",
+												["text"] = "orc_grommashthrone_01.m2",
+											}, -- [1]
+										},
+									}, -- [17]
+									{
+										["value"] = "winterorc",
+										["text"] = "winterorc",
+										["children"] = {
+											{
+												["value"] = "brazier",
+												["text"] = "brazier",
+												["children"] = {
+													{
+														["value"] = "winterorc_medium_brazier_01.m2",
+														["text"] = "winterorc_medium_brazier_01.m2",
+													}, -- [1]
+													{
+														["value"] = "winterorc_small_brazier_01.m2",
+														["text"] = "winterorc_small_brazier_01.m2",
+													}, -- [2]
+												},
+											}, -- [1]
+											{
+												["value"] = "chair",
+												["text"] = "chair",
+												["children"] = {
+													{
+														["value"] = "winterorc_chair_01.m2",
+														["text"] = "winterorc_chair_01.m2",
+													}, -- [1]
+													{
+														["value"] = "winterorc_chair_02.m2",
+														["text"] = "winterorc_chair_02.m2",
+													}, -- [2]
+												},
+											}, -- [2]
+											{
+												["value"] = "curb",
+												["text"] = "curb",
+												["children"] = {
+													{
+														["value"] = "winterorc_metalcurb_06.m2",
+														["text"] = "winterorc_metalcurb_06.m2",
+													}, -- [1]
+												},
+											}, -- [3]
+											{
+												["value"] = "table",
+												["text"] = "table",
+												["children"] = {
+													{
+														["value"] = "winterorc_table_01.m2",
+														["text"] = "winterorc_table_01.m2",
+													}, -- [1]
+												},
+											}, -- [4]
+											{
+												["value"] = "weaponrack",
+												["text"] = "weaponrack",
+												["children"] = {
+													{
+														["value"] = "winterorc_weaponrack_01.m2",
+														["text"] = "winterorc_weaponrack_01.m2",
+													}, -- [1]
+													{
+														["value"] = "winterorc_weaponrack_02.m2",
+														["text"] = "winterorc_weaponrack_02.m2",
+													}, -- [2]
+												},
+											}, -- [5]
+										},
+									}, -- [18]
 								},
 							}, -- [2]
 						},
@@ -66619,6 +78159,14 @@ WeakAuras.ModelPaths = {
 												["value"] = "RacingFlag01.m2",
 												["text"] = "RacingFlag01.m2",
 											}, -- [1]
+											{
+												["value"] = "racingflag01_animated_01.m2",
+												["text"] = "racingflag01_animated_01.m2",
+											}, -- [2]
+											{
+												["value"] = "racingflag01_animated_02.m2",
+												["text"] = "racingflag01_animated_02.m2",
+											}, -- [3]
 										},
 									}, -- [4]
 									{
@@ -66731,6 +78279,16 @@ WeakAuras.ModelPaths = {
 											}, -- [2]
 										},
 									}, -- [7]
+									{
+										["value"] = "buoy",
+										["text"] = "buoy",
+										["children"] = {
+											{
+												["value"] = "thousandneedles_buoy.m2",
+												["text"] = "thousandneedles_buoy.m2",
+											}, -- [1]
+										},
+									}, -- [8]
 								},
 							}, -- [1]
 						},
@@ -66933,6 +78491,10 @@ WeakAuras.ModelPaths = {
 												["value"] = "TRexFootprint.m2",
 												["text"] = "TRexFootprint.m2",
 											}, -- [1]
+											{
+												["value"] = "trexfootprint_flipped.m2",
+												["text"] = "trexfootprint_flipped.m2",
+											}, -- [2]
 										},
 									}, -- [7]
 									{
@@ -66945,6 +78507,16 @@ WeakAuras.ModelPaths = {
 											}, -- [1]
 										},
 									}, -- [8]
+									{
+										["value"] = "coconuts",
+										["text"] = "coconuts",
+										["children"] = {
+											{
+												["value"] = "ungoro_coconut01.m2",
+												["text"] = "ungoro_coconut01.m2",
+											}, -- [1]
+										},
+									}, -- [9]
 								},
 							}, -- [1]
 						},
@@ -68421,6 +79993,10 @@ WeakAuras.ModelPaths = {
 												["value"] = "LavaSteam.m2",
 												["text"] = "LavaSteam.m2",
 											}, -- [7]
+											{
+												["value"] = "lavasteam_low.m2",
+												["text"] = "lavasteam_low.m2",
+											}, -- [8]
 										},
 									}, -- [11]
 									{
@@ -68535,6 +80111,10 @@ WeakAuras.ModelPaths = {
 												["value"] = "IronforgeStatue_01.m2",
 												["text"] = "IronforgeStatue_01.m2",
 											}, -- [1]
+											{
+												["value"] = "magnibronzebeard_diamond.m2",
+												["text"] = "magnibronzebeard_diamond.m2",
+											}, -- [2]
 										},
 									}, -- [18]
 									{
@@ -74113,6 +85693,30 @@ WeakAuras.ModelPaths = {
 								["value"] = "zmSpo05.m2",
 								["text"] = "zmSpo05.m2",
 							}, -- [597]
+							{
+								["value"] = "kzcan01.m2",
+								["text"] = "kzcan01.m2",
+							}, -- [598]
+							{
+								["value"] = "kzcan02.m2",
+								["text"] = "kzcan02.m2",
+							}, -- [599]
+							{
+								["value"] = "tu_flo03.m2",
+								["text"] = "tu_flo03.m2",
+							}, -- [600]
+							{
+								["value"] = "v4wflw01.m2",
+								["text"] = "v4wflw01.m2",
+							}, -- [601]
+							{
+								["value"] = "vjweed05.m2",
+								["text"] = "vjweed05.m2",
+							}, -- [602]
+							{
+								["value"] = "vjweed07.m2",
+								["text"] = "vjweed07.m2",
+							}, -- [603]
 						},
 					}, -- [1]
 					{
@@ -74179,6 +85783,10 @@ WeakAuras.ModelPaths = {
 												["value"] = "UtherShrineLightBeam.m2",
 												["text"] = "UtherShrineLightBeam.m2",
 											}, -- [13]
+											{
+												["value"] = "lightray_dusty_01_toggleable.m2",
+												["text"] = "lightray_dusty_01_toggleable.m2",
+											}, -- [14]
 										},
 									}, -- [1]
 								},
@@ -74681,6 +86289,26 @@ WeakAuras.ModelPaths = {
 								["value"] = "TreasureChest01.m2",
 								["text"] = "TreasureChest01.m2",
 							}, -- [1]
+							{
+								["value"] = "treasurechest02.m2",
+								["text"] = "treasurechest02.m2",
+							}, -- [2]
+							{
+								["value"] = "treasurechest03.m2",
+								["text"] = "treasurechest03.m2",
+							}, -- [3]
+							{
+								["value"] = "treasurechest04.m2",
+								["text"] = "treasurechest04.m2",
+							}, -- [4]
+							{
+								["value"] = "treasurechest05.m2",
+								["text"] = "treasurechest05.m2",
+							}, -- [5]
+							{
+								["value"] = "treasurechest06.m2",
+								["text"] = "treasurechest06.m2",
+							}, -- [6]
 						},
 					}, -- [1]
 					{
@@ -74791,6 +86419,10 @@ WeakAuras.ModelPaths = {
 								["value"] = "Tradeskill_Forge_03.m2",
 								["text"] = "Tradeskill_Forge_03.m2",
 							}, -- [26]
+							{
+								["value"] = "alchemycauldron_red_no_collision.m2",
+								["text"] = "alchemycauldron_red_no_collision.m2",
+							}, -- [27]
 						},
 					}, -- [2]
 					{
@@ -75089,6 +86721,122 @@ WeakAuras.ModelPaths = {
 								["value"] = "Yoggthorite_Miningnode_01.m2",
 								["text"] = "Yoggthorite_Miningnode_01.m2",
 							}, -- [73]
+							{
+								["value"] = "bush_azsharasveil.m2",
+								["text"] = "bush_azsharasveil.m2",
+							}, -- [74]
+							{
+								["value"] = "bush_cinderbloom.m2",
+								["text"] = "bush_cinderbloom.m2",
+							}, -- [75]
+							{
+								["value"] = "bush_dragonsteeth.m2",
+								["text"] = "bush_dragonsteeth.m2",
+							}, -- [76]
+							{
+								["value"] = "bush_foolscap.m2",
+								["text"] = "bush_foolscap.m2",
+							}, -- [77]
+							{
+								["value"] = "bush_goldenlotus.m2",
+								["text"] = "bush_goldenlotus.m2",
+							}, -- [78]
+							{
+								["value"] = "bush_heartblossom.m2",
+								["text"] = "bush_heartblossom.m2",
+							}, -- [79]
+							{
+								["value"] = "bush_jadetealeaf.m2",
+								["text"] = "bush_jadetealeaf.m2",
+							}, -- [80]
+							{
+								["value"] = "bush_rainpoppy.m2",
+								["text"] = "bush_rainpoppy.m2",
+							}, -- [81]
+							{
+								["value"] = "bush_shaherb.m2",
+								["text"] = "bush_shaherb.m2",
+							}, -- [82]
+							{
+								["value"] = "bush_silkweed.m2",
+								["text"] = "bush_silkweed.m2",
+							}, -- [83]
+							{
+								["value"] = "bush_snowlily.m2",
+								["text"] = "bush_snowlily.m2",
+							}, -- [84]
+							{
+								["value"] = "bush_stormvine.m2",
+								["text"] = "bush_stormvine.m2",
+							}, -- [85]
+							{
+								["value"] = "bush_twilightjasmine.m2",
+								["text"] = "bush_twilightjasmine.m2",
+							}, -- [86]
+							{
+								["value"] = "bush_whiptail01.m2",
+								["text"] = "bush_whiptail01.m2",
+							}, -- [87]
+							{
+								["value"] = "elementium_miningnode_normal.m2",
+								["text"] = "elementium_miningnode_normal.m2",
+							}, -- [88]
+							{
+								["value"] = "elementium_miningnode_rich.m2",
+								["text"] = "elementium_miningnode_rich.m2",
+							}, -- [89]
+							{
+								["value"] = "ghostiron_miningnode_normal.m2",
+								["text"] = "ghostiron_miningnode_normal.m2",
+							}, -- [90]
+							{
+								["value"] = "ghostiron_miningnode_rich.m2",
+								["text"] = "ghostiron_miningnode_rich.m2",
+							}, -- [91]
+							{
+								["value"] = "gold_miningnode_nocol.m2",
+								["text"] = "gold_miningnode_nocol.m2",
+							}, -- [92]
+							{
+								["value"] = "kajamite_01.m2",
+								["text"] = "kajamite_01.m2",
+							}, -- [93]
+							{
+								["value"] = "kajamite_node_01.m2",
+								["text"] = "kajamite_node_01.m2",
+							}, -- [94]
+							{
+								["value"] = "manticyte_miningnode_normal.m2",
+								["text"] = "manticyte_miningnode_normal.m2",
+							}, -- [95]
+							{
+								["value"] = "manticyte_miningnode_rich.m2",
+								["text"] = "manticyte_miningnode_rich.m2",
+							}, -- [96]
+							{
+								["value"] = "obsidian_miningnode_normal.m2",
+								["text"] = "obsidian_miningnode_normal.m2",
+							}, -- [97]
+							{
+								["value"] = "obsidian_miningnode_rich.m2",
+								["text"] = "obsidian_miningnode_rich.m2",
+							}, -- [98]
+							{
+								["value"] = "pyrium_miningnode_normal.m2",
+								["text"] = "pyrium_miningnode_normal.m2",
+							}, -- [99]
+							{
+								["value"] = "pyrium_miningnode_rich.m2",
+								["text"] = "pyrium_miningnode_rich.m2",
+							}, -- [100]
+							{
+								["value"] = "trillium_miningnode_normal.m2",
+								["text"] = "trillium_miningnode_normal.m2",
+							}, -- [101]
+							{
+								["value"] = "trillium_miningnode_rich.m2",
+								["text"] = "trillium_miningnode_rich.m2",
+							}, -- [102]
 						},
 					}, -- [3]
 				},
@@ -75115,6 +86863,5470 @@ WeakAuras.ModelPaths = {
 					}, -- [1]
 				},
 			}, -- [21]
+			{
+				["value"] = "blackrockv2",
+				["text"] = "blackrockv2",
+				["children"] = {
+					{
+						["value"] = "passivedoodads",
+						["text"] = "passivedoodads",
+						["children"] = {
+							{
+								["value"] = "blackrockv2_chains03.m2",
+								["text"] = "blackrockv2_chains03.m2",
+							}, -- [1]
+							{
+								["value"] = "blackrockv2_darkironbomb_01.m2",
+								["text"] = "blackrockv2_darkironbomb_01.m2",
+							}, -- [2]
+							{
+								["value"] = "blackrockv2_darkironbomb_02.m2",
+								["text"] = "blackrockv2_darkironbomb_02.m2",
+							}, -- [3]
+							{
+								["value"] = "blackrockv2_darkironbomb_03.m2",
+								["text"] = "blackrockv2_darkironbomb_03.m2",
+							}, -- [4]
+							{
+								["value"] = "blackrockv2_labroom_bloodvial_breaker01.m2",
+								["text"] = "blackrockv2_labroom_bloodvial_breaker01.m2",
+							}, -- [5]
+							{
+								["value"] = "blackrockv2_labroom_bloodvial_breaker02.m2",
+								["text"] = "blackrockv2_labroom_bloodvial_breaker02.m2",
+							}, -- [6]
+							{
+								["value"] = "blackrockv2_labroom_cauldron.m2",
+								["text"] = "blackrockv2_labroom_cauldron.m2",
+							}, -- [7]
+							{
+								["value"] = "blackrockv2_portcullis_02.m2",
+								["text"] = "blackrockv2_portcullis_02.m2",
+							}, -- [8]
+							{
+								["value"] = "blackrockv2_shieldgong_collision.m2",
+								["text"] = "blackrockv2_shieldgong_collision.m2",
+							}, -- [9]
+							{
+								["value"] = "blackwing_portcullis.m2",
+								["text"] = "blackwing_portcullis.m2",
+							}, -- [10]
+						},
+					}, -- [1]
+				},
+			}, -- [22]
+			{
+				["value"] = "blackwingv2",
+				["text"] = "blackwingv2",
+				["children"] = {
+					{
+						["value"] = "passivedoodads",
+						["text"] = "passivedoodads",
+						["children"] = {
+							{
+								["value"] = "blackwingv2_darkiron_bell_01.m2",
+								["text"] = "blackwingv2_darkiron_bell_01.m2",
+							}, -- [1]
+							{
+								["value"] = "blackwingv2_darkirondwarfstatue_01broken.m2",
+								["text"] = "blackwingv2_darkirondwarfstatue_01broken.m2",
+							}, -- [2]
+							{
+								["value"] = "blackwingv2_elevator01.m2",
+								["text"] = "blackwingv2_elevator01.m2",
+							}, -- [3]
+							{
+								["value"] = "blackwingv2_elevator_onyxia.m2",
+								["text"] = "blackwingv2_elevator_onyxia.m2",
+							}, -- [4]
+						},
+					}, -- [1]
+				},
+			}, -- [23]
+			{
+				["value"] = "expansion04",
+				["text"] = "expansion04",
+				["children"] = {
+					{
+						["value"] = "doodads",
+						["text"] = "doodads",
+						["children"] = {
+							{
+								["value"] = "alliance",
+								["text"] = "alliance",
+								["children"] = {
+									{
+										["value"] = "human_wagon02_open.m2",
+										["text"] = "human_wagon02_open.m2",
+									}, -- [1]
+								},
+							}, -- [1]
+							{
+								["value"] = "alliancearena",
+								["text"] = "alliancearena",
+								["children"] = {
+									{
+										["value"] = "pa_alliance_arena_gate.m2",
+										["text"] = "pa_alliance_arena_gate.m2",
+									}, -- [1]
+								},
+							}, -- [2]
+							{
+								["value"] = "archaeology",
+								["text"] = "archaeology",
+								["children"] = {
+									{
+										["value"] = "tradeskill_archaeology_jadeegg01.m2",
+										["text"] = "tradeskill_archaeology_jadeegg01.m2",
+									}, -- [1]
+									{
+										["value"] = "tradeskill_archaeology_mogubook01.m2",
+										["text"] = "tradeskill_archaeology_mogubook01.m2",
+									}, -- [2]
+									{
+										["value"] = "tradeskill_archaeologyfind_mantid_01.m2",
+										["text"] = "tradeskill_archaeologyfind_mantid_01.m2",
+									}, -- [3]
+									{
+										["value"] = "tradeskill_archaeologyfind_mogu_01.m2",
+										["text"] = "tradeskill_archaeologyfind_mogu_01.m2",
+									}, -- [4]
+									{
+										["value"] = "tradeskill_archaeologyfind_mogu_03.m2",
+										["text"] = "tradeskill_archaeologyfind_mogu_03.m2",
+									}, -- [5]
+									{
+										["value"] = "tradeskill_archaeologyfind_pandaren_03.m2",
+										["text"] = "tradeskill_archaeologyfind_pandaren_03.m2",
+									}, -- [6]
+								},
+							}, -- [3]
+							{
+								["value"] = "bedroll_01.m2",
+								["text"] = "bedroll_01.m2",
+							}, -- [4]
+							{
+								["value"] = "bedroll_02.m2",
+								["text"] = "bedroll_02.m2",
+							}, -- [5]
+							{
+								["value"] = "engineering",
+								["text"] = "engineering",
+								["children"] = {
+									{
+										["value"] = "tradeskill_engineering_anvil.m2",
+										["text"] = "tradeskill_engineering_anvil.m2",
+									}, -- [1]
+								},
+							}, -- [6]
+							{
+								["value"] = "generic",
+								["text"] = "generic",
+								["children"] = {
+									{
+										["value"] = "axe_doodad_01.m2",
+										["text"] = "axe_doodad_01.m2",
+									}, -- [1]
+									{
+										["value"] = "club1htorcha_doodad.m2",
+										["text"] = "club1htorcha_doodad.m2",
+									}, -- [2]
+									{
+										["value"] = "helm_doodad_01.m2",
+										["text"] = "helm_doodad_01.m2",
+									}, -- [3]
+									{
+										["value"] = "polearm2hbladeda_doodad.m2",
+										["text"] = "polearm2hbladeda_doodad.m2",
+									}, -- [4]
+									{
+										["value"] = "polearm_doodad_01.m2",
+										["text"] = "polearm_doodad_01.m2",
+									}, -- [5]
+									{
+										["value"] = "stave2hpanprogb_doodad.m2",
+										["text"] = "stave2hpanprogb_doodad.m2",
+									}, -- [6]
+									{
+										["value"] = "stave_2h_jeweled_c_01_prop.m2",
+										["text"] = "stave_2h_jeweled_c_01_prop.m2",
+									}, -- [7]
+								},
+							}, -- [7]
+							{
+								["value"] = "goldrush",
+								["text"] = "goldrush",
+								["children"] = {
+									{
+										["value"] = "gold_rush_cart_low.m2",
+										["text"] = "gold_rush_cart_low.m2",
+									}, -- [1]
+									{
+										["value"] = "gold_rush_cart_med.m2",
+										["text"] = "gold_rush_cart_med.m2",
+									}, -- [2]
+								},
+							}, -- [8]
+							{
+								["value"] = "hozu",
+								["text"] = "hozu",
+								["children"] = {
+									{
+										["value"] = "hz_cage_01.m2",
+										["text"] = "hz_cage_01.m2",
+									}, -- [1]
+									{
+										["value"] = "hz_cage_02.m2",
+										["text"] = "hz_cage_02.m2",
+									}, -- [2]
+									{
+										["value"] = "hz_camp_fire_01.m2",
+										["text"] = "hz_camp_fire_01.m2",
+									}, -- [3]
+									{
+										["value"] = "hz_camp_fire_02.m2",
+										["text"] = "hz_camp_fire_02.m2",
+									}, -- [4]
+									{
+										["value"] = "hz_hangingropes_connector_large.m2",
+										["text"] = "hz_hangingropes_connector_large.m2",
+									}, -- [5]
+									{
+										["value"] = "hz_hangingropes_connector_medium.m2",
+										["text"] = "hz_hangingropes_connector_medium.m2",
+									}, -- [6]
+									{
+										["value"] = "hz_hangingropes_connector_small.m2",
+										["text"] = "hz_hangingropes_connector_small.m2",
+									}, -- [7]
+									{
+										["value"] = "totem",
+										["text"] = "totem",
+										["children"] = {
+											{
+												["value"] = "hz_totem_feralhozu.m2",
+												["text"] = "hz_totem_feralhozu.m2",
+											}, -- [1]
+											{
+												["value"] = "hz_totem_feralhozu_broken.m2",
+												["text"] = "hz_totem_feralhozu_broken.m2",
+											}, -- [2]
+											{
+												["value"] = "hz_totem_mountainhozu_01.m2",
+												["text"] = "hz_totem_mountainhozu_01.m2",
+											}, -- [3]
+											{
+												["value"] = "hz_totem_mountainhozu_broken_01.m2",
+												["text"] = "hz_totem_mountainhozu_broken_01.m2",
+											}, -- [4]
+										},
+									}, -- [8]
+								},
+							}, -- [9]
+							{
+								["value"] = "jadeforest",
+								["text"] = "jadeforest",
+								["children"] = {
+									{
+										["value"] = "orcrefuge",
+										["text"] = "orcrefuge",
+										["children"] = {
+											{
+												["value"] = "orcrefugeboard.m2",
+												["text"] = "orcrefugeboard.m2",
+											}, -- [1]
+											{
+												["value"] = "orcrefugeboard2.m2",
+												["text"] = "orcrefugeboard2.m2",
+											}, -- [2]
+											{
+												["value"] = "orcrefugepillar.m2",
+												["text"] = "orcrefugepillar.m2",
+											}, -- [3]
+										},
+									}, -- [1]
+								},
+							}, -- [10]
+							{
+								["value"] = "jinyu",
+								["text"] = "jinyu",
+								["children"] = {
+									{
+										["value"] = "jinyu_anvil_01.m2",
+										["text"] = "jinyu_anvil_01.m2",
+									}, -- [1]
+									{
+										["value"] = "jinyu_basket_01.m2",
+										["text"] = "jinyu_basket_01.m2",
+									}, -- [2]
+									{
+										["value"] = "jinyu_fishbasket_01.m2",
+										["text"] = "jinyu_fishbasket_01.m2",
+									}, -- [3]
+									{
+										["value"] = "jinyu_forge.m2",
+										["text"] = "jinyu_forge.m2",
+									}, -- [4]
+									{
+										["value"] = "jinyu_mailbox.m2",
+										["text"] = "jinyu_mailbox.m2",
+									}, -- [5]
+									{
+										["value"] = "jinyu_raft_01.m2",
+										["text"] = "jinyu_raft_01.m2",
+									}, -- [6]
+									{
+										["value"] = "jinyu_shell_shield_wall_01.m2",
+										["text"] = "jinyu_shell_shield_wall_01.m2",
+									}, -- [7]
+									{
+										["value"] = "jinyu_totem_01.m2",
+										["text"] = "jinyu_totem_01.m2",
+									}, -- [8]
+									{
+										["value"] = "jinyu_totem_01_broken.m2",
+										["text"] = "jinyu_totem_01_broken.m2",
+									}, -- [9]
+									{
+										["value"] = "jinyu_weapon_rack_01.m2",
+										["text"] = "jinyu_weapon_rack_01.m2",
+									}, -- [10]
+									{
+										["value"] = "tuskarrspear_fishskewer.m2",
+										["text"] = "tuskarrspear_fishskewer.m2",
+									}, -- [11]
+								},
+							}, -- [11]
+							{
+								["value"] = "korkron",
+								["text"] = "korkron",
+								["children"] = {
+									{
+										["value"] = "korkron_banner_01.m2",
+										["text"] = "korkron_banner_01.m2",
+									}, -- [1]
+									{
+										["value"] = "korkron_crate_01.m2",
+										["text"] = "korkron_crate_01.m2",
+									}, -- [2]
+								},
+							}, -- [12]
+							{
+								["value"] = "kunlaisummit",
+								["text"] = "kunlaisummit",
+								["children"] = {
+									{
+										["value"] = "kls_redbush04.m2",
+										["text"] = "kls_redbush04.m2",
+									}, -- [1]
+									{
+										["value"] = "kls_rocks_06.m2",
+										["text"] = "kls_rocks_06.m2",
+									}, -- [2]
+									{
+										["value"] = "kls_rocks_07.m2",
+										["text"] = "kls_rocks_07.m2",
+									}, -- [3]
+									{
+										["value"] = "kls_snowflower01.m2",
+										["text"] = "kls_snowflower01.m2",
+									}, -- [4]
+									{
+										["value"] = "kls_snowflower02.m2",
+										["text"] = "kls_snowflower02.m2",
+									}, -- [5]
+									{
+										["value"] = "kls_snowflower04.m2",
+										["text"] = "kls_snowflower04.m2",
+									}, -- [6]
+									{
+										["value"] = "kls_treeroot01.m2",
+										["text"] = "kls_treeroot01.m2",
+									}, -- [7]
+									{
+										["value"] = "kls_tumbleweed.m2",
+										["text"] = "kls_tumbleweed.m2",
+									}, -- [8]
+									{
+										["value"] = "kls_weeds01.m2",
+										["text"] = "kls_weeds01.m2",
+									}, -- [9]
+								},
+							}, -- [13]
+							{
+								["value"] = "mantid",
+								["text"] = "mantid",
+								["children"] = {
+									{
+										["value"] = "mantid_amber_door01.m2",
+										["text"] = "mantid_amber_door01.m2",
+									}, -- [1]
+									{
+										["value"] = "mantid_banner_1.m2",
+										["text"] = "mantid_banner_1.m2",
+									}, -- [2]
+									{
+										["value"] = "mantid_barricade_cage_01.m2",
+										["text"] = "mantid_barricade_cage_01.m2",
+									}, -- [3]
+									{
+										["value"] = "mantid_bodyparts_head.m2",
+										["text"] = "mantid_bodyparts_head.m2",
+									}, -- [4]
+									{
+										["value"] = "mantid_bodyparts_leg.m2",
+										["text"] = "mantid_bodyparts_leg.m2",
+									}, -- [5]
+									{
+										["value"] = "mantid_bodyparts_pincer.m2",
+										["text"] = "mantid_bodyparts_pincer.m2",
+									}, -- [6]
+									{
+										["value"] = "mantid_bomb.m2",
+										["text"] = "mantid_bomb.m2",
+									}, -- [7]
+									{
+										["value"] = "mantid_bomb_purple.m2",
+										["text"] = "mantid_bomb_purple.m2",
+									}, -- [8]
+									{
+										["value"] = "mantid_brazier.m2",
+										["text"] = "mantid_brazier.m2",
+									}, -- [9]
+									{
+										["value"] = "mantid_brazier_unlit.m2",
+										["text"] = "mantid_brazier_unlit.m2",
+									}, -- [10]
+									{
+										["value"] = "mantid_cage_1.m2",
+										["text"] = "mantid_cage_1.m2",
+									}, -- [11]
+									{
+										["value"] = "mantid_catapult.m2",
+										["text"] = "mantid_catapult.m2",
+									}, -- [12]
+									{
+										["value"] = "mantid_ceilingshatter.m2",
+										["text"] = "mantid_ceilingshatter.m2",
+									}, -- [13]
+									{
+										["value"] = "mantid_celltower_gemmed_01.m2",
+										["text"] = "mantid_celltower_gemmed_01.m2",
+									}, -- [14]
+									{
+										["value"] = "mantid_celltower_ungemmed_01.m2",
+										["text"] = "mantid_celltower_ungemmed_01.m2",
+									}, -- [15]
+									{
+										["value"] = "mantid_centerpiece_1.m2",
+										["text"] = "mantid_centerpiece_1.m2",
+									}, -- [16]
+									{
+										["value"] = "mantid_centerpiece_sha.m2",
+										["text"] = "mantid_centerpiece_sha.m2",
+									}, -- [17]
+									{
+										["value"] = "mantid_container_1.m2",
+										["text"] = "mantid_container_1.m2",
+									}, -- [18]
+									{
+										["value"] = "mantid_crate.m2",
+										["text"] = "mantid_crate.m2",
+									}, -- [19]
+									{
+										["value"] = "mantid_cryochamber.m2",
+										["text"] = "mantid_cryochamber.m2",
+									}, -- [20]
+									{
+										["value"] = "mantid_cryochamber_02.m2",
+										["text"] = "mantid_cryochamber_02.m2",
+									}, -- [21]
+									{
+										["value"] = "mantid_door_01.m2",
+										["text"] = "mantid_door_01.m2",
+									}, -- [22]
+									{
+										["value"] = "mantid_egg_single01.m2",
+										["text"] = "mantid_egg_single01.m2",
+									}, -- [23]
+									{
+										["value"] = "mantid_egg_single02.m2",
+										["text"] = "mantid_egg_single02.m2",
+									}, -- [24]
+									{
+										["value"] = "mantid_egg_single03.m2",
+										["text"] = "mantid_egg_single03.m2",
+									}, -- [25]
+									{
+										["value"] = "mantid_eggs_1.m2",
+										["text"] = "mantid_eggs_1.m2",
+									}, -- [26]
+									{
+										["value"] = "mantid_eggs_1_cracked.m2",
+										["text"] = "mantid_eggs_1_cracked.m2",
+									}, -- [27]
+									{
+										["value"] = "mantid_feedingdevice.m2",
+										["text"] = "mantid_feedingdevice.m2",
+									}, -- [28]
+									{
+										["value"] = "mantid_knife_1h_01.m2",
+										["text"] = "mantid_knife_1h_01.m2",
+									}, -- [29]
+									{
+										["value"] = "mantid_knife_1h_02.m2",
+										["text"] = "mantid_knife_1h_02.m2",
+									}, -- [30]
+									{
+										["value"] = "mantid_landingplatform_01.m2",
+										["text"] = "mantid_landingplatform_01.m2",
+									}, -- [31]
+									{
+										["value"] = "mantid_lightpost_1.m2",
+										["text"] = "mantid_lightpost_1.m2",
+									}, -- [32]
+									{
+										["value"] = "mantid_mailbox.m2",
+										["text"] = "mantid_mailbox.m2",
+									}, -- [33]
+									{
+										["value"] = "mantid_polearm_2h_01.m2",
+										["text"] = "mantid_polearm_2h_01.m2",
+									}, -- [34]
+									{
+										["value"] = "mantid_pollencollector_01.m2",
+										["text"] = "mantid_pollencollector_01.m2",
+									}, -- [35]
+									{
+										["value"] = "mantid_pollencollector_basket_01.m2",
+										["text"] = "mantid_pollencollector_basket_01.m2",
+									}, -- [36]
+									{
+										["value"] = "mantid_sap_extract_emp.m2",
+										["text"] = "mantid_sap_extract_emp.m2",
+									}, -- [37]
+									{
+										["value"] = "mantid_sap_extract_full.m2",
+										["text"] = "mantid_sap_extract_full.m2",
+									}, -- [38]
+									{
+										["value"] = "mantid_sap_extract_jar.m2",
+										["text"] = "mantid_sap_extract_jar.m2",
+									}, -- [39]
+									{
+										["value"] = "mantid_scythe_1.m2",
+										["text"] = "mantid_scythe_1.m2",
+									}, -- [40]
+									{
+										["value"] = "mantid_sleepingperch_01.m2",
+										["text"] = "mantid_sleepingperch_01.m2",
+									}, -- [41]
+									{
+										["value"] = "mantid_staff_2h_01.m2",
+										["text"] = "mantid_staff_2h_01.m2",
+									}, -- [42]
+									{
+										["value"] = "mantid_statue_1.m2",
+										["text"] = "mantid_statue_1.m2",
+									}, -- [43]
+									{
+										["value"] = "mantid_sword_1.m2",
+										["text"] = "mantid_sword_1.m2",
+									}, -- [44]
+									{
+										["value"] = "mantid_sword_1h_01.m2",
+										["text"] = "mantid_sword_1h_01.m2",
+									}, -- [45]
+									{
+										["value"] = "mantid_sword_1h_02.m2",
+										["text"] = "mantid_sword_1h_02.m2",
+									}, -- [46]
+									{
+										["value"] = "mantid_sword_2h_01.m2",
+										["text"] = "mantid_sword_2h_01.m2",
+									}, -- [47]
+									{
+										["value"] = "mantid_throne_center.m2",
+										["text"] = "mantid_throne_center.m2",
+									}, -- [48]
+									{
+										["value"] = "mantid_throne_pillar.m2",
+										["text"] = "mantid_throne_pillar.m2",
+									}, -- [49]
+									{
+										["value"] = "mantid_tuningfork_01.m2",
+										["text"] = "mantid_tuningfork_01.m2",
+									}, -- [50]
+									{
+										["value"] = "mantid_warwagon.m2",
+										["text"] = "mantid_warwagon.m2",
+									}, -- [51]
+									{
+										["value"] = "mantid_warwagonbroken_front.m2",
+										["text"] = "mantid_warwagonbroken_front.m2",
+									}, -- [52]
+									{
+										["value"] = "mantid_warwagonbroken_middle.m2",
+										["text"] = "mantid_warwagonbroken_middle.m2",
+									}, -- [53]
+									{
+										["value"] = "mantid_warwagonbroken_rear.m2",
+										["text"] = "mantid_warwagonbroken_rear.m2",
+									}, -- [54]
+									{
+										["value"] = "mantid_warwagonbroken_wheel.m2",
+										["text"] = "mantid_warwagonbroken_wheel.m2",
+									}, -- [55]
+									{
+										["value"] = "mantid_weaponrack_1.m2",
+										["text"] = "mantid_weaponrack_1.m2",
+									}, -- [56]
+									{
+										["value"] = "mantid_worker_busy_sha.m2",
+										["text"] = "mantid_worker_busy_sha.m2",
+									}, -- [57]
+									{
+										["value"] = "sha_groundpatch_large_tendrils.m2",
+										["text"] = "sha_groundpatch_large_tendrils.m2",
+									}, -- [58]
+									{
+										["value"] = "sha_groundpatch_large_tendrils_pride.m2",
+										["text"] = "sha_groundpatch_large_tendrils_pride.m2",
+									}, -- [59]
+									{
+										["value"] = "sha_groundpatch_med_tendrils.m2",
+										["text"] = "sha_groundpatch_med_tendrils.m2",
+									}, -- [60]
+									{
+										["value"] = "sha_groundpatch_small.m2",
+										["text"] = "sha_groundpatch_small.m2",
+									}, -- [61]
+									{
+										["value"] = "sha_groundpatch_small_tendrils.m2",
+										["text"] = "sha_groundpatch_small_tendrils.m2",
+									}, -- [62]
+									{
+										["value"] = "sha_pool.m2",
+										["text"] = "sha_pool.m2",
+									}, -- [63]
+								},
+							}, -- [14]
+							{
+								["value"] = "mogu",
+								["text"] = "mogu",
+								["children"] = {
+									{
+										["value"] = "ancientmogu_burial_urn_01.m2",
+										["text"] = "ancientmogu_burial_urn_01.m2",
+									}, -- [1]
+									{
+										["value"] = "ancientmogu_burial_urn_02.m2",
+										["text"] = "ancientmogu_burial_urn_02.m2",
+									}, -- [2]
+									{
+										["value"] = "ancientmogu_burial_urn_03.m2",
+										["text"] = "ancientmogu_burial_urn_03.m2",
+									}, -- [3]
+									{
+										["value"] = "ancientmogu_burial_urn_04.m2",
+										["text"] = "ancientmogu_burial_urn_04.m2",
+									}, -- [4]
+									{
+										["value"] = "mogu-ancient_brazier_01.m2",
+										["text"] = "mogu-ancient_brazier_01.m2",
+									}, -- [5]
+									{
+										["value"] = "mogu_altar_01.m2",
+										["text"] = "mogu_altar_01.m2",
+									}, -- [6]
+									{
+										["value"] = "mogu_altar_01ruin.m2",
+										["text"] = "mogu_altar_01ruin.m2",
+									}, -- [7]
+									{
+										["value"] = "mogu_ancient_doorway01.m2",
+										["text"] = "mogu_ancient_doorway01.m2",
+									}, -- [8]
+									{
+										["value"] = "mogu_ancient_doorway02.m2",
+										["text"] = "mogu_ancient_doorway02.m2",
+									}, -- [9]
+									{
+										["value"] = "mogu_ancient_doorway03.m2",
+										["text"] = "mogu_ancient_doorway03.m2",
+									}, -- [10]
+									{
+										["value"] = "mogu_ancient_lever_gold.m2",
+										["text"] = "mogu_ancient_lever_gold.m2",
+									}, -- [11]
+									{
+										["value"] = "mogu_ancient_light_sconce.m2",
+										["text"] = "mogu_ancient_light_sconce.m2",
+									}, -- [12]
+									{
+										["value"] = "mogu_arena_gate_large_01.m2",
+										["text"] = "mogu_arena_gate_large_01.m2",
+									}, -- [13]
+									{
+										["value"] = "mogu_arena_gate_small_01_amani.m2",
+										["text"] = "mogu_arena_gate_small_01_amani.m2",
+									}, -- [14]
+									{
+										["value"] = "mogu_arena_gate_small_01_drakkari.m2",
+										["text"] = "mogu_arena_gate_small_01_drakkari.m2",
+									}, -- [15]
+									{
+										["value"] = "mogu_arena_gate_small_01_farraki.m2",
+										["text"] = "mogu_arena_gate_small_01_farraki.m2",
+									}, -- [16]
+									{
+										["value"] = "mogu_arena_gate_small_01_gurubashi.m2",
+										["text"] = "mogu_arena_gate_small_01_gurubashi.m2",
+									}, -- [17]
+									{
+										["value"] = "mogu_bell.m2",
+										["text"] = "mogu_bell.m2",
+									}, -- [18]
+									{
+										["value"] = "mogu_bench.m2",
+										["text"] = "mogu_bench.m2",
+									}, -- [19]
+									{
+										["value"] = "mogu_blocking_gate_01.m2",
+										["text"] = "mogu_blocking_gate_01.m2",
+									}, -- [20]
+									{
+										["value"] = "mogu_brazier_floor-blueflame_01.m2",
+										["text"] = "mogu_brazier_floor-blueflame_01.m2",
+									}, -- [21]
+									{
+										["value"] = "mogu_brazier_floor_01.m2",
+										["text"] = "mogu_brazier_floor_01.m2",
+									}, -- [22]
+									{
+										["value"] = "mogu_brazier_hanging_02.m2",
+										["text"] = "mogu_brazier_hanging_02.m2",
+									}, -- [23]
+									{
+										["value"] = "mogu_cage_01.m2",
+										["text"] = "mogu_cage_01.m2",
+									}, -- [24]
+									{
+										["value"] = "mogu_cannon.m2",
+										["text"] = "mogu_cannon.m2",
+									}, -- [25]
+									{
+										["value"] = "mogu_container_01.m2",
+										["text"] = "mogu_container_01.m2",
+									}, -- [26]
+									{
+										["value"] = "mogu_crest.m2",
+										["text"] = "mogu_crest.m2",
+									}, -- [27]
+									{
+										["value"] = "mogu_crucible.m2",
+										["text"] = "mogu_crucible.m2",
+									}, -- [28]
+									{
+										["value"] = "mogu_crucible_pour.m2",
+										["text"] = "mogu_crucible_pour.m2",
+									}, -- [29]
+									{
+										["value"] = "mogu_divinebell.m2",
+										["text"] = "mogu_divinebell.m2",
+									}, -- [30]
+									{
+										["value"] = "mogu_divinebell_shattercollision.m2",
+										["text"] = "mogu_divinebell_shattercollision.m2",
+									}, -- [31]
+									{
+										["value"] = "mogu_divinebell_snowy.m2",
+										["text"] = "mogu_divinebell_snowy.m2",
+									}, -- [32]
+									{
+										["value"] = "mogu_doorway01.m2",
+										["text"] = "mogu_doorway01.m2",
+									}, -- [33]
+									{
+										["value"] = "mogu_doorway02.m2",
+										["text"] = "mogu_doorway02.m2",
+									}, -- [34]
+									{
+										["value"] = "mogu_doorway03.m2",
+										["text"] = "mogu_doorway03.m2",
+									}, -- [35]
+									{
+										["value"] = "mogu_doorway03_broken.m2",
+										["text"] = "mogu_doorway03_broken.m2",
+									}, -- [36]
+									{
+										["value"] = "mogu_fencepost_01.m2",
+										["text"] = "mogu_fencepost_01.m2",
+									}, -- [37]
+									{
+										["value"] = "mogu_lamppost_stone_off_01.m2",
+										["text"] = "mogu_lamppost_stone_off_01.m2",
+									}, -- [38]
+									{
+										["value"] = "mogu_library_crate_2.m2",
+										["text"] = "mogu_library_crate_2.m2",
+									}, -- [39]
+									{
+										["value"] = "mogu_library_crate_3.m2",
+										["text"] = "mogu_library_crate_3.m2",
+									}, -- [40]
+									{
+										["value"] = "mogu_library_crate_5.m2",
+										["text"] = "mogu_library_crate_5.m2",
+									}, -- [41]
+									{
+										["value"] = "mogu_lightningrod.m2",
+										["text"] = "mogu_lightningrod.m2",
+									}, -- [42]
+									{
+										["value"] = "mogu_lightningrod_anim.m2",
+										["text"] = "mogu_lightningrod_anim.m2",
+									}, -- [43]
+									{
+										["value"] = "mogu_map.m2",
+										["text"] = "mogu_map.m2",
+									}, -- [44]
+									{
+										["value"] = "mogu_northgate_door_01.m2",
+										["text"] = "mogu_northgate_door_01.m2",
+									}, -- [45]
+									{
+										["value"] = "mogu_northgate_door_02.m2",
+										["text"] = "mogu_northgate_door_02.m2",
+									}, -- [46]
+									{
+										["value"] = "mogu_northgate_door_03.m2",
+										["text"] = "mogu_northgate_door_03.m2",
+									}, -- [47]
+									{
+										["value"] = "mogu_northgate_door_03collisionclosed.m2",
+										["text"] = "mogu_northgate_door_03collisionclosed.m2",
+									}, -- [48]
+									{
+										["value"] = "mogu_oldbrazier.m2",
+										["text"] = "mogu_oldbrazier.m2",
+									}, -- [49]
+									{
+										["value"] = "mogu_pot_1.m2",
+										["text"] = "mogu_pot_1.m2",
+									}, -- [50]
+									{
+										["value"] = "mogu_pot_2.m2",
+										["text"] = "mogu_pot_2.m2",
+									}, -- [51]
+									{
+										["value"] = "mogu_pot_3.m2",
+										["text"] = "mogu_pot_3.m2",
+									}, -- [52]
+									{
+										["value"] = "mogu_pot_6.m2",
+										["text"] = "mogu_pot_6.m2",
+									}, -- [53]
+									{
+										["value"] = "mogu_raidpuzzledoor.m2",
+										["text"] = "mogu_raidpuzzledoor.m2",
+									}, -- [54]
+									{
+										["value"] = "mogu_raised_gate01.m2",
+										["text"] = "mogu_raised_gate01.m2",
+									}, -- [55]
+									{
+										["value"] = "mogu_rubble_1.m2",
+										["text"] = "mogu_rubble_1.m2",
+									}, -- [56]
+									{
+										["value"] = "mogu_rubble_2.m2",
+										["text"] = "mogu_rubble_2.m2",
+									}, -- [57]
+									{
+										["value"] = "mogu_rubble_3.m2",
+										["text"] = "mogu_rubble_3.m2",
+									}, -- [58]
+									{
+										["value"] = "mogu_ruins_groundtile_01.m2",
+										["text"] = "mogu_ruins_groundtile_01.m2",
+									}, -- [59]
+									{
+										["value"] = "mogu_ruins_groundtile_broken_01.m2",
+										["text"] = "mogu_ruins_groundtile_broken_01.m2",
+									}, -- [60]
+									{
+										["value"] = "mogu_runes_blue.m2",
+										["text"] = "mogu_runes_blue.m2",
+									}, -- [61]
+									{
+										["value"] = "mogu_runes_green.m2",
+										["text"] = "mogu_runes_green.m2",
+									}, -- [62]
+									{
+										["value"] = "mogu_runes_purple.m2",
+										["text"] = "mogu_runes_purple.m2",
+									}, -- [63]
+									{
+										["value"] = "mogu_runes_red.m2",
+										["text"] = "mogu_runes_red.m2",
+									}, -- [64]
+									{
+										["value"] = "mogu_standard_01.m2",
+										["text"] = "mogu_standard_01.m2",
+									}, -- [65]
+									{
+										["value"] = "mogu_standard_01blue.m2",
+										["text"] = "mogu_standard_01blue.m2",
+									}, -- [66]
+									{
+										["value"] = "mogu_statue_01.m2",
+										["text"] = "mogu_statue_01.m2",
+									}, -- [67]
+									{
+										["value"] = "mogu_statue_01broken_base.m2",
+										["text"] = "mogu_statue_01broken_base.m2",
+									}, -- [68]
+									{
+										["value"] = "mogu_statue_01broken_baselarge.m2",
+										["text"] = "mogu_statue_01broken_baselarge.m2",
+									}, -- [69]
+									{
+										["value"] = "mogu_statue_01broken_piece01.m2",
+										["text"] = "mogu_statue_01broken_piece01.m2",
+									}, -- [70]
+									{
+										["value"] = "mogu_statue_01broken_piece02.m2",
+										["text"] = "mogu_statue_01broken_piece02.m2",
+									}, -- [71]
+									{
+										["value"] = "mogu_statue_01broken_piece02large.m2",
+										["text"] = "mogu_statue_01broken_piece02large.m2",
+									}, -- [72]
+									{
+										["value"] = "mogu_statue_01broken_piece03.m2",
+										["text"] = "mogu_statue_01broken_piece03.m2",
+									}, -- [73]
+									{
+										["value"] = "mogu_statue_01broken_piece04.m2",
+										["text"] = "mogu_statue_01broken_piece04.m2",
+									}, -- [74]
+									{
+										["value"] = "mogu_statue_01gold.m2",
+										["text"] = "mogu_statue_01gold.m2",
+									}, -- [75]
+									{
+										["value"] = "mogu_statue_01goldbase.m2",
+										["text"] = "mogu_statue_01goldbase.m2",
+									}, -- [76]
+									{
+										["value"] = "mogu_statue_01ruined.m2",
+										["text"] = "mogu_statue_01ruined.m2",
+									}, -- [77]
+									{
+										["value"] = "mogu_statue_02.m2",
+										["text"] = "mogu_statue_02.m2",
+									}, -- [78]
+									{
+										["value"] = "mogu_statue_02broken_base.m2",
+										["text"] = "mogu_statue_02broken_base.m2",
+									}, -- [79]
+									{
+										["value"] = "mogu_statue_02broken_basehuge_02.m2",
+										["text"] = "mogu_statue_02broken_basehuge_02.m2",
+									}, -- [80]
+									{
+										["value"] = "mogu_statue_02broken_basesnow.m2",
+										["text"] = "mogu_statue_02broken_basesnow.m2",
+									}, -- [81]
+									{
+										["value"] = "mogu_statue_02broken_piece01.m2",
+										["text"] = "mogu_statue_02broken_piece01.m2",
+									}, -- [82]
+									{
+										["value"] = "mogu_statue_02broken_piece01huge.m2",
+										["text"] = "mogu_statue_02broken_piece01huge.m2",
+									}, -- [83]
+									{
+										["value"] = "mogu_statue_02broken_piece02.m2",
+										["text"] = "mogu_statue_02broken_piece02.m2",
+									}, -- [84]
+									{
+										["value"] = "mogu_statue_02goldbase.m2",
+										["text"] = "mogu_statue_02goldbase.m2",
+									}, -- [85]
+									{
+										["value"] = "mogu_statue_03broken_base.m2",
+										["text"] = "mogu_statue_03broken_base.m2",
+									}, -- [86]
+									{
+										["value"] = "mogu_statue_03broken_basesnow.m2",
+										["text"] = "mogu_statue_03broken_basesnow.m2",
+									}, -- [87]
+									{
+										["value"] = "mogu_statue_03broken_piece01.m2",
+										["text"] = "mogu_statue_03broken_piece01.m2",
+									}, -- [88]
+									{
+										["value"] = "mogu_statue_03broken_piece03.m2",
+										["text"] = "mogu_statue_03broken_piece03.m2",
+									}, -- [89]
+									{
+										["value"] = "mogu_statue_03goldbase.m2",
+										["text"] = "mogu_statue_03goldbase.m2",
+									}, -- [90]
+									{
+										["value"] = "mogu_statue_04goldbase.m2",
+										["text"] = "mogu_statue_04goldbase.m2",
+									}, -- [91]
+									{
+										["value"] = "mogu_statue_mogushanvaults01.m2",
+										["text"] = "mogu_statue_mogushanvaults01.m2",
+									}, -- [92]
+									{
+										["value"] = "mogu_statue_mogushanvaults02.m2",
+										["text"] = "mogu_statue_mogushanvaults02.m2",
+									}, -- [93]
+									{
+										["value"] = "mogu_statue_mogushanvaults03.m2",
+										["text"] = "mogu_statue_mogushanvaults03.m2",
+									}, -- [94]
+									{
+										["value"] = "mogu_statue_mogushanvaults04.m2",
+										["text"] = "mogu_statue_mogushanvaults04.m2",
+									}, -- [95]
+									{
+										["value"] = "mogu_statuebase_01.m2",
+										["text"] = "mogu_statuebase_01.m2",
+									}, -- [96]
+									{
+										["value"] = "mogu_tent_01.m2",
+										["text"] = "mogu_tent_01.m2",
+									}, -- [97]
+									{
+										["value"] = "mogu_thunderisle_coffin_01.m2",
+										["text"] = "mogu_thunderisle_coffin_01.m2",
+									}, -- [98]
+									{
+										["value"] = "mogu_thunderisle_coffinlid_01.m2",
+										["text"] = "mogu_thunderisle_coffinlid_01.m2",
+									}, -- [99]
+									{
+										["value"] = "mogu_thunderisle_coffinlid_broken_01.m2",
+										["text"] = "mogu_thunderisle_coffinlid_broken_01.m2",
+									}, -- [100]
+									{
+										["value"] = "mogu_thunderisle_coffinlid_broken_02.m2",
+										["text"] = "mogu_thunderisle_coffinlid_broken_02.m2",
+									}, -- [101]
+									{
+										["value"] = "mogu_thunderisle_corpse_01.m2",
+										["text"] = "mogu_thunderisle_corpse_01.m2",
+									}, -- [102]
+									{
+										["value"] = "mogu_thunderisle_corpse_01_horizontal.m2",
+										["text"] = "mogu_thunderisle_corpse_01_horizontal.m2",
+									}, -- [103]
+									{
+										["value"] = "mogu_thunderisle_gate.m2",
+										["text"] = "mogu_thunderisle_gate.m2",
+									}, -- [104]
+									{
+										["value"] = "mogu_thunderisle_obelisk_03.m2",
+										["text"] = "mogu_thunderisle_obelisk_03.m2",
+									}, -- [105]
+									{
+										["value"] = "mogu_thunderisle_sarcophagus_lid_01.m2",
+										["text"] = "mogu_thunderisle_sarcophagus_lid_01.m2",
+									}, -- [106]
+									{
+										["value"] = "mogu_thunderisle_sarcophagus_lid_02.m2",
+										["text"] = "mogu_thunderisle_sarcophagus_lid_02.m2",
+									}, -- [107]
+									{
+										["value"] = "mogu_thunderisle_sarcophagus_open_empty_01.m2",
+										["text"] = "mogu_thunderisle_sarcophagus_open_empty_01.m2",
+									}, -- [108]
+									{
+										["value"] = "mogu_thunderking_chest.m2",
+										["text"] = "mogu_thunderking_chest.m2",
+									}, -- [109]
+									{
+										["value"] = "mogu_tile_cloud.m2",
+										["text"] = "mogu_tile_cloud.m2",
+									}, -- [110]
+									{
+										["value"] = "mogu_tile_fire.m2",
+										["text"] = "mogu_tile_fire.m2",
+									}, -- [111]
+									{
+										["value"] = "mogu_tile_lightning.m2",
+										["text"] = "mogu_tile_lightning.m2",
+									}, -- [112]
+									{
+										["value"] = "mogu_tile_spear.m2",
+										["text"] = "mogu_tile_spear.m2",
+									}, -- [113]
+									{
+										["value"] = "mogu_titan_barrier01.m2",
+										["text"] = "mogu_titan_barrier01.m2",
+									}, -- [114]
+									{
+										["value"] = "mogu_titan_energyrings.m2",
+										["text"] = "mogu_titan_energyrings.m2",
+									}, -- [115]
+									{
+										["value"] = "mogu_titan_platform.m2",
+										["text"] = "mogu_titan_platform.m2",
+									}, -- [116]
+									{
+										["value"] = "mogu_titangong.m2",
+										["text"] = "mogu_titangong.m2",
+									}, -- [117]
+									{
+										["value"] = "mogu_titanvault_door_01.m2",
+										["text"] = "mogu_titanvault_door_01.m2",
+									}, -- [118]
+									{
+										["value"] = "mogu_treasuredoors_inner.m2",
+										["text"] = "mogu_treasuredoors_inner.m2",
+									}, -- [119]
+									{
+										["value"] = "mogu_treasuredoors_outer.m2",
+										["text"] = "mogu_treasuredoors_outer.m2",
+									}, -- [120]
+									{
+										["value"] = "mogu_treasuredoors_straight.m2",
+										["text"] = "mogu_treasuredoors_straight.m2",
+									}, -- [121]
+									{
+										["value"] = "mogu_water_fountain_01.m2",
+										["text"] = "mogu_water_fountain_01.m2",
+									}, -- [122]
+									{
+										["value"] = "pa_moguraid_ext_sha_fxwrap.m2",
+										["text"] = "pa_moguraid_ext_sha_fxwrap.m2",
+									}, -- [123]
+									{
+										["value"] = "thunderisle_ancientmogu_brazier_windblow_02.m2",
+										["text"] = "thunderisle_ancientmogu_brazier_windblow_02.m2",
+									}, -- [124]
+									{
+										["value"] = "thunderisle_ancientmogu_brazierbroken.m2",
+										["text"] = "thunderisle_ancientmogu_brazierbroken.m2",
+									}, -- [125]
+									{
+										["value"] = "thunderisle_buildingcrystal_02.m2",
+										["text"] = "thunderisle_buildingcrystal_02.m2",
+									}, -- [126]
+									{
+										["value"] = "thunderisle_mogu_plaque_01.m2",
+										["text"] = "thunderisle_mogu_plaque_01.m2",
+									}, -- [127]
+									{
+										["value"] = "thunderisle_raid_door_1.m2",
+										["text"] = "thunderisle_raid_door_1.m2",
+									}, -- [128]
+									{
+										["value"] = "thunderisle_raid_door_tall.m2",
+										["text"] = "thunderisle_raid_door_tall.m2",
+									}, -- [129]
+									{
+										["value"] = "thunderisle_sewer_gate_1.m2",
+										["text"] = "thunderisle_sewer_gate_1.m2",
+									}, -- [130]
+									{
+										["value"] = "thunderisle_sewer_gate_2.m2",
+										["text"] = "thunderisle_sewer_gate_2.m2",
+									}, -- [131]
+									{
+										["value"] = "thunderking_beholdergrate_large_01.m2",
+										["text"] = "thunderking_beholdergrate_large_01.m2",
+									}, -- [132]
+									{
+										["value"] = "thunderking_beholdergrate_small_01.m2",
+										["text"] = "thunderking_beholdergrate_small_01.m2",
+									}, -- [133]
+									{
+										["value"] = "thunderking_disc.m2",
+										["text"] = "thunderking_disc.m2",
+									}, -- [134]
+									{
+										["value"] = "thunderking_disc_collision.m2",
+										["text"] = "thunderking_disc_collision.m2",
+									}, -- [135]
+									{
+										["value"] = "thunderking_door_short_01.m2",
+										["text"] = "thunderking_door_short_01.m2",
+									}, -- [136]
+									{
+										["value"] = "thunderking_door_tall_01.m2",
+										["text"] = "thunderking_door_tall_01.m2",
+									}, -- [137]
+									{
+										["value"] = "thunderking_grate.m2",
+										["text"] = "thunderking_grate.m2",
+									}, -- [138]
+									{
+										["value"] = "thunderking_grate_noglow.m2",
+										["text"] = "thunderking_grate_noglow.m2",
+									}, -- [139]
+									{
+										["value"] = "thunderking_large_blood_vat.m2",
+										["text"] = "thunderking_large_blood_vat.m2",
+									}, -- [140]
+									{
+										["value"] = "thunderking_large_blood_vat_b.m2",
+										["text"] = "thunderking_large_blood_vat_b.m2",
+									}, -- [141]
+									{
+										["value"] = "thunderking_large_blood_vat_c.m2",
+										["text"] = "thunderking_large_blood_vat_c.m2",
+									}, -- [142]
+									{
+										["value"] = "thunderking_large_blood_vat_d.m2",
+										["text"] = "thunderking_large_blood_vat_d.m2",
+									}, -- [143]
+									{
+										["value"] = "thunderking_large_blood_vat_e.m2",
+										["text"] = "thunderking_large_blood_vat_e.m2",
+									}, -- [144]
+									{
+										["value"] = "thunderking_lightningcolumn_basec.m2",
+										["text"] = "thunderking_lightningcolumn_basec.m2",
+									}, -- [145]
+									{
+										["value"] = "thunderking_pillar.m2",
+										["text"] = "thunderking_pillar.m2",
+									}, -- [146]
+									{
+										["value"] = "thunderking_teleport_pad_01.m2",
+										["text"] = "thunderking_teleport_pad_01.m2",
+									}, -- [147]
+									{
+										["value"] = "thunderking_turtledoor.m2",
+										["text"] = "thunderking_turtledoor.m2",
+									}, -- [148]
+									{
+										["value"] = "thunderking_window_01.m2",
+										["text"] = "thunderking_window_01.m2",
+									}, -- [149]
+									{
+										["value"] = "thunderking_window_platform_01.m2",
+										["text"] = "thunderking_window_platform_01.m2",
+									}, -- [150]
+								},
+							}, -- [15]
+							{
+								["value"] = "murderball",
+								["text"] = "murderball",
+								["children"] = {
+									{
+										["value"] = "murderball_ball.m2",
+										["text"] = "murderball_ball.m2",
+									}, -- [1]
+									{
+										["value"] = "murderball_pedestal.m2",
+										["text"] = "murderball_pedestal.m2",
+									}, -- [2]
+									{
+										["value"] = "murderball_pedestal_ball.m2",
+										["text"] = "murderball_pedestal_ball.m2",
+									}, -- [3]
+								},
+							}, -- [16]
+							{
+								["value"] = "pandaren",
+								["text"] = "pandaren",
+								["children"] = {
+									{
+										["value"] = "alchemy",
+										["text"] = "alchemy",
+										["children"] = {
+											{
+												["value"] = "pa_alchemy_01.m2",
+												["text"] = "pa_alchemy_01.m2",
+											}, -- [1]
+											{
+												["value"] = "pa_alchemy_02.m2",
+												["text"] = "pa_alchemy_02.m2",
+											}, -- [2]
+											{
+												["value"] = "pa_alchemy_06.m2",
+												["text"] = "pa_alchemy_06.m2",
+											}, -- [3]
+											{
+												["value"] = "pa_alchemy_07.m2",
+												["text"] = "pa_alchemy_07.m2",
+											}, -- [4]
+											{
+												["value"] = "pa_alchemy_08.m2",
+												["text"] = "pa_alchemy_08.m2",
+											}, -- [5]
+											{
+												["value"] = "pa_alchemy_09.m2",
+												["text"] = "pa_alchemy_09.m2",
+											}, -- [6]
+											{
+												["value"] = "pa_alchemy_10.m2",
+												["text"] = "pa_alchemy_10.m2",
+											}, -- [7]
+											{
+												["value"] = "pa_alchemy_11.m2",
+												["text"] = "pa_alchemy_11.m2",
+											}, -- [8]
+											{
+												["value"] = "pa_alchemy_15.m2",
+												["text"] = "pa_alchemy_15.m2",
+											}, -- [9]
+											{
+												["value"] = "pa_alchemy_kit_01.m2",
+												["text"] = "pa_alchemy_kit_01.m2",
+											}, -- [10]
+											{
+												["value"] = "pa_alchemy_kit_03.m2",
+												["text"] = "pa_alchemy_kit_03.m2",
+											}, -- [11]
+											{
+												["value"] = "pa_alchemy_kit_04.m2",
+												["text"] = "pa_alchemy_kit_04.m2",
+											}, -- [12]
+										},
+									}, -- [1]
+									{
+										["value"] = "animalpillarweapon",
+										["text"] = "animalpillarweapon",
+										["children"] = {
+											{
+												["value"] = "pa_animalpillarweapon_01.m2",
+												["text"] = "pa_animalpillarweapon_01.m2",
+											}, -- [1]
+											{
+												["value"] = "pa_animalpillarweapon_02.m2",
+												["text"] = "pa_animalpillarweapon_02.m2",
+											}, -- [2]
+										},
+									}, -- [2]
+									{
+										["value"] = "anvil",
+										["text"] = "anvil",
+										["children"] = {
+											{
+												["value"] = "pa_anvil_01.m2",
+												["text"] = "pa_anvil_01.m2",
+											}, -- [1]
+											{
+												["value"] = "pa_anvil_hammer_01.m2",
+												["text"] = "pa_anvil_hammer_01.m2",
+											}, -- [2]
+										},
+									}, -- [3]
+									{
+										["value"] = "arched_gateway",
+										["text"] = "arched_gateway",
+										["children"] = {
+											{
+												["value"] = "pa_stone_arched_gateway_door.m2",
+												["text"] = "pa_stone_arched_gateway_door.m2",
+											}, -- [1]
+											{
+												["value"] = "pa_stone_arched_gateway_door_02.m2",
+												["text"] = "pa_stone_arched_gateway_door_02.m2",
+											}, -- [2]
+											{
+												["value"] = "pa_stone_arched_gateway_door_ramopen.m2",
+												["text"] = "pa_stone_arched_gateway_door_ramopen.m2",
+											}, -- [3]
+										},
+									}, -- [4]
+									{
+										["value"] = "armordisplay",
+										["text"] = "armordisplay",
+										["children"] = {
+											{
+												["value"] = "helm_challengedeathknight_doodad.m2",
+												["text"] = "helm_challengedeathknight_doodad.m2",
+											}, -- [1]
+											{
+												["value"] = "helm_challengedruid_doodad.m2",
+												["text"] = "helm_challengedruid_doodad.m2",
+											}, -- [2]
+											{
+												["value"] = "helm_challengehunter_doodad.m2",
+												["text"] = "helm_challengehunter_doodad.m2",
+											}, -- [3]
+											{
+												["value"] = "helm_challengemage_doodad.m2",
+												["text"] = "helm_challengemage_doodad.m2",
+											}, -- [4]
+											{
+												["value"] = "helm_challengemonk_doodad.m2",
+												["text"] = "helm_challengemonk_doodad.m2",
+											}, -- [5]
+											{
+												["value"] = "helm_challengepaladin_doodad.m2",
+												["text"] = "helm_challengepaladin_doodad.m2",
+											}, -- [6]
+											{
+												["value"] = "helm_challengepriest_doodad.m2",
+												["text"] = "helm_challengepriest_doodad.m2",
+											}, -- [7]
+											{
+												["value"] = "helm_challengerogue_doodad.m2",
+												["text"] = "helm_challengerogue_doodad.m2",
+											}, -- [8]
+											{
+												["value"] = "helm_challengeshaman_doodad.m2",
+												["text"] = "helm_challengeshaman_doodad.m2",
+											}, -- [9]
+											{
+												["value"] = "helm_challengewarlock_doodad.m2",
+												["text"] = "helm_challengewarlock_doodad.m2",
+											}, -- [10]
+											{
+												["value"] = "helm_challengewarrior_doodad.m2",
+												["text"] = "helm_challengewarrior_doodad.m2",
+											}, -- [11]
+											{
+												["value"] = "lshoulder_challengedeathknight_doodad.m2",
+												["text"] = "lshoulder_challengedeathknight_doodad.m2",
+											}, -- [12]
+											{
+												["value"] = "lshoulder_challengedruid_doodad.m2",
+												["text"] = "lshoulder_challengedruid_doodad.m2",
+											}, -- [13]
+											{
+												["value"] = "lshoulder_challengehunter_doodad.m2",
+												["text"] = "lshoulder_challengehunter_doodad.m2",
+											}, -- [14]
+											{
+												["value"] = "lshoulder_challengemage_doodad.m2",
+												["text"] = "lshoulder_challengemage_doodad.m2",
+											}, -- [15]
+											{
+												["value"] = "lshoulder_challengemonk_doodad.m2",
+												["text"] = "lshoulder_challengemonk_doodad.m2",
+											}, -- [16]
+											{
+												["value"] = "lshoulder_challengepaladin_doodad.m2",
+												["text"] = "lshoulder_challengepaladin_doodad.m2",
+											}, -- [17]
+											{
+												["value"] = "lshoulder_challengepriest_doodad.m2",
+												["text"] = "lshoulder_challengepriest_doodad.m2",
+											}, -- [18]
+											{
+												["value"] = "lshoulder_challengerogue_doodad.m2",
+												["text"] = "lshoulder_challengerogue_doodad.m2",
+											}, -- [19]
+											{
+												["value"] = "lshoulder_challengeshaman_doodad.m2",
+												["text"] = "lshoulder_challengeshaman_doodad.m2",
+											}, -- [20]
+											{
+												["value"] = "lshoulder_challengewarlock_doodad.m2",
+												["text"] = "lshoulder_challengewarlock_doodad.m2",
+											}, -- [21]
+											{
+												["value"] = "lshoulder_challengewarrior_doodad.m2",
+												["text"] = "lshoulder_challengewarrior_doodad.m2",
+											}, -- [22]
+											{
+												["value"] = "rshoulder_challengedeathknight_doodad.m2",
+												["text"] = "rshoulder_challengedeathknight_doodad.m2",
+											}, -- [23]
+											{
+												["value"] = "rshoulder_challengedruid_doodad.m2",
+												["text"] = "rshoulder_challengedruid_doodad.m2",
+											}, -- [24]
+											{
+												["value"] = "rshoulder_challengehunter_doodad.m2",
+												["text"] = "rshoulder_challengehunter_doodad.m2",
+											}, -- [25]
+											{
+												["value"] = "rshoulder_challengemage_doodad.m2",
+												["text"] = "rshoulder_challengemage_doodad.m2",
+											}, -- [26]
+											{
+												["value"] = "rshoulder_challengemonk_doodad.m2",
+												["text"] = "rshoulder_challengemonk_doodad.m2",
+											}, -- [27]
+											{
+												["value"] = "rshoulder_challengepaladin_doodad.m2",
+												["text"] = "rshoulder_challengepaladin_doodad.m2",
+											}, -- [28]
+											{
+												["value"] = "rshoulder_challengepriest_doodad.m2",
+												["text"] = "rshoulder_challengepriest_doodad.m2",
+											}, -- [29]
+											{
+												["value"] = "rshoulder_challengerogue_doodad.m2",
+												["text"] = "rshoulder_challengerogue_doodad.m2",
+											}, -- [30]
+											{
+												["value"] = "rshoulder_challengeshaman_doodad.m2",
+												["text"] = "rshoulder_challengeshaman_doodad.m2",
+											}, -- [31]
+											{
+												["value"] = "rshoulder_challengewarlock_doodad.m2",
+												["text"] = "rshoulder_challengewarlock_doodad.m2",
+											}, -- [32]
+											{
+												["value"] = "rshoulder_challengewarrior_doodad.m2",
+												["text"] = "rshoulder_challengewarrior_doodad.m2",
+											}, -- [33]
+										},
+									}, -- [5]
+									{
+										["value"] = "balancepost",
+										["text"] = "balancepost",
+										["children"] = {
+											{
+												["value"] = "pa_balance_post_02.m2",
+												["text"] = "pa_balance_post_02.m2",
+											}, -- [1]
+										},
+									}, -- [6]
+									{
+										["value"] = "bamboo",
+										["text"] = "bamboo",
+										["children"] = {
+											{
+												["value"] = "pa_bamboocluster.m2",
+												["text"] = "pa_bamboocluster.m2",
+											}, -- [1]
+											{
+												["value"] = "stackofbamboo.m2",
+												["text"] = "stackofbamboo.m2",
+											}, -- [2]
+										},
+									}, -- [7]
+									{
+										["value"] = "bamboo_waterpipe",
+										["text"] = "bamboo_waterpipe",
+										["children"] = {
+											{
+												["value"] = "pa_bamboo_waterpipe_upgrade.m2",
+												["text"] = "pa_bamboo_waterpipe_upgrade.m2",
+											}, -- [1]
+										},
+									}, -- [8]
+									{
+										["value"] = "banner",
+										["text"] = "banner",
+										["children"] = {
+											{
+												["value"] = "pa_banner_flags_01.m2",
+												["text"] = "pa_banner_flags_01.m2",
+											}, -- [1]
+											{
+												["value"] = "pa_banner_flags_02.m2",
+												["text"] = "pa_banner_flags_02.m2",
+											}, -- [2]
+											{
+												["value"] = "pa_banner_shadowpan_pennantsandbanner.m2",
+												["text"] = "pa_banner_shadowpan_pennantsandbanner.m2",
+											}, -- [3]
+											{
+												["value"] = "pa_banner_shadowpan_singlebanner.m2",
+												["text"] = "pa_banner_shadowpan_singlebanner.m2",
+											}, -- [4]
+											{
+												["value"] = "pa_standard_01.m2",
+												["text"] = "pa_standard_01.m2",
+											}, -- [5]
+											{
+												["value"] = "pa_standard_02.m2",
+												["text"] = "pa_standard_02.m2",
+											}, -- [6]
+											{
+												["value"] = "pa_standard_hanging_alliance.m2",
+												["text"] = "pa_standard_hanging_alliance.m2",
+											}, -- [7]
+											{
+												["value"] = "pa_standard_hanging_horde.m2",
+												["text"] = "pa_standard_hanging_horde.m2",
+											}, -- [8]
+											{
+												["value"] = "pa_standard_huojin_horde.m2",
+												["text"] = "pa_standard_huojin_horde.m2",
+											}, -- [9]
+											{
+												["value"] = "pa_standard_huojin_traditional.m2",
+												["text"] = "pa_standard_huojin_traditional.m2",
+											}, -- [10]
+											{
+												["value"] = "pa_standard_tushui_alliance.m2",
+												["text"] = "pa_standard_tushui_alliance.m2",
+											}, -- [11]
+											{
+												["value"] = "pa_standard_tushui_traditional.m2",
+												["text"] = "pa_standard_tushui_traditional.m2",
+											}, -- [12]
+										},
+									}, -- [9]
+									{
+										["value"] = "barrel",
+										["text"] = "barrel",
+										["children"] = {
+											{
+												["value"] = "pa_barrel_01.m2",
+												["text"] = "pa_barrel_01.m2",
+											}, -- [1]
+											{
+												["value"] = "pa_barrel_02.m2",
+												["text"] = "pa_barrel_02.m2",
+											}, -- [2]
+										},
+									}, -- [10]
+									{
+										["value"] = "barrel_wrecked",
+										["text"] = "barrel_wrecked",
+										["children"] = {
+											{
+												["value"] = "pa_barrel_wrecked_01.m2",
+												["text"] = "pa_barrel_wrecked_01.m2",
+											}, -- [1]
+											{
+												["value"] = "pa_barrel_wrecked_02.m2",
+												["text"] = "pa_barrel_wrecked_02.m2",
+											}, -- [2]
+										},
+									}, -- [11]
+									{
+										["value"] = "basket",
+										["text"] = "basket",
+										["children"] = {
+											{
+												["value"] = "pa_basket_rural_01.m2",
+												["text"] = "pa_basket_rural_01.m2",
+											}, -- [1]
+											{
+												["value"] = "pa_basket_rural_02.m2",
+												["text"] = "pa_basket_rural_02.m2",
+											}, -- [2]
+											{
+												["value"] = "pa_basket_rural_open_01.m2",
+												["text"] = "pa_basket_rural_open_01.m2",
+											}, -- [3]
+										},
+									}, -- [12]
+									{
+										["value"] = "bed",
+										["text"] = "bed",
+										["children"] = {
+											{
+												["value"] = "pa_house_bed.m2",
+												["text"] = "pa_house_bed.m2",
+											}, -- [1]
+											{
+												["value"] = "pa_house_bed_02.m2",
+												["text"] = "pa_house_bed_02.m2",
+											}, -- [2]
+										},
+									}, -- [13]
+									{
+										["value"] = "bell",
+										["text"] = "bell",
+										["children"] = {
+											{
+												["value"] = "pa_bell_01.m2",
+												["text"] = "pa_bell_01.m2",
+											}, -- [1]
+										},
+									}, -- [14]
+									{
+										["value"] = "birds",
+										["text"] = "birds",
+										["children"] = {
+											{
+												["value"] = "pa_dragonfly_red_loop.m2",
+												["text"] = "pa_dragonfly_red_loop.m2",
+											}, -- [1]
+											{
+												["value"] = "pa_greenbird_stand.m2",
+												["text"] = "pa_greenbird_stand.m2",
+											}, -- [2]
+											{
+												["value"] = "pa_redbird_stand.m2",
+												["text"] = "pa_redbird_stand.m2",
+											}, -- [3]
+										},
+									}, -- [15]
+									{
+										["value"] = "blocks",
+										["text"] = "blocks",
+										["children"] = {
+											{
+												["value"] = "pa_blockcluster.m2",
+												["text"] = "pa_blockcluster.m2",
+											}, -- [1]
+											{
+												["value"] = "stackofblocks.m2",
+												["text"] = "stackofblocks.m2",
+											}, -- [2]
+										},
+									}, -- [16]
+									{
+										["value"] = "boat",
+										["text"] = "boat",
+										["children"] = {
+											{
+												["value"] = "pa_boat_01.m2",
+												["text"] = "pa_boat_01.m2",
+											}, -- [1]
+											{
+												["value"] = "pa_boat_04.m2",
+												["text"] = "pa_boat_04.m2",
+											}, -- [2]
+											{
+												["value"] = "pa_boat_05.m2",
+												["text"] = "pa_boat_05.m2",
+											}, -- [3]
+											{
+												["value"] = "pa_boat_brokenhull_01.m2",
+												["text"] = "pa_boat_brokenhull_01.m2",
+											}, -- [4]
+											{
+												["value"] = "pa_boat_lantern.m2",
+												["text"] = "pa_boat_lantern.m2",
+											}, -- [5]
+											{
+												["value"] = "pa_boat_planks_01.m2",
+												["text"] = "pa_boat_planks_01.m2",
+											}, -- [6]
+											{
+												["value"] = "pa_boat_planks_02.m2",
+												["text"] = "pa_boat_planks_02.m2",
+											}, -- [7]
+										},
+									}, -- [17]
+									{
+										["value"] = "bonsei",
+										["text"] = "bonsei",
+										["children"] = {
+											{
+												["value"] = "pa_bonsei_tree_02.m2",
+												["text"] = "pa_bonsei_tree_02.m2",
+											}, -- [1]
+										},
+									}, -- [18]
+									{
+										["value"] = "books",
+										["text"] = "books",
+										["children"] = {
+											{
+												["value"] = "pa_book_01.m2",
+												["text"] = "pa_book_01.m2",
+											}, -- [1]
+											{
+												["value"] = "pa_book_02.m2",
+												["text"] = "pa_book_02.m2",
+											}, -- [2]
+											{
+												["value"] = "pa_book_03.m2",
+												["text"] = "pa_book_03.m2",
+											}, -- [3]
+											{
+												["value"] = "pa_book_04.m2",
+												["text"] = "pa_book_04.m2",
+											}, -- [4]
+											{
+												["value"] = "pa_book_05.m2",
+												["text"] = "pa_book_05.m2",
+											}, -- [5]
+											{
+												["value"] = "pa_book_06.m2",
+												["text"] = "pa_book_06.m2",
+											}, -- [6]
+											{
+												["value"] = "pa_book_07.m2",
+												["text"] = "pa_book_07.m2",
+											}, -- [7]
+											{
+												["value"] = "pa_book_08.m2",
+												["text"] = "pa_book_08.m2",
+											}, -- [8]
+											{
+												["value"] = "pa_book_open_01.m2",
+												["text"] = "pa_book_open_01.m2",
+											}, -- [9]
+											{
+												["value"] = "pa_book_open_02.m2",
+												["text"] = "pa_book_open_02.m2",
+											}, -- [10]
+											{
+												["value"] = "pa_book_open_03.m2",
+												["text"] = "pa_book_open_03.m2",
+											}, -- [11]
+											{
+												["value"] = "pa_book_open_05.m2",
+												["text"] = "pa_book_open_05.m2",
+											}, -- [12]
+											{
+												["value"] = "pa_book_open_06.m2",
+												["text"] = "pa_book_open_06.m2",
+											}, -- [13]
+											{
+												["value"] = "pa_book_open_07.m2",
+												["text"] = "pa_book_open_07.m2",
+											}, -- [14]
+											{
+												["value"] = "pa_book_open_08.m2",
+												["text"] = "pa_book_open_08.m2",
+											}, -- [15]
+											{
+												["value"] = "pa_book_unbound_03.m2",
+												["text"] = "pa_book_unbound_03.m2",
+											}, -- [16]
+											{
+												["value"] = "pa_book_unbound_04.m2",
+												["text"] = "pa_book_unbound_04.m2",
+											}, -- [17]
+											{
+												["value"] = "pa_book_unbound_05.m2",
+												["text"] = "pa_book_unbound_05.m2",
+											}, -- [18]
+											{
+												["value"] = "pa_book_unbound_07.m2",
+												["text"] = "pa_book_unbound_07.m2",
+											}, -- [19]
+											{
+												["value"] = "pa_book_unbound_08.m2",
+												["text"] = "pa_book_unbound_08.m2",
+											}, -- [20]
+											{
+												["value"] = "pa_book_wooden_01.m2",
+												["text"] = "pa_book_wooden_01.m2",
+											}, -- [21]
+											{
+												["value"] = "pa_book_wooden_02.m2",
+												["text"] = "pa_book_wooden_02.m2",
+											}, -- [22]
+											{
+												["value"] = "pa_book_wooden_03.m2",
+												["text"] = "pa_book_wooden_03.m2",
+											}, -- [23]
+											{
+												["value"] = "pa_book_wooden_05.m2",
+												["text"] = "pa_book_wooden_05.m2",
+											}, -- [24]
+											{
+												["value"] = "pa_book_wooden_06.m2",
+												["text"] = "pa_book_wooden_06.m2",
+											}, -- [25]
+											{
+												["value"] = "pa_scroll_wooden_02.m2",
+												["text"] = "pa_scroll_wooden_02.m2",
+											}, -- [26]
+											{
+												["value"] = "pa_scroll_wooden_05.m2",
+												["text"] = "pa_scroll_wooden_05.m2",
+											}, -- [27]
+											{
+												["value"] = "pa_scroll_wooden_huge_01.m2",
+												["text"] = "pa_scroll_wooden_huge_01.m2",
+											}, -- [28]
+											{
+												["value"] = "pa_scroll_wooden_huge_02.m2",
+												["text"] = "pa_scroll_wooden_huge_02.m2",
+											}, -- [29]
+											{
+												["value"] = "pa_scroll_wooden_huge_03.m2",
+												["text"] = "pa_scroll_wooden_huge_03.m2",
+											}, -- [30]
+										},
+									}, -- [19]
+									{
+										["value"] = "brawlgar_bar.m2",
+										["text"] = "brawlgar_bar.m2",
+									}, -- [20]
+									{
+										["value"] = "brawlgar_tablechairs.m2",
+										["text"] = "brawlgar_tablechairs.m2",
+									}, -- [21]
+									{
+										["value"] = "brazier",
+										["text"] = "brazier",
+										["children"] = {
+											{
+												["value"] = "pa_brazier_01.m2",
+												["text"] = "pa_brazier_01.m2",
+											}, -- [1]
+											{
+												["value"] = "pa_brazier_01blue.m2",
+												["text"] = "pa_brazier_01blue.m2",
+											}, -- [2]
+											{
+												["value"] = "pa_brazier_01purple.m2",
+												["text"] = "pa_brazier_01purple.m2",
+											}, -- [3]
+											{
+												["value"] = "pa_brazier_01red.m2",
+												["text"] = "pa_brazier_01red.m2",
+											}, -- [4]
+											{
+												["value"] = "pa_brazier_rural.m2",
+												["text"] = "pa_brazier_rural.m2",
+											}, -- [5]
+										},
+									}, -- [22]
+									{
+										["value"] = "brewfather",
+										["text"] = "brewfather",
+										["children"] = {
+											{
+												["value"] = "pa_brewfather_01.m2",
+												["text"] = "pa_brewfather_01.m2",
+											}, -- [1]
+											{
+												["value"] = "pa_brewfather_01stone.m2",
+												["text"] = "pa_brewfather_01stone.m2",
+											}, -- [2]
+											{
+												["value"] = "pa_brewfather_02stone.m2",
+												["text"] = "pa_brewfather_02stone.m2",
+											}, -- [3]
+											{
+												["value"] = "pa_brewfather_03.m2",
+												["text"] = "pa_brewfather_03.m2",
+											}, -- [4]
+										},
+									}, -- [23]
+									{
+										["value"] = "cage",
+										["text"] = "cage",
+										["children"] = {
+											{
+												["value"] = "pa_cage_01.m2",
+												["text"] = "pa_cage_01.m2",
+											}, -- [1]
+										},
+									}, -- [24]
+									{
+										["value"] = "campfire",
+										["text"] = "campfire",
+										["children"] = {
+											{
+												["value"] = "pa_bonfire.m2",
+												["text"] = "pa_bonfire.m2",
+											}, -- [1]
+											{
+												["value"] = "pa_campfire_01.m2",
+												["text"] = "pa_campfire_01.m2",
+											}, -- [2]
+											{
+												["value"] = "pa_campfire_01_nosmoke.m2",
+												["text"] = "pa_campfire_01_nosmoke.m2",
+											}, -- [3]
+											{
+												["value"] = "pa_campfire_wind_01.m2",
+												["text"] = "pa_campfire_wind_01.m2",
+											}, -- [4]
+										},
+									}, -- [25]
+									{
+										["value"] = "carrot",
+										["text"] = "carrot",
+										["children"] = {
+											{
+												["value"] = "pa_carrotunderground.m2",
+												["text"] = "pa_carrotunderground.m2",
+											}, -- [1]
+										},
+									}, -- [26]
+									{
+										["value"] = "cart",
+										["text"] = "cart",
+										["children"] = {
+											{
+												["value"] = "pa_cart_01.m2",
+												["text"] = "pa_cart_01.m2",
+											}, -- [1]
+											{
+												["value"] = "pa_cart_01_vehicle.m2",
+												["text"] = "pa_cart_01_vehicle.m2",
+											}, -- [2]
+											{
+												["value"] = "pa_cart_02.m2",
+												["text"] = "pa_cart_02.m2",
+											}, -- [3]
+											{
+												["value"] = "pa_cart_beam.m2",
+												["text"] = "pa_cart_beam.m2",
+											}, -- [4]
+											{
+												["value"] = "pa_cart_husk.m2",
+												["text"] = "pa_cart_husk.m2",
+											}, -- [5]
+											{
+												["value"] = "pa_cart_underconstruction.m2",
+												["text"] = "pa_cart_underconstruction.m2",
+											}, -- [6]
+											{
+												["value"] = "pa_cart_wheel.m2",
+												["text"] = "pa_cart_wheel.m2",
+											}, -- [7]
+										},
+									}, -- [27]
+									{
+										["value"] = "chair",
+										["text"] = "chair",
+										["children"] = {
+											{
+												["value"] = "pa_chair_01.m2",
+												["text"] = "pa_chair_01.m2",
+											}, -- [1]
+										},
+									}, -- [28]
+									{
+										["value"] = "cloudserpentegg",
+										["text"] = "cloudserpentegg",
+										["children"] = {
+											{
+												["value"] = "pa_cloudserpent_egg_black.m2",
+												["text"] = "pa_cloudserpent_egg_black.m2",
+											}, -- [1]
+											{
+												["value"] = "pa_cloudserpent_egg_blue.m2",
+												["text"] = "pa_cloudserpent_egg_blue.m2",
+											}, -- [2]
+											{
+												["value"] = "pa_cloudserpent_egg_gold.m2",
+												["text"] = "pa_cloudserpent_egg_gold.m2",
+											}, -- [3]
+											{
+												["value"] = "pa_cloudserpent_egg_green.m2",
+												["text"] = "pa_cloudserpent_egg_green.m2",
+											}, -- [4]
+											{
+												["value"] = "pa_cloudserpent_egg_red.m2",
+												["text"] = "pa_cloudserpent_egg_red.m2",
+											}, -- [5]
+										},
+									}, -- [29]
+									{
+										["value"] = "cookware",
+										["text"] = "cookware",
+										["children"] = {
+											{
+												["value"] = "pa_bowl_01.m2",
+												["text"] = "pa_bowl_01.m2",
+											}, -- [1]
+											{
+												["value"] = "pa_ladle_01.m2",
+												["text"] = "pa_ladle_01.m2",
+											}, -- [2]
+											{
+												["value"] = "pa_oven_01.m2",
+												["text"] = "pa_oven_01.m2",
+											}, -- [3]
+											{
+												["value"] = "pa_pan_02.m2",
+												["text"] = "pa_pan_02.m2",
+											}, -- [4]
+											{
+												["value"] = "pa_pan_04.m2",
+												["text"] = "pa_pan_04.m2",
+											}, -- [5]
+											{
+												["value"] = "pa_spoon_01.m2",
+												["text"] = "pa_spoon_01.m2",
+											}, -- [6]
+										},
+									}, -- [30]
+									{
+										["value"] = "crate",
+										["text"] = "crate",
+										["children"] = {
+											{
+												["value"] = "pa_crate_01.m2",
+												["text"] = "pa_crate_01.m2",
+											}, -- [1]
+											{
+												["value"] = "pa_crate_02.m2",
+												["text"] = "pa_crate_02.m2",
+											}, -- [2]
+											{
+												["value"] = "pa_crate_04.m2",
+												["text"] = "pa_crate_04.m2",
+											}, -- [3]
+											{
+												["value"] = "pa_crate_04_lid.m2",
+												["text"] = "pa_crate_04_lid.m2",
+											}, -- [4]
+											{
+												["value"] = "pa_crate_04_open.m2",
+												["text"] = "pa_crate_04_open.m2",
+											}, -- [5]
+											{
+												["value"] = "pa_crate_05.m2",
+												["text"] = "pa_crate_05.m2",
+											}, -- [6]
+											{
+												["value"] = "pa_crate_05_open.m2",
+												["text"] = "pa_crate_05_open.m2",
+											}, -- [7]
+											{
+												["value"] = "pa_crate_06.m2",
+												["text"] = "pa_crate_06.m2",
+											}, -- [8]
+											{
+												["value"] = "pa_crate_06_opened.m2",
+												["text"] = "pa_crate_06_opened.m2",
+											}, -- [9]
+											{
+												["value"] = "pa_crate_huojin_horde_01.m2",
+												["text"] = "pa_crate_huojin_horde_01.m2",
+											}, -- [10]
+											{
+												["value"] = "pa_crate_huojin_horde_01_lid.m2",
+												["text"] = "pa_crate_huojin_horde_01_lid.m2",
+											}, -- [11]
+											{
+												["value"] = "pa_crate_huojin_horde_01_open.m2",
+												["text"] = "pa_crate_huojin_horde_01_open.m2",
+											}, -- [12]
+											{
+												["value"] = "pa_crate_huojin_horde_02.m2",
+												["text"] = "pa_crate_huojin_horde_02.m2",
+											}, -- [13]
+											{
+												["value"] = "pa_crate_huojin_horde_02_open.m2",
+												["text"] = "pa_crate_huojin_horde_02_open.m2",
+											}, -- [14]
+											{
+												["value"] = "pa_crate_huojin_traditional_02.m2",
+												["text"] = "pa_crate_huojin_traditional_02.m2",
+											}, -- [15]
+											{
+												["value"] = "pa_crate_tushui_alliance_01.m2",
+												["text"] = "pa_crate_tushui_alliance_01.m2",
+											}, -- [16]
+											{
+												["value"] = "pa_crate_tushui_alliance_01_lid.m2",
+												["text"] = "pa_crate_tushui_alliance_01_lid.m2",
+											}, -- [17]
+											{
+												["value"] = "pa_crate_tushui_alliance_01_open.m2",
+												["text"] = "pa_crate_tushui_alliance_01_open.m2",
+											}, -- [18]
+											{
+												["value"] = "pa_crate_tushui_alliance_02.m2",
+												["text"] = "pa_crate_tushui_alliance_02.m2",
+											}, -- [19]
+											{
+												["value"] = "pa_crate_tushui_alliance_02_lid.m2",
+												["text"] = "pa_crate_tushui_alliance_02_lid.m2",
+											}, -- [20]
+											{
+												["value"] = "pa_crate_tushui_alliance_02_open.m2",
+												["text"] = "pa_crate_tushui_alliance_02_open.m2",
+											}, -- [21]
+											{
+												["value"] = "pa_crate_wrecked_02.m2",
+												["text"] = "pa_crate_wrecked_02.m2",
+											}, -- [22]
+											{
+												["value"] = "pa_crate_wrecked_05.m2",
+												["text"] = "pa_crate_wrecked_05.m2",
+											}, -- [23]
+											{
+												["value"] = "pa_crate_wrecked_06.m2",
+												["text"] = "pa_crate_wrecked_06.m2",
+											}, -- [24]
+										},
+									}, -- [31]
+									{
+										["value"] = "debris",
+										["text"] = "debris",
+										["children"] = {
+											{
+												["value"] = "pa_debrispile_01.m2",
+												["text"] = "pa_debrispile_01.m2",
+											}, -- [1]
+											{
+												["value"] = "pa_debrispile_02.m2",
+												["text"] = "pa_debrispile_02.m2",
+											}, -- [2]
+											{
+												["value"] = "pa_debrispile_02_burning.m2",
+												["text"] = "pa_debrispile_02_burning.m2",
+											}, -- [3]
+											{
+												["value"] = "pa_debrispile_fire.m2",
+												["text"] = "pa_debrispile_fire.m2",
+											}, -- [4]
+										},
+									}, -- [32]
+									{
+										["value"] = "desk",
+										["text"] = "desk",
+										["children"] = {
+											{
+												["value"] = "pa_easttemple_desk_01.m2",
+												["text"] = "pa_easttemple_desk_01.m2",
+											}, -- [1]
+										},
+									}, -- [33]
+									{
+										["value"] = "drowningsigns",
+										["text"] = "drowningsigns",
+										["children"] = {
+											{
+												["value"] = "pa_drowning_sign_crane.m2",
+												["text"] = "pa_drowning_sign_crane.m2",
+											}, -- [1]
+											{
+												["value"] = "pa_drowning_sign_frog.m2",
+												["text"] = "pa_drowning_sign_frog.m2",
+											}, -- [2]
+											{
+												["value"] = "pa_drowning_sign_turtle.m2",
+												["text"] = "pa_drowning_sign_turtle.m2",
+											}, -- [3]
+										},
+									}, -- [34]
+									{
+										["value"] = "fireflyjar",
+										["text"] = "fireflyjar",
+										["children"] = {
+											{
+												["value"] = "pa_firefly_jar.m2",
+												["text"] = "pa_firefly_jar.m2",
+											}, -- [1]
+										},
+									}, -- [35]
+									{
+										["value"] = "fireplace",
+										["text"] = "fireplace",
+										["children"] = {
+											{
+												["value"] = "pa_fireplace_01.m2",
+												["text"] = "pa_fireplace_01.m2",
+											}, -- [1]
+										},
+									}, -- [36]
+									{
+										["value"] = "fireworklauncher",
+										["text"] = "fireworklauncher",
+										["children"] = {
+											{
+												["value"] = "pa_fireworklauncher01.m2",
+												["text"] = "pa_fireworklauncher01.m2",
+											}, -- [1]
+										},
+									}, -- [37]
+									{
+										["value"] = "fishing",
+										["text"] = "fishing",
+										["children"] = {
+											{
+												["value"] = "pa_fishing_octopusstand_01.m2",
+												["text"] = "pa_fishing_octopusstand_01.m2",
+											}, -- [1]
+											{
+												["value"] = "pa_fishing_trap_01.m2",
+												["text"] = "pa_fishing_trap_01.m2",
+											}, -- [2]
+											{
+												["value"] = "pa_fishing_trapbait_01.m2",
+												["text"] = "pa_fishing_trapbait_01.m2",
+											}, -- [3]
+											{
+												["value"] = "pa_fishing_trapcrabs_01.m2",
+												["text"] = "pa_fishing_trapcrabs_01.m2",
+											}, -- [4]
+											{
+												["value"] = "pa_ropecoil_mound_01.m2",
+												["text"] = "pa_ropecoil_mound_01.m2",
+											}, -- [5]
+										},
+									}, -- [38]
+									{
+										["value"] = "flightroost",
+										["text"] = "flightroost",
+										["children"] = {
+											{
+												["value"] = "pa_flightroost_02.m2",
+												["text"] = "pa_flightroost_02.m2",
+											}, -- [1]
+										},
+									}, -- [39]
+									{
+										["value"] = "forge",
+										["text"] = "forge",
+										["children"] = {
+											{
+												["value"] = "pa_forge_01.m2",
+												["text"] = "pa_forge_01.m2",
+											}, -- [1]
+											{
+												["value"] = "pa_forge_tongs_01.m2",
+												["text"] = "pa_forge_tongs_01.m2",
+											}, -- [2]
+										},
+									}, -- [40]
+									{
+										["value"] = "fresco",
+										["text"] = "fresco",
+										["children"] = {
+											{
+												["value"] = "pa_shafresco_panel_01.m2",
+												["text"] = "pa_shafresco_panel_01.m2",
+											}, -- [1]
+											{
+												["value"] = "pa_shafresco_panel_02.m2",
+												["text"] = "pa_shafresco_panel_02.m2",
+											}, -- [2]
+											{
+												["value"] = "pa_shafresco_panel_03.m2",
+												["text"] = "pa_shafresco_panel_03.m2",
+											}, -- [3]
+										},
+									}, -- [41]
+									{
+										["value"] = "game",
+										["text"] = "game",
+										["children"] = {
+											{
+												["value"] = "pa_game_tiles02.m2",
+												["text"] = "pa_game_tiles02.m2",
+											}, -- [1]
+										},
+									}, -- [42]
+									{
+										["value"] = "gong",
+										["text"] = "gong",
+										["children"] = {
+											{
+												["value"] = "pa_gong_01.m2",
+												["text"] = "pa_gong_01.m2",
+											}, -- [1]
+											{
+												["value"] = "pa_mallet_01.m2",
+												["text"] = "pa_mallet_01.m2",
+											}, -- [2]
+										},
+									}, -- [43]
+									{
+										["value"] = "grain",
+										["text"] = "grain",
+										["children"] = {
+											{
+												["value"] = "pa_grain_pile_01.m2",
+												["text"] = "pa_grain_pile_01.m2",
+											}, -- [1]
+											{
+												["value"] = "pa_grain_pile_02.m2",
+												["text"] = "pa_grain_pile_02.m2",
+											}, -- [2]
+											{
+												["value"] = "pa_grain_pile_03.m2",
+												["text"] = "pa_grain_pile_03.m2",
+											}, -- [3]
+											{
+												["value"] = "pa_grainbasket_01.m2",
+												["text"] = "pa_grainbasket_01.m2",
+											}, -- [4]
+											{
+												["value"] = "pa_grainbasket_03.m2",
+												["text"] = "pa_grainbasket_03.m2",
+											}, -- [5]
+											{
+												["value"] = "pa_grainbasket_05.m2",
+												["text"] = "pa_grainbasket_05.m2",
+											}, -- [6]
+											{
+												["value"] = "pa_grainbasket_lid_01.m2",
+												["text"] = "pa_grainbasket_lid_01.m2",
+											}, -- [7]
+											{
+												["value"] = "pa_grainbasket_open_01.m2",
+												["text"] = "pa_grainbasket_open_01.m2",
+											}, -- [8]
+											{
+												["value"] = "pa_grainbasket_open_05.m2",
+												["text"] = "pa_grainbasket_open_05.m2",
+											}, -- [9]
+											{
+												["value"] = "pa_grainbucket_lid_02.m2",
+												["text"] = "pa_grainbucket_lid_02.m2",
+											}, -- [10]
+											{
+												["value"] = "pa_grainbucket_open_01.m2",
+												["text"] = "pa_grainbucket_open_01.m2",
+											}, -- [11]
+											{
+												["value"] = "pa_grainbucket_open_02.m2",
+												["text"] = "pa_grainbucket_open_02.m2",
+											}, -- [12]
+											{
+												["value"] = "pa_grainbucket_open_05.m2",
+												["text"] = "pa_grainbucket_open_05.m2",
+											}, -- [13]
+											{
+												["value"] = "pa_grainsack_01.m2",
+												["text"] = "pa_grainsack_01.m2",
+											}, -- [14]
+											{
+												["value"] = "pa_grainsack_02.m2",
+												["text"] = "pa_grainsack_02.m2",
+											}, -- [15]
+											{
+												["value"] = "pa_grainsack_03.m2",
+												["text"] = "pa_grainsack_03.m2",
+											}, -- [16]
+											{
+												["value"] = "pa_grainsack_04.m2",
+												["text"] = "pa_grainsack_04.m2",
+											}, -- [17]
+											{
+												["value"] = "pa_grainsack_open_01.m2",
+												["text"] = "pa_grainsack_open_01.m2",
+											}, -- [18]
+											{
+												["value"] = "pa_grainsack_open_02.m2",
+												["text"] = "pa_grainsack_open_02.m2",
+											}, -- [19]
+											{
+												["value"] = "pa_grainsack_open_03.m2",
+												["text"] = "pa_grainsack_open_03.m2",
+											}, -- [20]
+											{
+												["value"] = "pa_grainsack_open_04.m2",
+												["text"] = "pa_grainsack_open_04.m2",
+											}, -- [21]
+										},
+									}, -- [44]
+									{
+										["value"] = "gravestone",
+										["text"] = "gravestone",
+										["children"] = {
+											{
+												["value"] = "pa_gravestone_01.m2",
+												["text"] = "pa_gravestone_01.m2",
+											}, -- [1]
+											{
+												["value"] = "pa_gravestone_02.m2",
+												["text"] = "pa_gravestone_02.m2",
+											}, -- [2]
+											{
+												["value"] = "pa_gravestone_03.m2",
+												["text"] = "pa_gravestone_03.m2",
+											}, -- [3]
+											{
+												["value"] = "pa_gravestone_04.m2",
+												["text"] = "pa_gravestone_04.m2",
+											}, -- [4]
+											{
+												["value"] = "pa_gravestone_05.m2",
+												["text"] = "pa_gravestone_05.m2",
+											}, -- [5]
+											{
+												["value"] = "pa_gravestone_06.m2",
+												["text"] = "pa_gravestone_06.m2",
+											}, -- [6]
+											{
+												["value"] = "pa_gravestone_nobase_01.m2",
+												["text"] = "pa_gravestone_nobase_01.m2",
+											}, -- [7]
+											{
+												["value"] = "pa_gravestone_nobase_02.m2",
+												["text"] = "pa_gravestone_nobase_02.m2",
+											}, -- [8]
+											{
+												["value"] = "pa_gravestone_nobase_03.m2",
+												["text"] = "pa_gravestone_nobase_03.m2",
+											}, -- [9]
+											{
+												["value"] = "pa_graveyard_headstone_01.m2",
+												["text"] = "pa_graveyard_headstone_01.m2",
+											}, -- [10]
+											{
+												["value"] = "pa_graveyard_headstone_02.m2",
+												["text"] = "pa_graveyard_headstone_02.m2",
+											}, -- [11]
+											{
+												["value"] = "pa_graveyard_headstone_04.m2",
+												["text"] = "pa_graveyard_headstone_04.m2",
+											}, -- [12]
+											{
+												["value"] = "pa_graveyard_headstone_05.m2",
+												["text"] = "pa_graveyard_headstone_05.m2",
+											}, -- [13]
+										},
+									}, -- [45]
+									{
+										["value"] = "great_pandarianbanquet_generic.m2",
+										["text"] = "great_pandarianbanquet_generic.m2",
+									}, -- [46]
+									{
+										["value"] = "great_pandarianbanquet_grill.m2",
+										["text"] = "great_pandarianbanquet_grill.m2",
+									}, -- [47]
+									{
+										["value"] = "great_pandarianbanquet_oven.m2",
+										["text"] = "great_pandarianbanquet_oven.m2",
+									}, -- [48]
+									{
+										["value"] = "great_pandarianbanquet_pot.m2",
+										["text"] = "great_pandarianbanquet_pot.m2",
+									}, -- [49]
+									{
+										["value"] = "great_pandarianbanquet_steamer.m2",
+										["text"] = "great_pandarianbanquet_steamer.m2",
+									}, -- [50]
+									{
+										["value"] = "great_pandarianbanquet_still.m2",
+										["text"] = "great_pandarianbanquet_still.m2",
+									}, -- [51]
+									{
+										["value"] = "great_pandarianbanquet_wok.m2",
+										["text"] = "great_pandarianbanquet_wok.m2",
+									}, -- [52]
+									{
+										["value"] = "gse_dynamiteconsole.m2",
+										["text"] = "gse_dynamiteconsole.m2",
+									}, -- [53]
+									{
+										["value"] = "hangingcharm",
+										["text"] = "hangingcharm",
+										["children"] = {
+											{
+												["value"] = "pa_hangingcharm_long_01.m2",
+												["text"] = "pa_hangingcharm_long_01.m2",
+											}, -- [1]
+											{
+												["value"] = "pa_hangingcharm_long_01b.m2",
+												["text"] = "pa_hangingcharm_long_01b.m2",
+											}, -- [2]
+											{
+												["value"] = "pa_hangingcharm_long_04.m2",
+												["text"] = "pa_hangingcharm_long_04.m2",
+											}, -- [3]
+											{
+												["value"] = "pa_hangingcharm_short_01.m2",
+												["text"] = "pa_hangingcharm_short_01.m2",
+											}, -- [4]
+											{
+												["value"] = "pa_hangingcharm_short_01b.m2",
+												["text"] = "pa_hangingcharm_short_01b.m2",
+											}, -- [5]
+										},
+									}, -- [54]
+									{
+										["value"] = "hangingfood",
+										["text"] = "hangingfood",
+										["children"] = {
+											{
+												["value"] = "pa_garlic_01.m2",
+												["text"] = "pa_garlic_01.m2",
+											}, -- [1]
+											{
+												["value"] = "pa_hook_01.m2",
+												["text"] = "pa_hook_01.m2",
+											}, -- [2]
+											{
+												["value"] = "pa_pepper_single_01.m2",
+												["text"] = "pa_pepper_single_01.m2",
+											}, -- [3]
+											{
+												["value"] = "pa_pepper_single_02.m2",
+												["text"] = "pa_pepper_single_02.m2",
+											}, -- [4]
+											{
+												["value"] = "pa_pepper_single_03.m2",
+												["text"] = "pa_pepper_single_03.m2",
+											}, -- [5]
+											{
+												["value"] = "pa_peppers_01.m2",
+												["text"] = "pa_peppers_01.m2",
+											}, -- [6]
+										},
+									}, -- [55]
+									{
+										["value"] = "haybale",
+										["text"] = "haybale",
+										["children"] = {
+											{
+												["value"] = "pa_haybale_01.m2",
+												["text"] = "pa_haybale_01.m2",
+											}, -- [1]
+										},
+									}, -- [56]
+									{
+										["value"] = "incense",
+										["text"] = "incense",
+										["children"] = {
+											{
+												["value"] = "pa_incensestick_01bundle.m2",
+												["text"] = "pa_incensestick_01bundle.m2",
+											}, -- [1]
+											{
+												["value"] = "pa_incensestick_01burn.m2",
+												["text"] = "pa_incensestick_01burn.m2",
+											}, -- [2]
+											{
+												["value"] = "pa_incensestick_01burn2.m2",
+												["text"] = "pa_incensestick_01burn2.m2",
+											}, -- [3]
+											{
+												["value"] = "pa_incensestick_01unburnt.m2",
+												["text"] = "pa_incensestick_01unburnt.m2",
+											}, -- [4]
+										},
+									}, -- [57]
+									{
+										["value"] = "inn",
+										["text"] = "inn",
+										["children"] = {
+											{
+												["value"] = "pa_innbench_01.m2",
+												["text"] = "pa_innbench_01.m2",
+											}, -- [1]
+											{
+												["value"] = "pa_inntable_01.m2",
+												["text"] = "pa_inntable_01.m2",
+											}, -- [2]
+										},
+									}, -- [58]
+									{
+										["value"] = "jademinecart",
+										["text"] = "jademinecart",
+										["children"] = {
+											{
+												["value"] = "pa_jademinecart_01.m2",
+												["text"] = "pa_jademinecart_01.m2",
+											}, -- [1]
+											{
+												["value"] = "pa_jademinecart_01_anim.m2",
+												["text"] = "pa_jademinecart_01_anim.m2",
+											}, -- [2]
+										},
+									}, -- [59]
+									{
+										["value"] = "keg",
+										["text"] = "keg",
+										["children"] = {
+											{
+												["value"] = "pa_keg_01.m2",
+												["text"] = "pa_keg_01.m2",
+											}, -- [1]
+											{
+												["value"] = "pa_keg_01u.m2",
+												["text"] = "pa_keg_01u.m2",
+											}, -- [2]
+											{
+												["value"] = "pa_keg_02.m2",
+												["text"] = "pa_keg_02.m2",
+											}, -- [3]
+											{
+												["value"] = "pa_keg_02u.m2",
+												["text"] = "pa_keg_02u.m2",
+											}, -- [4]
+											{
+												["value"] = "pa_keg_04.m2",
+												["text"] = "pa_keg_04.m2",
+											}, -- [5]
+											{
+												["value"] = "pa_keg_04u.m2",
+												["text"] = "pa_keg_04u.m2",
+											}, -- [6]
+											{
+												["value"] = "pa_keg_05.m2",
+												["text"] = "pa_keg_05.m2",
+											}, -- [7]
+											{
+												["value"] = "pa_keg_05u.m2",
+												["text"] = "pa_keg_05u.m2",
+											}, -- [8]
+											{
+												["value"] = "pa_keg_08.m2",
+												["text"] = "pa_keg_08.m2",
+											}, -- [9]
+											{
+												["value"] = "pa_keg_10u.m2",
+												["text"] = "pa_keg_10u.m2",
+											}, -- [10]
+											{
+												["value"] = "pa_keg_12u.m2",
+												["text"] = "pa_keg_12u.m2",
+											}, -- [11]
+											{
+												["value"] = "pa_keg_13.m2",
+												["text"] = "pa_keg_13.m2",
+											}, -- [12]
+											{
+												["value"] = "pa_keg_14.m2",
+												["text"] = "pa_keg_14.m2",
+											}, -- [13]
+											{
+												["value"] = "pa_keg_15u.m2",
+												["text"] = "pa_keg_15u.m2",
+											}, -- [14]
+											{
+												["value"] = "pa_keg_16.m2",
+												["text"] = "pa_keg_16.m2",
+											}, -- [15]
+											{
+												["value"] = "pa_keg_16u.m2",
+												["text"] = "pa_keg_16u.m2",
+											}, -- [16]
+											{
+												["value"] = "pa_keg_deluxe_01u.m2",
+												["text"] = "pa_keg_deluxe_01u.m2",
+											}, -- [17]
+											{
+												["value"] = "pa_keg_deluxe_02u.m2",
+												["text"] = "pa_keg_deluxe_02u.m2",
+											}, -- [18]
+											{
+												["value"] = "pa_keg_deluxe_04u.m2",
+												["text"] = "pa_keg_deluxe_04u.m2",
+											}, -- [19]
+											{
+												["value"] = "pa_keg_deluxe_05u.m2",
+												["text"] = "pa_keg_deluxe_05u.m2",
+											}, -- [20]
+											{
+												["value"] = "pa_keg_deluxe_06u.m2",
+												["text"] = "pa_keg_deluxe_06u.m2",
+											}, -- [21]
+											{
+												["value"] = "pa_keg_deluxe_07u.m2",
+												["text"] = "pa_keg_deluxe_07u.m2",
+											}, -- [22]
+											{
+												["value"] = "pa_keg_deluxe_08u.m2",
+												["text"] = "pa_keg_deluxe_08u.m2",
+											}, -- [23]
+											{
+												["value"] = "pa_keg_stand01.m2",
+												["text"] = "pa_keg_stand01.m2",
+											}, -- [24]
+											{
+												["value"] = "pa_keg_stand02.m2",
+												["text"] = "pa_keg_stand02.m2",
+											}, -- [25]
+										},
+									}, -- [60]
+									{
+										["value"] = "kitchentable",
+										["text"] = "kitchentable",
+										["children"] = {
+											{
+												["value"] = "pa_kitchentable_01.m2",
+												["text"] = "pa_kitchentable_01.m2",
+											}, -- [1]
+										},
+									}, -- [61]
+									{
+										["value"] = "kungfugear",
+										["text"] = "kungfugear",
+										["children"] = {
+											{
+												["value"] = "pa_kungfugear_01.m2",
+												["text"] = "pa_kungfugear_01.m2",
+											}, -- [1]
+											{
+												["value"] = "pa_kungfugear_bag_left.m2",
+												["text"] = "pa_kungfugear_bag_left.m2",
+											}, -- [2]
+										},
+									}, -- [62]
+									{
+										["value"] = "kunlai",
+										["text"] = "kunlai",
+										["children"] = {
+											{
+												["value"] = "pa_kunlai_fencepost_01.m2",
+												["text"] = "pa_kunlai_fencepost_01.m2",
+											}, -- [1]
+											{
+												["value"] = "pa_kunlairoadlamp_02.m2",
+												["text"] = "pa_kunlairoadlamp_02.m2",
+											}, -- [2]
+											{
+												["value"] = "pa_kunlairoadsign_01.m2",
+												["text"] = "pa_kunlairoadsign_01.m2",
+											}, -- [3]
+											{
+												["value"] = "pa_kunlairoadsign_post_01.m2",
+												["text"] = "pa_kunlairoadsign_post_01.m2",
+											}, -- [4]
+											{
+												["value"] = "pa_kunlairoadsign_sign_01.m2",
+												["text"] = "pa_kunlairoadsign_sign_01.m2",
+											}, -- [5]
+										},
+									}, -- [63]
+									{
+										["value"] = "ladder",
+										["text"] = "ladder",
+										["children"] = {
+											{
+												["value"] = "pa_ladder_01.m2",
+												["text"] = "pa_ladder_01.m2",
+											}, -- [1]
+										},
+									}, -- [64]
+									{
+										["value"] = "lamps_outdoor_stone",
+										["text"] = "lamps_outdoor_stone",
+										["children"] = {
+											{
+												["value"] = "pa_lamps_outdoor_stone_01.m2",
+												["text"] = "pa_lamps_outdoor_stone_01.m2",
+											}, -- [1]
+										},
+									}, -- [65]
+									{
+										["value"] = "lamps_outdoors_wood",
+										["text"] = "lamps_outdoors_wood",
+										["children"] = {
+											{
+												["value"] = "pa_lamps_outdoors_wood_lamponly_01.m2",
+												["text"] = "pa_lamps_outdoors_wood_lamponly_01.m2",
+											}, -- [1]
+										},
+									}, -- [66]
+									{
+										["value"] = "lantern",
+										["text"] = "lantern",
+										["children"] = {
+											{
+												["value"] = "pa_lantern_floating_01.m2",
+												["text"] = "pa_lantern_floating_01.m2",
+											}, -- [1]
+											{
+												["value"] = "pa_lantern_floating_01_destroyed.m2",
+												["text"] = "pa_lantern_floating_01_destroyed.m2",
+											}, -- [2]
+										},
+									}, -- [67]
+									{
+										["value"] = "mailbox",
+										["text"] = "mailbox",
+										["children"] = {
+											{
+												["value"] = "pa_mailbox_01.m2",
+												["text"] = "pa_mailbox_01.m2",
+											}, -- [1]
+										},
+									}, -- [68]
+									{
+										["value"] = "mugs",
+										["text"] = "mugs",
+										["children"] = {
+											{
+												["value"] = "pa_mug_01.m2",
+												["text"] = "pa_mug_01.m2",
+											}, -- [1]
+											{
+												["value"] = "pa_mug_02.m2",
+												["text"] = "pa_mug_02.m2",
+											}, -- [2]
+											{
+												["value"] = "pa_mug_03.m2",
+												["text"] = "pa_mug_03.m2",
+											}, -- [3]
+											{
+												["value"] = "pa_mug_04.m2",
+												["text"] = "pa_mug_04.m2",
+											}, -- [4]
+											{
+												["value"] = "pa_mug_05.m2",
+												["text"] = "pa_mug_05.m2",
+											}, -- [5]
+											{
+												["value"] = "pa_mug_06.m2",
+												["text"] = "pa_mug_06.m2",
+											}, -- [6]
+											{
+												["value"] = "pa_mug_bamboo_01.m2",
+												["text"] = "pa_mug_bamboo_01.m2",
+											}, -- [7]
+											{
+												["value"] = "pa_mug_bamboo_02.m2",
+												["text"] = "pa_mug_bamboo_02.m2",
+											}, -- [8]
+											{
+												["value"] = "pa_mug_bamboo_03.m2",
+												["text"] = "pa_mug_bamboo_03.m2",
+											}, -- [9]
+											{
+												["value"] = "pa_mug_bamboo_04.m2",
+												["text"] = "pa_mug_bamboo_04.m2",
+											}, -- [10]
+											{
+												["value"] = "pa_mug_bamboo_05.m2",
+												["text"] = "pa_mug_bamboo_05.m2",
+											}, -- [11]
+										},
+									}, -- [69]
+									{
+										["value"] = "nd_alliancegunship_doodad.m2",
+										["text"] = "nd_alliancegunship_doodad.m2",
+									}, -- [70]
+									{
+										["value"] = "nd_hordegunship_doodad.m2",
+										["text"] = "nd_hordegunship_doodad.m2",
+									}, -- [71]
+									{
+										["value"] = "pa_celestialmallet_head.m2",
+										["text"] = "pa_celestialmallet_head.m2",
+									}, -- [72]
+									{
+										["value"] = "pa_cinematichammer.m2",
+										["text"] = "pa_cinematichammer.m2",
+									}, -- [73]
+									{
+										["value"] = "pa_claycask.m2",
+										["text"] = "pa_claycask.m2",
+									}, -- [74]
+									{
+										["value"] = "pa_dias.m2",
+										["text"] = "pa_dias.m2",
+									}, -- [75]
+									{
+										["value"] = "pa_dragonnest_01.m2",
+										["text"] = "pa_dragonnest_01.m2",
+									}, -- [76]
+									{
+										["value"] = "pa_fence_rope_01.m2",
+										["text"] = "pa_fence_rope_01.m2",
+									}, -- [77]
+									{
+										["value"] = "pa_food_bakedfish_01.m2",
+										["text"] = "pa_food_bakedfish_01.m2",
+									}, -- [78]
+									{
+										["value"] = "pa_food_ribs_01.m2",
+										["text"] = "pa_food_ribs_01.m2",
+									}, -- [79]
+									{
+										["value"] = "pa_food_soup_02.m2",
+										["text"] = "pa_food_soup_02.m2",
+									}, -- [80]
+									{
+										["value"] = "pa_food_steamedsalmon_02.m2",
+										["text"] = "pa_food_steamedsalmon_02.m2",
+									}, -- [81]
+									{
+										["value"] = "pa_food_tea_01.m2",
+										["text"] = "pa_food_tea_01.m2",
+									}, -- [82]
+									{
+										["value"] = "pa_heartofysaarj2.m2",
+										["text"] = "pa_heartofysaarj2.m2",
+									}, -- [83]
+									{
+										["value"] = "pa_heartofysaarj2_hanging.m2",
+										["text"] = "pa_heartofysaarj2_hanging.m2",
+									}, -- [84]
+									{
+										["value"] = "pa_heartofysaarj_container.m2",
+										["text"] = "pa_heartofysaarj_container.m2",
+									}, -- [85]
+									{
+										["value"] = "pa_hopsack.m2",
+										["text"] = "pa_hopsack.m2",
+									}, -- [86]
+									{
+										["value"] = "pa_raft_1.m2",
+										["text"] = "pa_raft_1.m2",
+									}, -- [87]
+									{
+										["value"] = "pa_yakwash_brushes.m2",
+										["text"] = "pa_yakwash_brushes.m2",
+									}, -- [88]
+									{
+										["value"] = "pandarianbanquet_generic.m2",
+										["text"] = "pandarianbanquet_generic.m2",
+									}, -- [89]
+									{
+										["value"] = "pandarianbanquet_grill.m2",
+										["text"] = "pandarianbanquet_grill.m2",
+									}, -- [90]
+									{
+										["value"] = "pandarianbanquet_oven.m2",
+										["text"] = "pandarianbanquet_oven.m2",
+									}, -- [91]
+									{
+										["value"] = "pandarianbanquet_pot.m2",
+										["text"] = "pandarianbanquet_pot.m2",
+									}, -- [92]
+									{
+										["value"] = "pandarianbanquet_steamer.m2",
+										["text"] = "pandarianbanquet_steamer.m2",
+									}, -- [93]
+									{
+										["value"] = "pandarianbanquet_still.m2",
+										["text"] = "pandarianbanquet_still.m2",
+									}, -- [94]
+									{
+										["value"] = "pandarianbanquet_wok.m2",
+										["text"] = "pandarianbanquet_wok.m2",
+									}, -- [95]
+									{
+										["value"] = "paper",
+										["text"] = "paper",
+										["children"] = {
+											{
+												["value"] = "pa_bundledpaper_02.m2",
+												["text"] = "pa_bundledpaper_02.m2",
+											}, -- [1]
+										},
+									}, -- [96]
+									{
+										["value"] = "playerfarm",
+										["text"] = "playerfarm",
+										["children"] = {
+											{
+												["value"] = "pa_antique_bugsprayer.m2",
+												["text"] = "pa_antique_bugsprayer.m2",
+											}, -- [1]
+											{
+												["value"] = "pa_farm_bellsofharmony01.m2",
+												["text"] = "pa_farm_bellsofharmony01.m2",
+											}, -- [2]
+											{
+												["value"] = "pa_farm_bellsofharmony02.m2",
+												["text"] = "pa_farm_bellsofharmony02.m2",
+											}, -- [3]
+											{
+												["value"] = "pa_farm_enigmaseed01.m2",
+												["text"] = "pa_farm_enigmaseed01.m2",
+											}, -- [4]
+											{
+												["value"] = "pa_farm_magebulb01.m2",
+												["text"] = "pa_farm_magebulb01.m2",
+											}, -- [5]
+											{
+												["value"] = "pa_farm_magebulb02.m2",
+												["text"] = "pa_farm_magebulb02.m2",
+											}, -- [6]
+											{
+												["value"] = "pa_farm_raptorleaf01.m2",
+												["text"] = "pa_farm_raptorleaf01.m2",
+											}, -- [7]
+											{
+												["value"] = "pa_farm_raptorleaf02.m2",
+												["text"] = "pa_farm_raptorleaf02.m2",
+											}, -- [8]
+											{
+												["value"] = "pa_farm_snakeroot01.m2",
+												["text"] = "pa_farm_snakeroot01.m2",
+											}, -- [9]
+											{
+												["value"] = "pa_farm_snakeroot02.m2",
+												["text"] = "pa_farm_snakeroot02.m2",
+											}, -- [10]
+											{
+												["value"] = "pa_farm_windshearcactus01.m2",
+												["text"] = "pa_farm_windshearcactus01.m2",
+											}, -- [11]
+											{
+												["value"] = "pa_farm_windshearcactus02.m2",
+												["text"] = "pa_farm_windshearcactus02.m2",
+											}, -- [12]
+											{
+												["value"] = "pa_farmsoil_tilled.m2",
+												["text"] = "pa_farmsoil_tilled.m2",
+											}, -- [13]
+											{
+												["value"] = "pa_farmsoil_untilled.m2",
+												["text"] = "pa_farmsoil_untilled.m2",
+											}, -- [14]
+											{
+												["value"] = "pa_pulse_wave_emitter.m2",
+												["text"] = "pa_pulse_wave_emitter.m2",
+											}, -- [15]
+											{
+												["value"] = "pa_rusty_wateringcan_01.m2",
+												["text"] = "pa_rusty_wateringcan_01.m2",
+											}, -- [16]
+										},
+									}, -- [97]
+									{
+										["value"] = "plow",
+										["text"] = "plow",
+										["children"] = {
+											{
+												["value"] = "pa_plow_01.m2",
+												["text"] = "pa_plow_01.m2",
+											}, -- [1]
+										},
+									}, -- [98]
+									{
+										["value"] = "pot",
+										["text"] = "pot",
+										["children"] = {
+											{
+												["value"] = "pa_pot_01.m2",
+												["text"] = "pa_pot_01.m2",
+											}, -- [1]
+											{
+												["value"] = "pa_pot_empty_02.m2",
+												["text"] = "pa_pot_empty_02.m2",
+											}, -- [2]
+										},
+									}, -- [99]
+									{
+										["value"] = "punchingtarget",
+										["text"] = "punchingtarget",
+										["children"] = {
+											{
+												["value"] = "pa_punchingtarget.m2",
+												["text"] = "pa_punchingtarget.m2",
+											}, -- [1]
+										},
+									}, -- [100]
+									{
+										["value"] = "rake",
+										["text"] = "rake",
+										["children"] = {
+											{
+												["value"] = "pa_broom_01.m2",
+												["text"] = "pa_broom_01.m2",
+											}, -- [1]
+											{
+												["value"] = "pa_hoe_01.m2",
+												["text"] = "pa_hoe_01.m2",
+											}, -- [2]
+											{
+												["value"] = "pa_rake_01.m2",
+												["text"] = "pa_rake_01.m2",
+											}, -- [3]
+										},
+									}, -- [101]
+									{
+										["value"] = "rice",
+										["text"] = "rice",
+										["children"] = {
+											{
+												["value"] = "pa_rice_bananaleaves_02.m2",
+												["text"] = "pa_rice_bananaleaves_02.m2",
+											}, -- [1]
+										},
+									}, -- [102]
+									{
+										["value"] = "ricesieve",
+										["text"] = "ricesieve",
+										["children"] = {
+											{
+												["value"] = "pa_ricesieve_01.m2",
+												["text"] = "pa_ricesieve_01.m2",
+											}, -- [1]
+										},
+									}, -- [103]
+									{
+										["value"] = "ritual_stone",
+										["text"] = "ritual_stone",
+										["children"] = {
+											{
+												["value"] = "pa_ritual_stone_01.m2",
+												["text"] = "pa_ritual_stone_01.m2",
+											}, -- [1]
+											{
+												["value"] = "pa_ritual_stone_02.m2",
+												["text"] = "pa_ritual_stone_02.m2",
+											}, -- [2]
+											{
+												["value"] = "pa_ritual_stone_scrolls_01.m2",
+												["text"] = "pa_ritual_stone_scrolls_01.m2",
+											}, -- [3]
+											{
+												["value"] = "pa_ritual_stone_scrolls_02.m2",
+												["text"] = "pa_ritual_stone_scrolls_02.m2",
+											}, -- [4]
+										},
+									}, -- [104]
+									{
+										["value"] = "roadsign",
+										["text"] = "roadsign",
+										["children"] = {
+											{
+												["value"] = "pa_roadsign_pointer_01.m2",
+												["text"] = "pa_roadsign_pointer_01.m2",
+											}, -- [1]
+											{
+												["value"] = "pa_roadsign_post_01.m2",
+												["text"] = "pa_roadsign_post_01.m2",
+											}, -- [2]
+										},
+									}, -- [105]
+									{
+										["value"] = "rockpond",
+										["text"] = "rockpond",
+										["children"] = {
+											{
+												["value"] = "pa_rockpond_03.m2",
+												["text"] = "pa_rockpond_03.m2",
+											}, -- [1]
+										},
+									}, -- [106]
+									{
+										["value"] = "rugs",
+										["text"] = "rugs",
+										["children"] = {
+											{
+												["value"] = "pa_rugs_01.m2",
+												["text"] = "pa_rugs_01.m2",
+											}, -- [1]
+										},
+									}, -- [107]
+									{
+										["value"] = "rural_shed",
+										["text"] = "rural_shed",
+										["children"] = {
+											{
+												["value"] = "pa_rural_shed01.m2",
+												["text"] = "pa_rural_shed01.m2",
+											}, -- [1]
+										},
+									}, -- [108]
+									{
+										["value"] = "sack",
+										["text"] = "sack",
+										["children"] = {
+											{
+												["value"] = "pa_sack_01.m2",
+												["text"] = "pa_sack_01.m2",
+											}, -- [1]
+											{
+												["value"] = "pa_sack_02.m2",
+												["text"] = "pa_sack_02.m2",
+											}, -- [2]
+											{
+												["value"] = "pa_sack_03.m2",
+												["text"] = "pa_sack_03.m2",
+											}, -- [3]
+											{
+												["value"] = "pa_sack_04.m2",
+												["text"] = "pa_sack_04.m2",
+											}, -- [4]
+											{
+												["value"] = "pa_sack_05.m2",
+												["text"] = "pa_sack_05.m2",
+											}, -- [5]
+										},
+									}, -- [109]
+									{
+										["value"] = "scaffolding",
+										["text"] = "scaffolding",
+										["children"] = {
+											{
+												["value"] = "pa_scaffolding_broken_pole_02.m2",
+												["text"] = "pa_scaffolding_broken_pole_02.m2",
+											}, -- [1]
+										},
+									}, -- [110]
+									{
+										["value"] = "scarecrow",
+										["text"] = "scarecrow",
+										["children"] = {
+											{
+												["value"] = "pa_scarecrow_01.m2",
+												["text"] = "pa_scarecrow_01.m2",
+											}, -- [1]
+											{
+												["value"] = "pa_scarecrow_01nocollision.m2",
+												["text"] = "pa_scarecrow_01nocollision.m2",
+											}, -- [2]
+										},
+									}, -- [111]
+									{
+										["value"] = "scroll",
+										["text"] = "scroll",
+										["children"] = {
+											{
+												["value"] = "pa_easttemple_room_scrolls_07.m2",
+												["text"] = "pa_easttemple_room_scrolls_07.m2",
+											}, -- [1]
+											{
+												["value"] = "pa_scroll_01.m2",
+												["text"] = "pa_scroll_01.m2",
+											}, -- [2]
+											{
+												["value"] = "pa_scroll_02.m2",
+												["text"] = "pa_scroll_02.m2",
+											}, -- [3]
+											{
+												["value"] = "pa_scroll_04.m2",
+												["text"] = "pa_scroll_04.m2",
+											}, -- [4]
+											{
+												["value"] = "pa_scroll_05.m2",
+												["text"] = "pa_scroll_05.m2",
+											}, -- [5]
+											{
+												["value"] = "pa_scroll_06.m2",
+												["text"] = "pa_scroll_06.m2",
+											}, -- [6]
+											{
+												["value"] = "pa_scroll_07.m2",
+												["text"] = "pa_scroll_07.m2",
+											}, -- [7]
+											{
+												["value"] = "pa_scroll_08.m2",
+												["text"] = "pa_scroll_08.m2",
+											}, -- [8]
+											{
+												["value"] = "pa_scroll_10.m2",
+												["text"] = "pa_scroll_10.m2",
+											}, -- [9]
+											{
+												["value"] = "pa_scroll_huge_02.m2",
+												["text"] = "pa_scroll_huge_02.m2",
+											}, -- [10]
+											{
+												["value"] = "pa_scroll_huge_03.m2",
+												["text"] = "pa_scroll_huge_03.m2",
+											}, -- [11]
+											{
+												["value"] = "pa_scroll_huge_06.m2",
+												["text"] = "pa_scroll_huge_06.m2",
+											}, -- [12]
+											{
+												["value"] = "pa_scroll_huge_07.m2",
+												["text"] = "pa_scroll_huge_07.m2",
+											}, -- [13]
+											{
+												["value"] = "pa_scroll_huge_08.m2",
+												["text"] = "pa_scroll_huge_08.m2",
+											}, -- [14]
+											{
+												["value"] = "pa_scroll_huge_09.m2",
+												["text"] = "pa_scroll_huge_09.m2",
+											}, -- [15]
+										},
+									}, -- [112]
+									{
+										["value"] = "shrine_large",
+										["text"] = "shrine_large",
+										["children"] = {
+											{
+												["value"] = "pa_shrine_large_01.m2",
+												["text"] = "pa_shrine_large_01.m2",
+											}, -- [1]
+											{
+												["value"] = "pa_shrine_large_05.m2",
+												["text"] = "pa_shrine_large_05.m2",
+											}, -- [2]
+											{
+												["value"] = "pa_shrine_large_06.m2",
+												["text"] = "pa_shrine_large_06.m2",
+											}, -- [3]
+											{
+												["value"] = "pa_shrine_small_destroyed_01.m2",
+												["text"] = "pa_shrine_small_destroyed_01.m2",
+											}, -- [4]
+										},
+									}, -- [113]
+									{
+										["value"] = "shrine_med",
+										["text"] = "shrine_med",
+										["children"] = {
+											{
+												["value"] = "pa_shrine_med_01.m2",
+												["text"] = "pa_shrine_med_01.m2",
+											}, -- [1]
+											{
+												["value"] = "pa_shrine_med_02.m2",
+												["text"] = "pa_shrine_med_02.m2",
+											}, -- [2]
+										},
+									}, -- [114]
+									{
+										["value"] = "shrine_props",
+										["text"] = "shrine_props",
+										["children"] = {
+											{
+												["value"] = "pa_apple_01.m2",
+												["text"] = "pa_apple_01.m2",
+											}, -- [1]
+											{
+												["value"] = "pa_banana_01.m2",
+												["text"] = "pa_banana_01.m2",
+											}, -- [2]
+											{
+												["value"] = "pa_bananabunch_01.m2",
+												["text"] = "pa_bananabunch_01.m2",
+											}, -- [3]
+											{
+												["value"] = "pa_bananabunch_04.m2",
+												["text"] = "pa_bananabunch_04.m2",
+											}, -- [4]
+											{
+												["value"] = "pa_bananabunch_05.m2",
+												["text"] = "pa_bananabunch_05.m2",
+											}, -- [5]
+											{
+												["value"] = "pa_candle_01.m2",
+												["text"] = "pa_candle_01.m2",
+											}, -- [6]
+											{
+												["value"] = "pa_flowerpot_01.m2",
+												["text"] = "pa_flowerpot_01.m2",
+											}, -- [7]
+											{
+												["value"] = "pa_fruitbowl_01.m2",
+												["text"] = "pa_fruitbowl_01.m2",
+											}, -- [8]
+											{
+												["value"] = "pa_ricebowl_01.m2",
+												["text"] = "pa_ricebowl_01.m2",
+											}, -- [9]
+											{
+												["value"] = "pa_shrine_props_medallion_01.m2",
+												["text"] = "pa_shrine_props_medallion_01.m2",
+											}, -- [10]
+											{
+												["value"] = "pa_shrine_props_scroll_short_01.m2",
+												["text"] = "pa_shrine_props_scroll_short_01.m2",
+											}, -- [11]
+										},
+									}, -- [115]
+									{
+										["value"] = "shrine_road",
+										["text"] = "shrine_road",
+										["children"] = {
+											{
+												["value"] = "pa_shrine_roadside_01.m2",
+												["text"] = "pa_shrine_roadside_01.m2",
+											}, -- [1]
+											{
+												["value"] = "pa_shrine_roadside_02.m2",
+												["text"] = "pa_shrine_roadside_02.m2",
+											}, -- [2]
+										},
+									}, -- [116]
+									{
+										["value"] = "signs",
+										["text"] = "signs",
+										["children"] = {
+											{
+												["value"] = "pa_signs_inn.m2",
+												["text"] = "pa_signs_inn.m2",
+											}, -- [1]
+										},
+									}, -- [117]
+									{
+										["value"] = "silk",
+										["text"] = "silk",
+										["children"] = {
+											{
+												["value"] = "pa_silkcocoon_01.m2",
+												["text"] = "pa_silkcocoon_01.m2",
+											}, -- [1]
+											{
+												["value"] = "pa_silkcocoontub_01.m2",
+												["text"] = "pa_silkcocoontub_01.m2",
+											}, -- [2]
+										},
+									}, -- [118]
+									{
+										["value"] = "spiritwall",
+										["text"] = "spiritwall",
+										["children"] = {
+											{
+												["value"] = "pa_spiritwall.m2",
+												["text"] = "pa_spiritwall.m2",
+											}, -- [1]
+											{
+												["value"] = "pa_spiritwall_wide.m2",
+												["text"] = "pa_spiritwall_wide.m2",
+											}, -- [2]
+										},
+									}, -- [119]
+									{
+										["value"] = "statues",
+										["text"] = "statues",
+										["children"] = {
+											{
+												["value"] = "pa_dragondoorstatue_03.m2",
+												["text"] = "pa_dragondoorstatue_03.m2",
+											}, -- [1]
+										},
+									}, -- [120]
+									{
+										["value"] = "steppingstone",
+										["text"] = "steppingstone",
+										["children"] = {
+											{
+												["value"] = "pa_steppingstone_02.m2",
+												["text"] = "pa_steppingstone_02.m2",
+											}, -- [1]
+										},
+									}, -- [121]
+									{
+										["value"] = "still",
+										["text"] = "still",
+										["children"] = {
+											{
+												["value"] = "pa_still_01.m2",
+												["text"] = "pa_still_01.m2",
+											}, -- [1]
+											{
+												["value"] = "pa_still_02.m2",
+												["text"] = "pa_still_02.m2",
+											}, -- [2]
+										},
+									}, -- [122]
+									{
+										["value"] = "stone_fence",
+										["text"] = "stone_fence",
+										["children"] = {
+											{
+												["value"] = "pa_stone_fence_01.m2",
+												["text"] = "pa_stone_fence_01.m2",
+											}, -- [1]
+											{
+												["value"] = "pa_stone_fence_post_01.m2",
+												["text"] = "pa_stone_fence_post_01.m2",
+											}, -- [2]
+											{
+												["value"] = "pa_stone_fence_post_04.m2",
+												["text"] = "pa_stone_fence_post_04.m2",
+											}, -- [3]
+											{
+												["value"] = "pa_stone_rail_fence_post.m2",
+												["text"] = "pa_stone_rail_fence_post.m2",
+											}, -- [4]
+										},
+									}, -- [123]
+									{
+										["value"] = "stone_post",
+										["text"] = "stone_post",
+										["children"] = {
+											{
+												["value"] = "pa_stone_post_01.m2",
+												["text"] = "pa_stone_post_01.m2",
+											}, -- [1]
+										},
+									}, -- [124]
+									{
+										["value"] = "stool",
+										["text"] = "stool",
+										["children"] = {
+											{
+												["value"] = "pa_stool_01.m2",
+												["text"] = "pa_stool_01.m2",
+											}, -- [1]
+											{
+												["value"] = "pa_stool_02.m2",
+												["text"] = "pa_stool_02.m2",
+											}, -- [2]
+										},
+									}, -- [125]
+									{
+										["value"] = "stove",
+										["text"] = "stove",
+										["children"] = {
+											{
+												["value"] = "pa_stove_all_01.m2",
+												["text"] = "pa_stove_all_01.m2",
+											}, -- [1]
+											{
+												["value"] = "pa_stove_cook_01.m2",
+												["text"] = "pa_stove_cook_01.m2",
+											}, -- [2]
+											{
+												["value"] = "pa_stove_open_01.m2",
+												["text"] = "pa_stove_open_01.m2",
+											}, -- [3]
+										},
+									}, -- [126]
+									{
+										["value"] = "table",
+										["text"] = "table",
+										["children"] = {
+											{
+												["value"] = "pa_table_01.m2",
+												["text"] = "pa_table_01.m2",
+											}, -- [1]
+											{
+												["value"] = "pa_table_02.m2",
+												["text"] = "pa_table_02.m2",
+											}, -- [2]
+										},
+									}, -- [127]
+									{
+										["value"] = "table_arc",
+										["text"] = "table_arc",
+										["children"] = {
+											{
+												["value"] = "pa_table_arc_01.m2",
+												["text"] = "pa_table_arc_01.m2",
+											}, -- [1]
+										},
+									}, -- [128]
+									{
+										["value"] = "tablelamp",
+										["text"] = "tablelamp",
+										["children"] = {
+											{
+												["value"] = "pa_tablelamp_01.m2",
+												["text"] = "pa_tablelamp_01.m2",
+											}, -- [1]
+										},
+									}, -- [129]
+									{
+										["value"] = "tents",
+										["text"] = "tents",
+										["children"] = {
+											{
+												["value"] = "pa_tents_02.m2",
+												["text"] = "pa_tents_02.m2",
+											}, -- [1]
+											{
+												["value"] = "pa_tents_03.m2",
+												["text"] = "pa_tents_03.m2",
+											}, -- [2]
+											{
+												["value"] = "pa_tents_04.m2",
+												["text"] = "pa_tents_04.m2",
+											}, -- [3]
+											{
+												["value"] = "pa_tents_alliance.m2",
+												["text"] = "pa_tents_alliance.m2",
+											}, -- [4]
+											{
+												["value"] = "pa_tents_alliance_small.m2",
+												["text"] = "pa_tents_alliance_small.m2",
+											}, -- [5]
+											{
+												["value"] = "pa_tents_horde.m2",
+												["text"] = "pa_tents_horde.m2",
+											}, -- [6]
+											{
+												["value"] = "pa_tents_horde_small.m2",
+												["text"] = "pa_tents_horde_small.m2",
+											}, -- [7]
+										},
+									}, -- [130]
+									{
+										["value"] = "titanvault",
+										["text"] = "titanvault",
+										["children"] = {
+											{
+												["value"] = "pa_titanvaultdoor01.m2",
+												["text"] = "pa_titanvaultdoor01.m2",
+											}, -- [1]
+										},
+									}, -- [131]
+									{
+										["value"] = "tools",
+										["text"] = "tools",
+										["children"] = {
+											{
+												["value"] = "pa_tools_hammer.m2",
+												["text"] = "pa_tools_hammer.m2",
+											}, -- [1]
+											{
+												["value"] = "pa_tools_pickaxe.m2",
+												["text"] = "pa_tools_pickaxe.m2",
+											}, -- [2]
+										},
+									}, -- [132]
+									{
+										["value"] = "turret",
+										["text"] = "turret",
+										["children"] = {
+											{
+												["value"] = "pa_turret_inactive_01.m2",
+												["text"] = "pa_turret_inactive_01.m2",
+											}, -- [1]
+										},
+									}, -- [133]
+									{
+										["value"] = "turtleshrine",
+										["text"] = "turtleshrine",
+										["children"] = {
+											{
+												["value"] = "pa_turtleshrine_01.m2",
+												["text"] = "pa_turtleshrine_01.m2",
+											}, -- [1]
+											{
+												["value"] = "pa_turtleshrine_ext_notree.m2",
+												["text"] = "pa_turtleshrine_ext_notree.m2",
+											}, -- [2]
+											{
+												["value"] = "pa_turtleshrinecollision_01.m2",
+												["text"] = "pa_turtleshrinecollision_01.m2",
+											}, -- [3]
+										},
+									}, -- [134]
+									{
+										["value"] = "turtletemple",
+										["text"] = "turtletemple",
+										["children"] = {
+											{
+												["value"] = "pa_temple_door_01.m2",
+												["text"] = "pa_temple_door_01.m2",
+											}, -- [1]
+										},
+									}, -- [135]
+									{
+										["value"] = "walkingstick",
+										["text"] = "walkingstick",
+										["children"] = {
+											{
+												["value"] = "pa_walkingstick_01.m2",
+												["text"] = "pa_walkingstick_01.m2",
+											}, -- [1]
+											{
+												["value"] = "pa_walkingstick_blossomanim_01.m2",
+												["text"] = "pa_walkingstick_blossomanim_01.m2",
+											}, -- [2]
+											{
+												["value"] = "pa_walkingstick_mound_01.m2",
+												["text"] = "pa_walkingstick_mound_01.m2",
+											}, -- [3]
+										},
+									}, -- [136]
+									{
+										["value"] = "wallhanging",
+										["text"] = "wallhanging",
+										["children"] = {
+											{
+												["value"] = "pa_wallhanging_02.m2",
+												["text"] = "pa_wallhanging_02.m2",
+											}, -- [1]
+										},
+									}, -- [137]
+									{
+										["value"] = "weaponrack",
+										["text"] = "weaponrack",
+										["children"] = {
+											{
+												["value"] = "pa_weaponrack_01.m2",
+												["text"] = "pa_weaponrack_01.m2",
+											}, -- [1]
+											{
+												["value"] = "pa_weaponrack_02.m2",
+												["text"] = "pa_weaponrack_02.m2",
+											}, -- [2]
+											{
+												["value"] = "pa_weaponrack_03.m2",
+												["text"] = "pa_weaponrack_03.m2",
+											}, -- [3]
+										},
+									}, -- [138]
+									{
+										["value"] = "weapons",
+										["text"] = "weapons",
+										["children"] = {
+											{
+												["value"] = "pa_weapon_01.m2",
+												["text"] = "pa_weapon_01.m2",
+											}, -- [1]
+											{
+												["value"] = "pa_weapon_02.m2",
+												["text"] = "pa_weapon_02.m2",
+											}, -- [2]
+											{
+												["value"] = "pa_weapon_03.m2",
+												["text"] = "pa_weapon_03.m2",
+											}, -- [3]
+										},
+									}, -- [139]
+									{
+										["value"] = "wheelbarrows",
+										["text"] = "wheelbarrows",
+										["children"] = {
+											{
+												["value"] = "pa_wheelbarrow_01.m2",
+												["text"] = "pa_wheelbarrow_01.m2",
+											}, -- [1]
+										},
+									}, -- [140]
+									{
+										["value"] = "whitetiger",
+										["text"] = "whitetiger",
+										["children"] = {
+											{
+												["value"] = "pa_whitetiger_statue.m2",
+												["text"] = "pa_whitetiger_statue.m2",
+											}, -- [1]
+											{
+												["value"] = "pa_whitetiger_statue02.m2",
+												["text"] = "pa_whitetiger_statue02.m2",
+											}, -- [2]
+											{
+												["value"] = "pa_whitetiger_statue_huge.m2",
+												["text"] = "pa_whitetiger_statue_huge.m2",
+											}, -- [3]
+										},
+									}, -- [141]
+									{
+										["value"] = "wood",
+										["text"] = "wood",
+										["children"] = {
+											{
+												["value"] = "pa_woodcluster.m2",
+												["text"] = "pa_woodcluster.m2",
+											}, -- [1]
+											{
+												["value"] = "stackofwood.m2",
+												["text"] = "stackofwood.m2",
+											}, -- [2]
+										},
+									}, -- [142]
+									{
+										["value"] = "wood_fence",
+										["text"] = "wood_fence",
+										["children"] = {
+											{
+												["value"] = "pa_wood_fence_01.m2",
+												["text"] = "pa_wood_fence_01.m2",
+											}, -- [1]
+											{
+												["value"] = "pa_wood_fence_post_02.m2",
+												["text"] = "pa_wood_fence_post_02.m2",
+											}, -- [2]
+										},
+									}, -- [143]
+									{
+										["value"] = "wood_retaining_posts",
+										["text"] = "wood_retaining_posts",
+										["children"] = {
+											{
+												["value"] = "pa_wood_retaining_wall_01.m2",
+												["text"] = "pa_wood_retaining_wall_01.m2",
+											}, -- [1]
+											{
+												["value"] = "pa_wood_retaining_walls.m2",
+												["text"] = "pa_wood_retaining_walls.m2",
+											}, -- [2]
+										},
+									}, -- [144]
+									{
+										["value"] = "woodcarving",
+										["text"] = "woodcarving",
+										["children"] = {
+											{
+												["value"] = "pa_woodcarving_01.m2",
+												["text"] = "pa_woodcarving_01.m2",
+											}, -- [1]
+											{
+												["value"] = "pa_woodcarving_02.m2",
+												["text"] = "pa_woodcarving_02.m2",
+											}, -- [2]
+										},
+									}, -- [145]
+									{
+										["value"] = "woodplank",
+										["text"] = "woodplank",
+										["children"] = {
+											{
+												["value"] = "pa_woodplank_01.m2",
+												["text"] = "pa_woodplank_01.m2",
+											}, -- [1]
+											{
+												["value"] = "pa_woodplank_02.m2",
+												["text"] = "pa_woodplank_02.m2",
+											}, -- [2]
+										},
+									}, -- [146]
+								},
+							}, -- [17]
+							{
+								["value"] = "ragefire",
+								["text"] = "ragefire",
+								["children"] = {
+									{
+										["value"] = "ragefire_gate.m2",
+										["text"] = "ragefire_gate.m2",
+									}, -- [1]
+									{
+										["value"] = "ragefire_gate_destroy.m2",
+										["text"] = "ragefire_gate_destroy.m2",
+									}, -- [2]
+								},
+							}, -- [18]
+							{
+								["value"] = "saurok",
+								["text"] = "saurok",
+								["children"] = {
+									{
+										["value"] = "saurok_banner_01.m2",
+										["text"] = "saurok_banner_01.m2",
+									}, -- [1]
+									{
+										["value"] = "saurok_banner_02.m2",
+										["text"] = "saurok_banner_02.m2",
+									}, -- [2]
+									{
+										["value"] = "saurok_campfire_01.m2",
+										["text"] = "saurok_campfire_01.m2",
+									}, -- [3]
+									{
+										["value"] = "saurok_dragonturtleshell_01.m2",
+										["text"] = "saurok_dragonturtleshell_01.m2",
+									}, -- [4]
+									{
+										["value"] = "saurok_trapdoor_iris.m2",
+										["text"] = "saurok_trapdoor_iris.m2",
+									}, -- [5]
+								},
+							}, -- [19]
+							{
+								["value"] = "sherpa",
+								["text"] = "sherpa",
+								["children"] = {
+									{
+										["value"] = "sherpa_bedroll_01.m2",
+										["text"] = "sherpa_bedroll_01.m2",
+									}, -- [1]
+									{
+										["value"] = "sherpa_bedroll_02.m2",
+										["text"] = "sherpa_bedroll_02.m2",
+									}, -- [2]
+								},
+							}, -- [20]
+							{
+								["value"] = "steel_hitching_post.m2",
+								["text"] = "steel_hitching_post.m2",
+							}, -- [21]
+							{
+								["value"] = "steel_hitching_post2.m2",
+								["text"] = "steel_hitching_post2.m2",
+							}, -- [22]
+							{
+								["value"] = "thunderisle",
+								["text"] = "thunderisle",
+								["children"] = {
+									{
+										["value"] = "doodads",
+										["text"] = "doodads",
+										["children"] = {
+											{
+												["value"] = "itk_forge_fx_wrap.m2",
+												["text"] = "itk_forge_fx_wrap.m2",
+											}, -- [1]
+											{
+												["value"] = "itk_kirintor_banner_01.m2",
+												["text"] = "itk_kirintor_banner_01.m2",
+											}, -- [2]
+											{
+												["value"] = "itk_kirintor_banner_01_nocol.m2",
+												["text"] = "itk_kirintor_banner_01_nocol.m2",
+											}, -- [3]
+											{
+												["value"] = "itk_leishenencounter_fx_wrap.m2",
+												["text"] = "itk_leishenencounter_fx_wrap.m2",
+											}, -- [4]
+											{
+												["value"] = "itk_leishenencounter_fx_wrap_flipped.m2",
+												["text"] = "itk_leishenencounter_fx_wrap_flipped.m2",
+											}, -- [5]
+											{
+												["value"] = "itk_lightning_exterior_a.m2",
+												["text"] = "itk_lightning_exterior_a.m2",
+											}, -- [6]
+											{
+												["value"] = "itk_rubble01.m2",
+												["text"] = "itk_rubble01.m2",
+											}, -- [7]
+											{
+												["value"] = "itk_sunreaver_banner_01.m2",
+												["text"] = "itk_sunreaver_banner_01.m2",
+											}, -- [8]
+											{
+												["value"] = "itk_sunreaver_banner_01_nocol.m2",
+												["text"] = "itk_sunreaver_banner_01_nocol.m2",
+											}, -- [9]
+											{
+												["value"] = "itk_thornyroot04.m2",
+												["text"] = "itk_thornyroot04.m2",
+											}, -- [10]
+											{
+												["value"] = "itk_thornyvine01.m2",
+												["text"] = "itk_thornyvine01.m2",
+											}, -- [11]
+											{
+												["value"] = "itk_thornyvine04.m2",
+												["text"] = "itk_thornyvine04.m2",
+											}, -- [12]
+										},
+									}, -- [1]
+									{
+										["value"] = "thunderisle_dalaran_tower_floating_crystals01.m2",
+										["text"] = "thunderisle_dalaran_tower_floating_crystals01.m2",
+									}, -- [2]
+									{
+										["value"] = "thunderisle_smallphoenixnest.m2",
+										["text"] = "thunderisle_smallphoenixnest.m2",
+									}, -- [3]
+								},
+							}, -- [23]
+							{
+								["value"] = "townlong",
+								["text"] = "townlong",
+								["children"] = {
+									{
+										["value"] = "bridge",
+										["text"] = "bridge",
+										["children"] = {
+											{
+												["value"] = "pa_western_ox_temple_coin.m2",
+												["text"] = "pa_western_ox_temple_coin.m2",
+											}, -- [1]
+										},
+									}, -- [1]
+									{
+										["value"] = "gianttree",
+										["text"] = "gianttree",
+										["children"] = {
+											{
+												["value"] = "mz_gianttreeroots02.m2",
+												["text"] = "mz_gianttreeroots02.m2",
+											}, -- [1]
+											{
+												["value"] = "mz_gianttreeroots05.m2",
+												["text"] = "mz_gianttreeroots05.m2",
+											}, -- [2]
+										},
+									}, -- [2]
+									{
+										["value"] = "mz_amberpiece01.m2",
+										["text"] = "mz_amberpiece01.m2",
+									}, -- [3]
+									{
+										["value"] = "mz_amberpiece02.m2",
+										["text"] = "mz_amberpiece02.m2",
+									}, -- [4]
+									{
+										["value"] = "mz_amberpool.m2",
+										["text"] = "mz_amberpool.m2",
+									}, -- [5]
+									{
+										["value"] = "mz_heartflower01.m2",
+										["text"] = "mz_heartflower01.m2",
+									}, -- [6]
+									{
+										["value"] = "mz_heartflower02.m2",
+										["text"] = "mz_heartflower02.m2",
+									}, -- [7]
+									{
+										["value"] = "mz_orb01.m2",
+										["text"] = "mz_orb01.m2",
+									}, -- [8]
+									{
+										["value"] = "mz_orb02.m2",
+										["text"] = "mz_orb02.m2",
+									}, -- [9]
+									{
+										["value"] = "mz_orb03.m2",
+										["text"] = "mz_orb03.m2",
+									}, -- [10]
+									{
+										["value"] = "mz_orb04.m2",
+										["text"] = "mz_orb04.m2",
+									}, -- [11]
+									{
+										["value"] = "mz_purplebush01.m2",
+										["text"] = "mz_purplebush01.m2",
+									}, -- [12]
+									{
+										["value"] = "mz_purplebush02.m2",
+										["text"] = "mz_purplebush02.m2",
+									}, -- [13]
+									{
+										["value"] = "mz_rock_cavein.m2",
+										["text"] = "mz_rock_cavein.m2",
+									}, -- [14]
+									{
+										["value"] = "mz_seedpod.m2",
+										["text"] = "mz_seedpod.m2",
+									}, -- [15]
+									{
+										["value"] = "mz_seedpod_shell.m2",
+										["text"] = "mz_seedpod_shell.m2",
+									}, -- [16]
+									{
+										["value"] = "mz_shaballs.m2",
+										["text"] = "mz_shaballs.m2",
+									}, -- [17]
+									{
+										["value"] = "mz_shaeffect01.m2",
+										["text"] = "mz_shaeffect01.m2",
+									}, -- [18]
+									{
+										["value"] = "mz_shaeffect03.m2",
+										["text"] = "mz_shaeffect03.m2",
+									}, -- [19]
+									{
+										["value"] = "mz_shaeffect08.m2",
+										["text"] = "mz_shaeffect08.m2",
+									}, -- [20]
+									{
+										["value"] = "mz_shaeffect09.m2",
+										["text"] = "mz_shaeffect09.m2",
+									}, -- [21]
+									{
+										["value"] = "mz_shagiantwood02.m2",
+										["text"] = "mz_shagiantwood02.m2",
+									}, -- [22]
+									{
+										["value"] = "mz_shagiantwoodbit01.m2",
+										["text"] = "mz_shagiantwoodbit01.m2",
+									}, -- [23]
+									{
+										["value"] = "mz_shagiantwoodbit03.m2",
+										["text"] = "mz_shagiantwoodbit03.m2",
+									}, -- [24]
+									{
+										["value"] = "mz_shatendrils_large.m2",
+										["text"] = "mz_shatendrils_large.m2",
+									}, -- [25]
+									{
+										["value"] = "mz_treelog03.m2",
+										["text"] = "mz_treelog03.m2",
+									}, -- [26]
+									{
+										["value"] = "pa_western_ox_temple_door01.m2",
+										["text"] = "pa_western_ox_temple_door01.m2",
+									}, -- [27]
+								},
+							}, -- [24]
+							{
+								["value"] = "turtlezone",
+								["text"] = "turtlezone",
+								["children"] = {
+									{
+										["value"] = "bamboo",
+										["text"] = "bamboo",
+										["children"] = {
+											{
+												["value"] = "tu_bamboobroken01a.m2",
+												["text"] = "tu_bamboobroken01a.m2",
+											}, -- [1]
+											{
+												["value"] = "tu_bamboobroken01b.m2",
+												["text"] = "tu_bamboobroken01b.m2",
+											}, -- [2]
+											{
+												["value"] = "tu_bamboobroken02a.m2",
+												["text"] = "tu_bamboobroken02a.m2",
+											}, -- [3]
+											{
+												["value"] = "tu_bamboobroken02b.m2",
+												["text"] = "tu_bamboobroken02b.m2",
+											}, -- [4]
+											{
+												["value"] = "tu_bamboobroken04a.m2",
+												["text"] = "tu_bamboobroken04a.m2",
+											}, -- [5]
+											{
+												["value"] = "tu_bamboobroken04b.m2",
+												["text"] = "tu_bamboobroken04b.m2",
+											}, -- [6]
+											{
+												["value"] = "tu_bambooflower01.m2",
+												["text"] = "tu_bambooflower01.m2",
+											}, -- [7]
+											{
+												["value"] = "tu_bambooflower02.m2",
+												["text"] = "tu_bambooflower02.m2",
+											}, -- [8]
+										},
+									}, -- [1]
+									{
+										["value"] = "bambootrunk",
+										["text"] = "bambootrunk",
+										["children"] = {
+											{
+												["value"] = "tu_bambootrunk01_gold.m2",
+												["text"] = "tu_bambootrunk01_gold.m2",
+											}, -- [1]
+											{
+												["value"] = "tu_bambootrunk02_gold.m2",
+												["text"] = "tu_bambootrunk02_gold.m2",
+											}, -- [2]
+											{
+												["value"] = "tu_bambootrunk03_gold.m2",
+												["text"] = "tu_bambootrunk03_gold.m2",
+											}, -- [3]
+											{
+												["value"] = "tu_bambootrunk04_gold.m2",
+												["text"] = "tu_bambootrunk04_gold.m2",
+											}, -- [4]
+										},
+									}, -- [2]
+									{
+										["value"] = "clouds",
+										["text"] = "clouds",
+										["children"] = {
+											{
+												["value"] = "tu_clouds_01.m2",
+												["text"] = "tu_clouds_01.m2",
+											}, -- [1]
+											{
+												["value"] = "tu_clouds_02.m2",
+												["text"] = "tu_clouds_02.m2",
+											}, -- [2]
+											{
+												["value"] = "tu_clouds_03.m2",
+												["text"] = "tu_clouds_03.m2",
+											}, -- [3]
+										},
+									}, -- [3]
+									{
+										["value"] = "ivy",
+										["text"] = "ivy",
+										["children"] = {
+											{
+												["value"] = "tu_ivyflowers01.m2",
+												["text"] = "tu_ivyflowers01.m2",
+											}, -- [1]
+										},
+									}, -- [4]
+									{
+										["value"] = "leafybush",
+										["text"] = "leafybush",
+										["children"] = {
+											{
+												["value"] = "tu_leafybush01.m2",
+												["text"] = "tu_leafybush01.m2",
+											}, -- [1]
+											{
+												["value"] = "tu_leafybush05.m2",
+												["text"] = "tu_leafybush05.m2",
+											}, -- [2]
+											{
+												["value"] = "tu_leafybush07.m2",
+												["text"] = "tu_leafybush07.m2",
+											}, -- [3]
+											{
+												["value"] = "tu_leafybush09.m2",
+												["text"] = "tu_leafybush09.m2",
+											}, -- [4]
+											{
+												["value"] = "tu_leafybush10.m2",
+												["text"] = "tu_leafybush10.m2",
+											}, -- [5]
+											{
+												["value"] = "tu_leafybush11.m2",
+												["text"] = "tu_leafybush11.m2",
+											}, -- [6]
+										},
+									}, -- [5]
+									{
+										["value"] = "mountainflower",
+										["text"] = "mountainflower",
+										["children"] = {
+											{
+												["value"] = "tu_mountainflower01.m2",
+												["text"] = "tu_mountainflower01.m2",
+											}, -- [1]
+										},
+									}, -- [6]
+									{
+										["value"] = "redtree",
+										["text"] = "redtree",
+										["children"] = {
+											{
+												["value"] = "flower",
+												["text"] = "flower",
+												["children"] = {
+													{
+														["value"] = "tu_redtree_flower_01.m2",
+														["text"] = "tu_redtree_flower_01.m2",
+													}, -- [1]
+												},
+											}, -- [1]
+										},
+									}, -- [7]
+									{
+										["value"] = "rocks",
+										["text"] = "rocks",
+										["children"] = {
+											{
+												["value"] = "tu_flatrocks_04_mossy.m2",
+												["text"] = "tu_flatrocks_04_mossy.m2",
+											}, -- [1]
+											{
+												["value"] = "tu_largerocks_03.m2",
+												["text"] = "tu_largerocks_03.m2",
+											}, -- [2]
+											{
+												["value"] = "tu_rock06.m2",
+												["text"] = "tu_rock06.m2",
+											}, -- [3]
+										},
+									}, -- [8]
+									{
+										["value"] = "roots",
+										["text"] = "roots",
+										["children"] = {
+											{
+												["value"] = "tu_roots_03.m2",
+												["text"] = "tu_roots_03.m2",
+											}, -- [1]
+										},
+									}, -- [9]
+								},
+							}, -- [25]
+							{
+								["value"] = "valeofeternalblossoms",
+								["text"] = "valeofeternalblossoms",
+								["children"] = {
+									{
+										["value"] = "bush",
+										["text"] = "bush",
+										["children"] = {
+											{
+												["value"] = "veb_waterlily03.m2",
+												["text"] = "veb_waterlily03.m2",
+											}, -- [1]
+											{
+												["value"] = "veb_waterlilyplatform.m2",
+												["text"] = "veb_waterlilyplatform.m2",
+											}, -- [2]
+										},
+									}, -- [1]
+									{
+										["value"] = "dirttiles",
+										["text"] = "dirttiles",
+										["children"] = {
+											{
+												["value"] = "veb_cleantilec_01.m2",
+												["text"] = "veb_cleantilec_01.m2",
+											}, -- [1]
+										},
+									}, -- [2]
+									{
+										["value"] = "greatwall_cap",
+										["text"] = "greatwall_cap",
+										["children"] = {
+											{
+												["value"] = "pa_greatwall_cap_01.m2",
+												["text"] = "pa_greatwall_cap_01.m2",
+											}, -- [1]
+										},
+									}, -- [3]
+									{
+										["value"] = "greatwall_elevator",
+										["text"] = "greatwall_elevator",
+										["children"] = {
+											{
+												["value"] = "veb_greatwall_elevator_01.m2",
+												["text"] = "veb_greatwall_elevator_01.m2",
+											}, -- [1]
+											{
+												["value"] = "veb_greatwall_elevator_02.m2",
+												["text"] = "veb_greatwall_elevator_02.m2",
+											}, -- [2]
+										},
+									}, -- [4]
+									{
+										["value"] = "signalfire",
+										["text"] = "signalfire",
+										["children"] = {
+											{
+												["value"] = "veb_signalfireeffects_01.m2",
+												["text"] = "veb_signalfireeffects_01.m2",
+											}, -- [1]
+										},
+									}, -- [5]
+									{
+										["value"] = "trees",
+										["text"] = "trees",
+										["children"] = {
+											{
+												["value"] = "veb_foresttree01.m2",
+												["text"] = "veb_foresttree01.m2",
+											}, -- [1]
+											{
+												["value"] = "veb_sapling02.m2",
+												["text"] = "veb_sapling02.m2",
+											}, -- [2]
+										},
+									}, -- [6]
+								},
+							}, -- [26]
+							{
+								["value"] = "valleyoffourwinds",
+								["text"] = "valleyoffourwinds",
+								["children"] = {
+									{
+										["value"] = "ancestorpillars",
+										["text"] = "ancestorpillars",
+										["children"] = {
+											{
+												["value"] = "vfw_ancestorpillar_crane.m2",
+												["text"] = "vfw_ancestorpillar_crane.m2",
+											}, -- [1]
+											{
+												["value"] = "vfw_ancestorpillar_crane02.m2",
+												["text"] = "vfw_ancestorpillar_crane02.m2",
+											}, -- [2]
+											{
+												["value"] = "vfw_ancestorpillar_dragon.m2",
+												["text"] = "vfw_ancestorpillar_dragon.m2",
+											}, -- [3]
+											{
+												["value"] = "vfw_ancestorpillar_ox.m2",
+												["text"] = "vfw_ancestorpillar_ox.m2",
+											}, -- [4]
+											{
+												["value"] = "vfw_ancestorpillar_tiger.m2",
+												["text"] = "vfw_ancestorpillar_tiger.m2",
+											}, -- [5]
+										},
+									}, -- [1]
+									{
+										["value"] = "cascadebush",
+										["text"] = "cascadebush",
+										["children"] = {
+											{
+												["value"] = "vfw_cascadebush02.m2",
+												["text"] = "vfw_cascadebush02.m2",
+											}, -- [1]
+										},
+									}, -- [2]
+									{
+										["value"] = "cloudgroup",
+										["text"] = "cloudgroup",
+										["children"] = {
+											{
+												["value"] = "vfw_cloudgroup01.m2",
+												["text"] = "vfw_cloudgroup01.m2",
+											}, -- [1]
+											{
+												["value"] = "vfw_cloudgroup02.m2",
+												["text"] = "vfw_cloudgroup02.m2",
+											}, -- [2]
+											{
+												["value"] = "vfw_cloudgroup03.m2",
+												["text"] = "vfw_cloudgroup03.m2",
+											}, -- [3]
+											{
+												["value"] = "vfw_cloudgroup04.m2",
+												["text"] = "vfw_cloudgroup04.m2",
+											}, -- [4]
+										},
+									}, -- [3]
+									{
+										["value"] = "clouds",
+										["text"] = "clouds",
+										["children"] = {
+											{
+												["value"] = "vfw_clouds01.m2",
+												["text"] = "vfw_clouds01.m2",
+											}, -- [1]
+											{
+												["value"] = "vfw_clouds01_dark.m2",
+												["text"] = "vfw_clouds01_dark.m2",
+											}, -- [2]
+										},
+									}, -- [4]
+									{
+										["value"] = "epigrass",
+										["text"] = "epigrass",
+										["children"] = {
+											{
+												["value"] = "vfw_orchid01.m2",
+												["text"] = "vfw_orchid01.m2",
+											}, -- [1]
+										},
+									}, -- [5]
+									{
+										["value"] = "farmcrops",
+										["text"] = "farmcrops",
+										["children"] = {
+											{
+												["value"] = "pa_cropbasket_open_01.m2",
+												["text"] = "pa_cropbasket_open_01.m2",
+											}, -- [1]
+											{
+												["value"] = "v4w_disappearingcarrot_01.m2",
+												["text"] = "v4w_disappearingcarrot_01.m2",
+											}, -- [2]
+											{
+												["value"] = "v4w_farmcrops_03.m2",
+												["text"] = "v4w_farmcrops_03.m2",
+											}, -- [3]
+											{
+												["value"] = "v4w_farmcrops_09.m2",
+												["text"] = "v4w_farmcrops_09.m2",
+											}, -- [4]
+											{
+												["value"] = "v4w_farmcrops_11.m2",
+												["text"] = "v4w_farmcrops_11.m2",
+											}, -- [5]
+											{
+												["value"] = "v4w_farmcrops_20.m2",
+												["text"] = "v4w_farmcrops_20.m2",
+											}, -- [6]
+											{
+												["value"] = "v4w_farmcrops_23.m2",
+												["text"] = "v4w_farmcrops_23.m2",
+											}, -- [7]
+											{
+												["value"] = "v4w_farmcrops_26.m2",
+												["text"] = "v4w_farmcrops_26.m2",
+											}, -- [8]
+											{
+												["value"] = "v4w_farmcrops_27.m2",
+												["text"] = "v4w_farmcrops_27.m2",
+											}, -- [9]
+											{
+												["value"] = "v4w_farmcrops_28.m2",
+												["text"] = "v4w_farmcrops_28.m2",
+											}, -- [10]
+											{
+												["value"] = "v4w_farmcrops_29.m2",
+												["text"] = "v4w_farmcrops_29.m2",
+											}, -- [11]
+											{
+												["value"] = "v4w_farmcrops_29_chewed.m2",
+												["text"] = "v4w_farmcrops_29_chewed.m2",
+											}, -- [12]
+											{
+												["value"] = "v4w_farmcrops_29_chewed_02.m2",
+												["text"] = "v4w_farmcrops_29_chewed_02.m2",
+											}, -- [13]
+											{
+												["value"] = "v4w_farmcrops_29_uprooted.m2",
+												["text"] = "v4w_farmcrops_29_uprooted.m2",
+											}, -- [14]
+											{
+												["value"] = "v4w_farmcrops_30.m2",
+												["text"] = "v4w_farmcrops_30.m2",
+											}, -- [15]
+											{
+												["value"] = "v4w_farmcrops_30_chewed.m2",
+												["text"] = "v4w_farmcrops_30_chewed.m2",
+											}, -- [16]
+											{
+												["value"] = "v4w_farmcrops_30_chewed_02.m2",
+												["text"] = "v4w_farmcrops_30_chewed_02.m2",
+											}, -- [17]
+											{
+												["value"] = "v4w_farmcrops_30_uprooted.m2",
+												["text"] = "v4w_farmcrops_30_uprooted.m2",
+											}, -- [18]
+											{
+												["value"] = "v4w_farmcrops_30_uprooted_orangepaint.m2",
+												["text"] = "v4w_farmcrops_30_uprooted_orangepaint.m2",
+											}, -- [19]
+											{
+												["value"] = "v4w_farmcrops_31.m2",
+												["text"] = "v4w_farmcrops_31.m2",
+											}, -- [20]
+											{
+												["value"] = "v4w_farmcrops_31_uprooted.m2",
+												["text"] = "v4w_farmcrops_31_uprooted.m2",
+											}, -- [21]
+											{
+												["value"] = "v4w_farmcrops_32.m2",
+												["text"] = "v4w_farmcrops_32.m2",
+											}, -- [22]
+											{
+												["value"] = "v4w_farmcrops_33.m2",
+												["text"] = "v4w_farmcrops_33.m2",
+											}, -- [23]
+											{
+												["value"] = "v4w_farmcrops_34.m2",
+												["text"] = "v4w_farmcrops_34.m2",
+											}, -- [24]
+											{
+												["value"] = "v4w_farmcrops_35.m2",
+												["text"] = "v4w_farmcrops_35.m2",
+											}, -- [25]
+											{
+												["value"] = "v4w_farmcrops_36.m2",
+												["text"] = "v4w_farmcrops_36.m2",
+											}, -- [26]
+											{
+												["value"] = "v4w_farmcrops_garlic01.m2",
+												["text"] = "v4w_farmcrops_garlic01.m2",
+											}, -- [27]
+										},
+									}, -- [6]
+									{
+										["value"] = "giantleaves",
+										["text"] = "giantleaves",
+										["children"] = {
+											{
+												["value"] = "vfw_giantleaves05.m2",
+												["text"] = "vfw_giantleaves05.m2",
+											}, -- [1]
+										},
+									}, -- [7]
+									{
+										["value"] = "grassclump",
+										["text"] = "grassclump",
+										["children"] = {
+											{
+												["value"] = "vfw_grassclump01.m2",
+												["text"] = "vfw_grassclump01.m2",
+											}, -- [1]
+										},
+									}, -- [8]
+									{
+										["value"] = "ivy",
+										["text"] = "ivy",
+										["children"] = {
+											{
+												["value"] = "vfw_ivybush01.m2",
+												["text"] = "vfw_ivybush01.m2",
+											}, -- [1]
+										},
+									}, -- [9]
+									{
+										["value"] = "junglesapling",
+										["text"] = "junglesapling",
+										["children"] = {
+											{
+												["value"] = "vfw_junglesapling02.m2",
+												["text"] = "vfw_junglesapling02.m2",
+											}, -- [1]
+										},
+									}, -- [10]
+									{
+										["value"] = "jungletreestump",
+										["text"] = "jungletreestump",
+										["children"] = {
+											{
+												["value"] = "vfw_jungletreestump03.m2",
+												["text"] = "vfw_jungletreestump03.m2",
+											}, -- [1]
+										},
+									}, -- [11]
+									{
+										["value"] = "junglevines",
+										["text"] = "junglevines",
+										["children"] = {
+											{
+												["value"] = "v4w_junglevine_roots_05.m2",
+												["text"] = "v4w_junglevine_roots_05.m2",
+											}, -- [1]
+										},
+									}, -- [12]
+									{
+										["value"] = "krasaranglumberpile.m2",
+										["text"] = "krasaranglumberpile.m2",
+									}, -- [13]
+									{
+										["value"] = "krasaranglumberpile02.m2",
+										["text"] = "krasaranglumberpile02.m2",
+									}, -- [14]
+									{
+										["value"] = "krasaranglumberplank.m2",
+										["text"] = "krasaranglumberplank.m2",
+									}, -- [15]
+									{
+										["value"] = "lotus",
+										["text"] = "lotus",
+										["children"] = {
+											{
+												["value"] = "v4w_lotus01.m2",
+												["text"] = "v4w_lotus01.m2",
+											}, -- [1]
+											{
+												["value"] = "v4w_lotus02.m2",
+												["text"] = "v4w_lotus02.m2",
+											}, -- [2]
+											{
+												["value"] = "v4w_lotus03.m2",
+												["text"] = "v4w_lotus03.m2",
+											}, -- [3]
+										},
+									}, -- [16]
+									{
+										["value"] = "mushrooms",
+										["text"] = "mushrooms",
+										["children"] = {
+											{
+												["value"] = "vfw_mushrooms01.m2",
+												["text"] = "vfw_mushrooms01.m2",
+											}, -- [1]
+											{
+												["value"] = "vfw_mushrooms02.m2",
+												["text"] = "vfw_mushrooms02.m2",
+											}, -- [2]
+											{
+												["value"] = "vfw_mushrooms03.m2",
+												["text"] = "vfw_mushrooms03.m2",
+											}, -- [3]
+										},
+									}, -- [17]
+									{
+										["value"] = "orangetree",
+										["text"] = "orangetree",
+										["children"] = {
+											{
+												["value"] = "vfw_orangetree01.m2",
+												["text"] = "vfw_orangetree01.m2",
+											}, -- [1]
+										},
+									}, -- [18]
+									{
+										["value"] = "orchid",
+										["text"] = "orchid",
+										["children"] = {
+											{
+												["value"] = "vfw_orchid02_orange.m2",
+												["text"] = "vfw_orchid02_orange.m2",
+											}, -- [1]
+										},
+									}, -- [19]
+									{
+										["value"] = "rocks",
+										["text"] = "rocks",
+										["children"] = {
+											{
+												["value"] = "vfw_flatrocks_03_mossy.m2",
+												["text"] = "vfw_flatrocks_03_mossy.m2",
+											}, -- [1]
+											{
+												["value"] = "vfw_flatrocks_06_mossy.m2",
+												["text"] = "vfw_flatrocks_06_mossy.m2",
+											}, -- [2]
+										},
+									}, -- [20]
+									{
+										["value"] = "southerntemple",
+										["text"] = "southerntemple",
+										["children"] = {
+											{
+												["value"] = "pa_southerntemple_gong.m2",
+												["text"] = "pa_southerntemple_gong.m2",
+											}, -- [1]
+										},
+									}, -- [21]
+									{
+										["value"] = "zeppelinwreck",
+										["text"] = "zeppelinwreck",
+										["children"] = {
+											{
+												["value"] = "vfw_zeppelinwreckpropeller.m2",
+												["text"] = "vfw_zeppelinwreckpropeller.m2",
+											}, -- [1]
+										},
+									}, -- [22]
+								},
+							}, -- [27]
+							{
+								["value"] = "yakmen",
+								["text"] = "yakmen",
+								["children"] = {
+									{
+										["value"] = "tent",
+										["text"] = "tent",
+										["children"] = {
+											{
+												["value"] = "yakmen_tent_top01.m2",
+												["text"] = "yakmen_tent_top01.m2",
+											}, -- [1]
+											{
+												["value"] = "yakmen_tent_top02.m2",
+												["text"] = "yakmen_tent_top02.m2",
+											}, -- [2]
+										},
+									}, -- [1]
+									{
+										["value"] = "yakmen_anvil_01.m2",
+										["text"] = "yakmen_anvil_01.m2",
+									}, -- [2]
+									{
+										["value"] = "yakmen_barrel_01.m2",
+										["text"] = "yakmen_barrel_01.m2",
+									}, -- [3]
+									{
+										["value"] = "yakmen_barrel_02.m2",
+										["text"] = "yakmen_barrel_02.m2",
+									}, -- [4]
+									{
+										["value"] = "yakmen_bolt_02.m2",
+										["text"] = "yakmen_bolt_02.m2",
+									}, -- [5]
+									{
+										["value"] = "yakmen_bones_bonepile01.m2",
+										["text"] = "yakmen_bones_bonepile01.m2",
+									}, -- [6]
+									{
+										["value"] = "yakmen_bones_haunch.m2",
+										["text"] = "yakmen_bones_haunch.m2",
+									}, -- [7]
+									{
+										["value"] = "yakmen_bones_roastingtorso.m2",
+										["text"] = "yakmen_bones_roastingtorso.m2",
+									}, -- [8]
+									{
+										["value"] = "yakmen_bones_skull.m2",
+										["text"] = "yakmen_bones_skull.m2",
+									}, -- [9]
+									{
+										["value"] = "yakmen_cage_01.m2",
+										["text"] = "yakmen_cage_01.m2",
+									}, -- [10]
+									{
+										["value"] = "yakmen_crate_01.m2",
+										["text"] = "yakmen_crate_01.m2",
+									}, -- [11]
+									{
+										["value"] = "yakmen_crate_02.m2",
+										["text"] = "yakmen_crate_02.m2",
+									}, -- [12]
+									{
+										["value"] = "yakmen_forge_01.m2",
+										["text"] = "yakmen_forge_01.m2",
+									}, -- [13]
+									{
+										["value"] = "yakmen_sack_01.m2",
+										["text"] = "yakmen_sack_01.m2",
+									}, -- [14]
+									{
+										["value"] = "yakmen_siegeweapon_01.m2",
+										["text"] = "yakmen_siegeweapon_01.m2",
+									}, -- [15]
+									{
+										["value"] = "yakmen_smoketrail_01.m2",
+										["text"] = "yakmen_smoketrail_01.m2",
+									}, -- [16]
+									{
+										["value"] = "yakmen_spike_01.m2",
+										["text"] = "yakmen_spike_01.m2",
+									}, -- [17]
+									{
+										["value"] = "yakmen_torch_01.m2",
+										["text"] = "yakmen_torch_01.m2",
+									}, -- [18]
+									{
+										["value"] = "yakmen_totem_01.m2",
+										["text"] = "yakmen_totem_01.m2",
+									}, -- [19]
+									{
+										["value"] = "yakmen_totemfire_01.m2",
+										["text"] = "yakmen_totemfire_01.m2",
+									}, -- [20]
+									{
+										["value"] = "yakmen_wagon_01.m2",
+										["text"] = "yakmen_wagon_01.m2",
+									}, -- [21]
+									{
+										["value"] = "yakmen_wagon_01anim.m2",
+										["text"] = "yakmen_wagon_01anim.m2",
+									}, -- [22]
+									{
+										["value"] = "yakmen_weaponrack_01.m2",
+										["text"] = "yakmen_weaponrack_01.m2",
+									}, -- [23]
+									{
+										["value"] = "yakmen_windmill_01.m2",
+										["text"] = "yakmen_windmill_01.m2",
+									}, -- [24]
+									{
+										["value"] = "yaunka_bodypile.m2",
+										["text"] = "yaunka_bodypile.m2",
+									}, -- [25]
+								},
+							}, -- [28]
+							{
+								["value"] = "zandalari",
+								["text"] = "zandalari",
+								["children"] = {
+									{
+										["value"] = "zandalari_banner_01.m2",
+										["text"] = "zandalari_banner_01.m2",
+									}, -- [1]
+									{
+										["value"] = "zandalari_barricade.m2",
+										["text"] = "zandalari_barricade.m2",
+									}, -- [2]
+									{
+										["value"] = "zandalari_barricade_mask.m2",
+										["text"] = "zandalari_barricade_mask.m2",
+									}, -- [3]
+									{
+										["value"] = "zandalari_bloodvial_1.m2",
+										["text"] = "zandalari_bloodvial_1.m2",
+									}, -- [4]
+									{
+										["value"] = "zandalari_bloodvial_3.m2",
+										["text"] = "zandalari_bloodvial_3.m2",
+									}, -- [5]
+									{
+										["value"] = "zandalari_boatplank_01.m2",
+										["text"] = "zandalari_boatplank_01.m2",
+									}, -- [6]
+									{
+										["value"] = "zandalari_cage_01.m2",
+										["text"] = "zandalari_cage_01.m2",
+									}, -- [7]
+									{
+										["value"] = "zandalari_cauldron_base.m2",
+										["text"] = "zandalari_cauldron_base.m2",
+									}, -- [8]
+									{
+										["value"] = "zandalari_cauldron_blue.m2",
+										["text"] = "zandalari_cauldron_blue.m2",
+									}, -- [9]
+									{
+										["value"] = "zandalari_cauldron_cooking.m2",
+										["text"] = "zandalari_cauldron_cooking.m2",
+									}, -- [10]
+									{
+										["value"] = "zandalari_crate_01.m2",
+										["text"] = "zandalari_crate_01.m2",
+									}, -- [11]
+									{
+										["value"] = "zandalari_crate_03.m2",
+										["text"] = "zandalari_crate_03.m2",
+									}, -- [12]
+									{
+										["value"] = "zandalari_crate_03_open.m2",
+										["text"] = "zandalari_crate_03_open.m2",
+									}, -- [13]
+									{
+										["value"] = "zandalari_crate_03_top.m2",
+										["text"] = "zandalari_crate_03_top.m2",
+									}, -- [14]
+									{
+										["value"] = "zandalari_dinosaur_saddles_01.m2",
+										["text"] = "zandalari_dinosaur_saddles_01.m2",
+									}, -- [15]
+									{
+										["value"] = "zandalari_dinosaur_saddles_02.m2",
+										["text"] = "zandalari_dinosaur_saddles_02.m2",
+									}, -- [16]
+									{
+										["value"] = "zandalari_drum_01.m2",
+										["text"] = "zandalari_drum_01.m2",
+									}, -- [17]
+									{
+										["value"] = "zandalari_fence_post.m2",
+										["text"] = "zandalari_fence_post.m2",
+									}, -- [18]
+									{
+										["value"] = "zandalari_flavordoodads_01.m2",
+										["text"] = "zandalari_flavordoodads_01.m2",
+									}, -- [19]
+									{
+										["value"] = "zandalari_flavordoodads_02.m2",
+										["text"] = "zandalari_flavordoodads_02.m2",
+									}, -- [20]
+									{
+										["value"] = "zandalari_flavordoodads_04.m2",
+										["text"] = "zandalari_flavordoodads_04.m2",
+									}, -- [21]
+									{
+										["value"] = "zandalari_flavordoodads_05.m2",
+										["text"] = "zandalari_flavordoodads_05.m2",
+									}, -- [22]
+									{
+										["value"] = "zandalari_forge_01.m2",
+										["text"] = "zandalari_forge_01.m2",
+									}, -- [23]
+									{
+										["value"] = "zandalari_map_1.m2",
+										["text"] = "zandalari_map_1.m2",
+									}, -- [24]
+									{
+										["value"] = "zandalari_obelisk_large_01.m2",
+										["text"] = "zandalari_obelisk_large_01.m2",
+									}, -- [25]
+									{
+										["value"] = "zandalari_pot_01.m2",
+										["text"] = "zandalari_pot_01.m2",
+									}, -- [26]
+									{
+										["value"] = "zandalari_pot_02.m2",
+										["text"] = "zandalari_pot_02.m2",
+									}, -- [27]
+									{
+										["value"] = "zandalari_powder_bowl_1.m2",
+										["text"] = "zandalari_powder_bowl_1.m2",
+									}, -- [28]
+									{
+										["value"] = "zandalari_powder_bowl_3.m2",
+										["text"] = "zandalari_powder_bowl_3.m2",
+									}, -- [29]
+									{
+										["value"] = "zandalari_siegeweapon_01.m2",
+										["text"] = "zandalari_siegeweapon_01.m2",
+									}, -- [30]
+									{
+										["value"] = "zandalari_statue_deities_01.m2",
+										["text"] = "zandalari_statue_deities_01.m2",
+									}, -- [31]
+									{
+										["value"] = "zandalari_statue_deities_02.m2",
+										["text"] = "zandalari_statue_deities_02.m2",
+									}, -- [32]
+									{
+										["value"] = "zandalari_table_long.m2",
+										["text"] = "zandalari_table_long.m2",
+									}, -- [33]
+									{
+										["value"] = "zandalari_table_longbroken.m2",
+										["text"] = "zandalari_table_longbroken.m2",
+									}, -- [34]
+									{
+										["value"] = "zandalari_table_square.m2",
+										["text"] = "zandalari_table_square.m2",
+									}, -- [35]
+									{
+										["value"] = "zandalari_tentcoin.m2",
+										["text"] = "zandalari_tentcoin.m2",
+									}, -- [36]
+									{
+										["value"] = "zandalari_weapon_01.m2",
+										["text"] = "zandalari_weapon_01.m2",
+									}, -- [37]
+									{
+										["value"] = "zandalari_weapon_02.m2",
+										["text"] = "zandalari_weapon_02.m2",
+									}, -- [38]
+									{
+										["value"] = "zandalari_woodwalls_06l.m2",
+										["text"] = "zandalari_woodwalls_06l.m2",
+									}, -- [39]
+								},
+							}, -- [29]
+						},
+					}, -- [1]
+				},
+			}, -- [24]
+			{
+				["value"] = "replaceabletextureprops",
+				["text"] = "replaceabletextureprops",
+				["children"] = {
+					{
+						["value"] = "guild",
+						["text"] = "guild",
+						["children"] = {
+							{
+								["value"] = "battlestandard_guild_alliance_a_01.m2",
+								["text"] = "battlestandard_guild_alliance_a_01.m2",
+							}, -- [1]
+							{
+								["value"] = "battlestandard_guild_alliance_b_01.m2",
+								["text"] = "battlestandard_guild_alliance_b_01.m2",
+							}, -- [2]
+							{
+								["value"] = "battlestandard_guild_alliance_c_01.m2",
+								["text"] = "battlestandard_guild_alliance_c_01.m2",
+							}, -- [3]
+							{
+								["value"] = "battlestandard_guild_horde_a_01.m2",
+								["text"] = "battlestandard_guild_horde_a_01.m2",
+							}, -- [4]
+							{
+								["value"] = "battlestandard_guild_horde_b_01.m2",
+								["text"] = "battlestandard_guild_horde_b_01.m2",
+							}, -- [5]
+							{
+								["value"] = "battlestandard_guild_horde_c_01.m2",
+								["text"] = "battlestandard_guild_horde_c_01.m2",
+							}, -- [6]
+							{
+								["value"] = "guildcauldron_alliance_01.m2",
+								["text"] = "guildcauldron_alliance_01.m2",
+							}, -- [7]
+							{
+								["value"] = "guildcauldron_horde_01.m2",
+								["text"] = "guildcauldron_horde_01.m2",
+							}, -- [8]
+							{
+								["value"] = "guildchest_alliance01.m2",
+								["text"] = "guildchest_alliance01.m2",
+							}, -- [9]
+							{
+								["value"] = "guildchest_horde01.m2",
+								["text"] = "guildchest_horde01.m2",
+							}, -- [10]
+						},
+					}, -- [1]
+				},
+			}, -- [25]
 		},
 	}, -- [9]
+	{
+		["value"] = "cameras",
+		["text"] = "cameras",
+		["children"] = {
+			{
+				["value"] = "flyby_maelstrom.m2",
+				["text"] = "flyby_maelstrom.m2",
+			}, -- [1]
+			{
+				["value"] = "flybydwarf.m2",
+				["text"] = "flybydwarf.m2",
+			}, -- [2]
+			{
+				["value"] = "flybygilneas_telescope.m2",
+				["text"] = "flybygilneas_telescope.m2",
+			}, -- [3]
+			{
+				["value"] = "flybygnome.m2",
+				["text"] = "flybygnome.m2",
+			}, -- [4]
+			{
+				["value"] = "flybyhuman.m2",
+				["text"] = "flybyhuman.m2",
+			}, -- [5]
+			{
+				["value"] = "flybyundead.m2",
+				["text"] = "flybyundead.m2",
+			}, -- [6]
+			{
+				["value"] = "orcintro04.m2",
+				["text"] = "orcintro04.m2",
+			}, -- [7]
+		},
+	}, -- [10]
+	{
+		["value"] = "item",
+		["text"] = "item",
+		["children"] = {
+			{
+				["value"] = "objectcomponents",
+				["text"] = "objectcomponents",
+				["children"] = {
+					{
+						["value"] = "backpack",
+						["text"] = "backpack",
+						["children"] = {
+							{
+								["value"] = "parachute_01.m2",
+								["text"] = "parachute_01.m2",
+							}, -- [1]
+						},
+					}, -- [1]
+					{
+						["value"] = "battlestandards",
+						["text"] = "battlestandards",
+						["children"] = {
+							{
+								["value"] = "battlestandard_alliance_a_01",
+								["text"] = "battlestandard_alliance_a_01",
+								["children"] = {
+									{
+										["value"] = "battlestandard_alliance_a_01.m2",
+										["text"] = "battlestandard_alliance_a_01.m2",
+									}, -- [1]
+								},
+							}, -- [1]
+						},
+					}, -- [2]
+					{
+						["value"] = "head",
+						["text"] = "head",
+						["children"] = {
+							{
+								["value"] = "helm_cloth_b_01pirate_paf.m2",
+								["text"] = "helm_cloth_b_01pirate_paf.m2",
+							}, -- [1]
+							{
+								["value"] = "helm_mail_pvphunter_c_02_tam.m2",
+								["text"] = "helm_mail_pvphunter_c_02_tam.m2",
+							}, -- [2]
+							{
+								["value"] = "helm_mask_a_01troll_bef.m2",
+								["text"] = "helm_mask_a_01troll_bef.m2",
+							}, -- [3]
+						},
+					}, -- [3]
+					{
+						["value"] = "scroll",
+						["text"] = "scroll",
+						["children"] = {
+							{
+								["value"] = "player_scroll_animated.m2",
+								["text"] = "player_scroll_animated.m2",
+							}, -- [1]
+						},
+					}, -- [4]
+					{
+						["value"] = "shield",
+						["text"] = "shield",
+						["children"] = {
+							{
+								["value"] = "shield_2h_outlandraid_d_07.m2",
+								["text"] = "shield_2h_outlandraid_d_07.m2",
+							}, -- [1]
+							{
+								["value"] = "shield_ahnqiraj_d_01.m2",
+								["text"] = "shield_ahnqiraj_d_01.m2",
+							}, -- [2]
+							{
+								["value"] = "shield_mogushanvaults_a_01.m2",
+								["text"] = "shield_mogushanvaults_a_01.m2",
+							}, -- [3]
+						},
+					}, -- [5]
+					{
+						["value"] = "shoulder",
+						["text"] = "shoulder",
+						["children"] = {
+							{
+								["value"] = "lshoulder_cloth_pvppriest_b_02.m2",
+								["text"] = "lshoulder_cloth_pvppriest_b_02.m2",
+							}, -- [1]
+							{
+								["value"] = "rshoulder_plate_charcreatepaladin_b_01.m2",
+								["text"] = "rshoulder_plate_charcreatepaladin_b_01.m2",
+							}, -- [2]
+						},
+					}, -- [6]
+					{
+						["value"] = "weapon",
+						["text"] = "weapon",
+						["children"] = {
+							{
+								["value"] = "ashbringer02.m2",
+								["text"] = "ashbringer02.m2",
+							}, -- [1]
+							{
+								["value"] = "axe_1h_mogushanvaults_a_01.m2",
+								["text"] = "axe_1h_mogushanvaults_a_01.m2",
+							}, -- [2]
+							{
+								["value"] = "axe_1h_pandariatradeskill_c_01.m2",
+								["text"] = "axe_1h_pandariatradeskill_c_01.m2",
+							}, -- [3]
+							{
+								["value"] = "axe_2h_deathknight_c_01_q.m2",
+								["text"] = "axe_2h_deathknight_c_01_q.m2",
+							}, -- [4]
+							{
+								["value"] = "axe_2h_hellfire_d_01.m2",
+								["text"] = "axe_2h_hellfire_d_01.m2",
+							}, -- [5]
+							{
+								["value"] = "axe_2h_icecrownraid_d_01.m2",
+								["text"] = "axe_2h_icecrownraid_d_01.m2",
+							}, -- [6]
+							{
+								["value"] = "axe_2h_war_b_02.m2",
+								["text"] = "axe_2h_war_b_02.m2",
+							}, -- [7]
+							{
+								["value"] = "club_1h_torch_a_01.m2",
+								["text"] = "club_1h_torch_a_01.m2",
+							}, -- [8]
+							{
+								["value"] = "firearm_2h_pvp_c_01.m2",
+								["text"] = "firearm_2h_pvp_c_01.m2",
+							}, -- [9]
+							{
+								["value"] = "firearm_2h_shotgun_b_01.m2",
+								["text"] = "firearm_2h_shotgun_b_01.m2",
+							}, -- [10]
+							{
+								["value"] = "firearm_2h_shotgun_b_01alt.m2",
+								["text"] = "firearm_2h_shotgun_b_01alt.m2",
+							}, -- [11]
+							{
+								["value"] = "hammer_1h_horde_b_01.m2",
+								["text"] = "hammer_1h_horde_b_01.m2",
+							}, -- [12]
+							{
+								["value"] = "hammer_2h_mogu_b_01.m2",
+								["text"] = "hammer_2h_mogu_b_01.m2",
+							}, -- [13]
+							{
+								["value"] = "hammer_2h_pvpalliance_a_01.m2",
+								["text"] = "hammer_2h_pvpalliance_a_01.m2",
+							}, -- [14]
+							{
+								["value"] = "hand_1h_icecrownraid_d_02left.m2",
+								["text"] = "hand_1h_icecrownraid_d_02left.m2",
+							}, -- [15]
+							{
+								["value"] = "hand_1h_mogu_b_01.m2",
+								["text"] = "hand_1h_mogu_b_01.m2",
+							}, -- [16]
+							{
+								["value"] = "hand_1h_mogushanvaults_a_01.m2",
+								["text"] = "hand_1h_mogushanvaults_a_01.m2",
+							}, -- [17]
+							{
+								["value"] = "hand_1h_shaclaw.m2",
+								["text"] = "hand_1h_shaclaw.m2",
+							}, -- [18]
+							{
+								["value"] = "knife_1h_mantid_01.m2",
+								["text"] = "knife_1h_mantid_01.m2",
+							}, -- [19]
+							{
+								["value"] = "mace_1h_ulduarraidnotskinable_d_01.m2",
+								["text"] = "mace_1h_ulduarraidnotskinable_d_01.m2",
+							}, -- [20]
+							{
+								["value"] = "misc_1h_book_a_01avengingangel.m2",
+								["text"] = "misc_1h_book_a_01avengingangel.m2",
+							}, -- [21]
+							{
+								["value"] = "misc_1h_book_c_02.m2",
+								["text"] = "misc_1h_book_c_02.m2",
+							}, -- [22]
+							{
+								["value"] = "misc_1h_book_c_05.m2",
+								["text"] = "misc_1h_book_c_05.m2",
+							}, -- [23]
+							{
+								["value"] = "misc_1h_book_c_07.m2",
+								["text"] = "misc_1h_book_c_07.m2",
+							}, -- [24]
+							{
+								["value"] = "misc_1h_book_c_10.m2",
+								["text"] = "misc_1h_book_c_10.m2",
+							}, -- [25]
+							{
+								["value"] = "misc_1h_bottle_a_01.m2",
+								["text"] = "misc_1h_bottle_a_01.m2",
+							}, -- [26]
+							{
+								["value"] = "misc_1h_bottle_a_02.m2",
+								["text"] = "misc_1h_bottle_a_02.m2",
+							}, -- [27]
+							{
+								["value"] = "misc_1h_pygmy_a_01.m2",
+								["text"] = "misc_1h_pygmy_a_01.m2",
+							}, -- [28]
+							{
+								["value"] = "misc_2h_bamboo_fishing_rod.m2",
+								["text"] = "misc_2h_bamboo_fishing_rod.m2",
+							}, -- [29]
+							{
+								["value"] = "misc_2h_panda_fishing_pole.m2",
+								["text"] = "misc_2h_panda_fishing_pole.m2",
+							}, -- [30]
+							{
+								["value"] = "misc_2h_twigfishingpole_a_01.m2",
+								["text"] = "misc_2h_twigfishingpole_a_01.m2",
+							}, -- [31]
+							{
+								["value"] = "offhand_1h_ulduarraid_d_01.m2",
+								["text"] = "offhand_1h_ulduarraid_d_01.m2",
+							}, -- [32]
+							{
+								["value"] = "offhand_stratholme_a_02.m2",
+								["text"] = "offhand_stratholme_a_02.m2",
+							}, -- [33]
+							{
+								["value"] = "pa_celestialmallet_2h.m2",
+								["text"] = "pa_celestialmallet_2h.m2",
+							}, -- [34]
+							{
+								["value"] = "polearm_2h_bladed_a_02.m2",
+								["text"] = "polearm_2h_bladed_a_02.m2",
+							}, -- [35]
+							{
+								["value"] = "polearm_2h_mantid_01.m2",
+								["text"] = "polearm_2h_mantid_01.m2",
+							}, -- [36]
+							{
+								["value"] = "polearm_2h_mogu_b_01.m2",
+								["text"] = "polearm_2h_mogu_b_01.m2",
+							}, -- [37]
+							{
+								["value"] = "polearm_2h_mogushanvaults_a_01.m2",
+								["text"] = "polearm_2h_mogushanvaults_a_01.m2",
+							}, -- [38]
+							{
+								["value"] = "polearm_2h_trident_a_02.m2",
+								["text"] = "polearm_2h_trident_a_02.m2",
+							}, -- [39]
+							{
+								["value"] = "staff_2h_jinyu_b_01.m2",
+								["text"] = "staff_2h_jinyu_b_01.m2",
+							}, -- [40]
+							{
+								["value"] = "staff_2h_pandung_c_02.m2",
+								["text"] = "staff_2h_pandung_c_02.m2",
+							}, -- [41]
+							{
+								["value"] = "stave_2h_firelandsraid_d_03_stage2.m2",
+								["text"] = "stave_2h_firelandsraid_d_03_stage2.m2",
+							}, -- [42]
+							{
+								["value"] = "stave_2h_icecrownraid_d_04.m2",
+								["text"] = "stave_2h_icecrownraid_d_04.m2",
+							}, -- [43]
+							{
+								["value"] = "stave_2h_jeweled_c_01.m2",
+								["text"] = "stave_2h_jeweled_c_01.m2",
+							}, -- [44]
+							{
+								["value"] = "stave_2h_mogushanvaults_a_01.m2",
+								["text"] = "stave_2h_mogushanvaults_a_01.m2",
+							}, -- [45]
+							{
+								["value"] = "stave_2h_panprog_b_01.m2",
+								["text"] = "stave_2h_panprog_b_01.m2",
+							}, -- [46]
+							{
+								["value"] = "stave_2h_scythe_c_03.m2",
+								["text"] = "stave_2h_scythe_c_03.m2",
+							}, -- [47]
+							{
+								["value"] = "stave_2h_tarecgosa_e_01basestaff.m2",
+								["text"] = "stave_2h_tarecgosa_e_01basestaff.m2",
+							}, -- [48]
+							{
+								["value"] = "stave_2h_tarecgosa_e_01stage1.m2",
+								["text"] = "stave_2h_tarecgosa_e_01stage1.m2",
+							}, -- [49]
+							{
+								["value"] = "sword_1h_long_b_01alt.m2",
+								["text"] = "sword_1h_long_b_01alt.m2",
+							}, -- [50]
+							{
+								["value"] = "sword_1h_queldelar_d_01.m2",
+								["text"] = "sword_1h_queldelar_d_01.m2",
+							}, -- [51]
+							{
+								["value"] = "sword_1h_short_c_02.m2",
+								["text"] = "sword_1h_short_c_02.m2",
+							}, -- [52]
+							{
+								["value"] = "sword_1h_stratholme_d_03.m2",
+								["text"] = "sword_1h_stratholme_d_03.m2",
+							}, -- [53]
+							{
+								["value"] = "sword_2h_blood_a_01_yellow.m2",
+								["text"] = "sword_2h_blood_a_01_yellow.m2",
+							}, -- [54]
+							{
+								["value"] = "sword_2h_deathknight_b_01_q.m2",
+								["text"] = "sword_2h_deathknight_b_01_q.m2",
+							}, -- [55]
+							{
+								["value"] = "sword_2h_korean_a_01.m2",
+								["text"] = "sword_2h_korean_a_01.m2",
+							}, -- [56]
+							{
+								["value"] = "sword_2h_mantid_01.m2",
+								["text"] = "sword_2h_mantid_01.m2",
+							}, -- [57]
+							{
+								["value"] = "sword_2h_panprog_b_01.m2",
+								["text"] = "sword_2h_panprog_b_01.m2",
+							}, -- [58]
+						},
+					}, -- [7]
+				},
+			}, -- [1]
+		},
+	}, -- [11]
+	{
+		["value"] = "test",
+		["text"] = "test",
+		["children"] = {
+			{
+				["value"] = "guildflagtest.m2",
+				["text"] = "guildflagtest.m2",
+			}, -- [1]
+		},
+	}, -- [12]
 }

@@ -86,7 +86,7 @@ local methods = {
           )
         end
       end
-      EasyMenu(self.menu, WeakAuras_DropDownMenu, self.followLink, 0, 0, "MENU", 5)
+      L_EasyMenu(self.menu, WeakAuras_DropDownMenu, self.followLink, 0, 0, "MENU", 5)
     end
 
     self:SetTitle(self.companionData.name)

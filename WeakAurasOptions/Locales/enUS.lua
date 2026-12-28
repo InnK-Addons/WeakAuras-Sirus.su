@@ -6,6 +6,13 @@ end
 
 local L = WeakAuras.L
 
+L["Cannot paste into '%s'. Check the referenced triggers and display properties."] = "Cannot paste into '%s'. Check the referenced triggers and display properties."
+L["Frame levels are limited, so WeakAuras increases them by group depth instead of continuously."] = "Frame levels are limited, so WeakAuras increases them by group depth instead of continuously."
+L["Paste Condition"] = "Paste Condition"
+L["Paste Option"] = "Paste Option"
+L["Paste Sub Element"] = "Paste Sub Element"
+L["Paste Trigger"] = "Paste Trigger"
+
 -- WeakAuras/Options
 	L[" and |cFFFF0000mirrored|r"] = " and |cFFFF0000mirrored|r"
 	L["-- Do not remove this comment, it is part of this aura: "] = "-- Do not remove this comment, it is part of this aura: "

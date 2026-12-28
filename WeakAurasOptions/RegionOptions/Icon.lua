@@ -247,9 +247,9 @@ local function createOptions(id, data)
     cooldownSwipe = {
       type = "toggle",
       width = WeakAuras.normalWidth,
-      name = OptionsPrivate.SetOptionTextDisabled(L["Show \"Swipe\""]),
+      name = L["Show \"Swipe\""],
       order = 11.3,
-      desc = OptionsPrivate.AddCompatibilityNote("|TInterface\\AddOns\\WeakAuras\\Media\\Textures\\swipe-example:30|t\n"..L["Enable \"swipe\" part of the overlay"], false, L["|cFFff0000Note:|r This option is kept for compatibility with auras from other WoW versions.\nIt has no effect in WotLK 3.3.5a."]),
+      desc = "|TInterface\\AddOns\\WeakAuras\\Media\\Textures\\swipe-example:30|t\n"..L["Enable \"swipe\" part of the overlay"],
       hidden = function() return not data.cooldown end,
     },
     cooldownEdge = {

@@ -99,6 +99,21 @@ end
 local collapsedId = {}
 local maxTriggerNumForExpand = 0
 
+local function canPasteTrigger(data, trigger)
+  if trigger.type == "custom" and trigger.events and trigger.check ~= "update" then
+    for _, event in ipairs(WeakAuras.split(trigger.events)) do
+      if event:upper():match("^TRIGGER:") then
+        for observer in event:sub(9):gmatch("[^:]+") do
+          if not data.triggers[tonumber(observer)] then
+            return false
+          end
+        end
+      end
+    end
+  end
+  return true
+end
+
 local function AddOptions(allOptions, data)
   allOptions = union(allOptions, GetGlobalOptions(data))
 
@@ -143,6 +158,41 @@ local function AddOptions(allOptions, data)
         OptionsPrivate.SetCollapsed(collapsedId, "trigger", #data.triggers, false)
         maxTriggerNumForExpand = max(maxTriggerNumForExpand, #data.triggers)
         WeakAuras.ClearAndUpdateOptions(data.id)
+      end
+    },
+    pasteTrigger = {
+      type = "execute",
+      width = WeakAuras.normalWidth,
+      name = L["Paste Trigger"],
+      order = 2,
+      hidden = function()
+        return not OptionsPrivate.clipboard or OptionsPrivate.clipboard.type ~= "trigger"
+      end,
+      func = function(info, button, secondCall)
+        if not secondCall then
+          local records = {}
+          local selection = OptionsPrivate.GetPickedDisplay()
+          for child in OptionsPrivate.Private.TraverseLeafsOrAura(selection) do
+            if not canPasteTrigger(child, OptionsPrivate.clipboard.data.trigger) then
+              return OptionsPrivate.InvalidPaste(child)
+            end
+          end
+          for child in OptionsPrivate.Private.TraverseLeafsOrAura(selection) do
+            local triggernum = #child.triggers + 1
+            OptionsPrivate.SetCollapsed(collapsedId, "trigger", triggernum, false)
+            maxTriggerNumForExpand = max(maxTriggerNumForExpand, triggernum)
+            tinsert(records, {
+              uid = child.uid,
+              actionType = "insert",
+              path = {"triggers"},
+              payload = {
+                index = triggernum,
+                value = CopyTable(OptionsPrivate.clipboard.data)
+              }
+            })
+          end
+          OptionsPrivate.Private.TimeMachine:AppendMany(records)
+        end
       end
     }
   }
@@ -359,6 +409,18 @@ function OptionsPrivate.AddTriggerMetaFunctions(options, data, triggernum)
     WeakAuras.Add(data)
     WeakAuras.ClearAndUpdateOptions(data.id)
   end
+  options.__copy = {
+    disabled = function()
+      local selection = OptionsPrivate.GetPickedDisplay()
+      return not selection or selection.controlledChildren ~= nil
+    end,
+    func = function()
+      OptionsPrivate.clipboard = {
+        type = "trigger",
+        data = CopyTable(data.triggers[triggernum])
+      }
+    end
+  }
   options.__delete = {
     disabled = function()
       return #data.triggers == 1
@@ -412,7 +474,8 @@ function OptionsPrivate.AddTriggerMetaFunctions(options, data, triggernum)
       end
     end
   }
-  if GetAddOnInfo("WeakAurasTemplates") ~= "MISSING" then
+  local _, _, _, templatesEnabled, _, templatesReason = GetAddOnInfo("WeakAurasTemplates")
+  if templatesEnabled and templatesReason ~= "MISSING" then
     options.__applyTemplate = function()
       -- If we have more than a single aura selected,
       -- we want to open the template view with the group/multi selection

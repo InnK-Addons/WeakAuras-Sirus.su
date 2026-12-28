@@ -8,7 +8,7 @@ local tinsert, tremove = table.insert, table.remove
 local select, pairs, type, unpack = select, pairs, type, unpack
 local error = error
 
-local Type, Version = "WeakAurasDisplayButton", 60
+local Type, Version = "WeakAurasDisplayButton", 62
 local AceGUI = LibStub and LibStub("AceGUI-3.0", true)
 if not AceGUI or (AceGUI:GetWidgetVersion(Type) or 0) >= Version then return end
 
@@ -91,6 +91,7 @@ clipboard.pasteMenuEntry = {
       for child in OptionsPrivate.Private.TraverseLeafs(clipboard.current) do
         copyAuraPart(clipboard.source, child, clipboard.part);
         WeakAuras.Add(child)
+        WeakAuras.UpdateThumbnail(child);
         WeakAuras.ClearAndUpdateOptions(child.id)
       end
     else
@@ -103,7 +104,7 @@ clipboard.pasteMenuEntry = {
     OptionsPrivate.Private.ScanForLoads({[clipboard.current.id] = true});
     OptionsPrivate.SortDisplayButtons(nil, true);
     WeakAuras.PickDisplay(clipboard.current.id);
-    WeakAuras.UpdateThumbnail(clipboard.current.id);
+    WeakAuras.UpdateThumbnail(clipboard.current);
     WeakAuras.ClearAndUpdateOptions(clipboard.current.id);
   end
 }
@@ -427,10 +428,19 @@ local tabsForWarning = {
   sound_condition = "conditions",
   tts_action = "action",
   sound_action = "action",
-  spammy_event_warning = "trigger",
-  dbm_required_for_load_encounter = "load",
-  dbm_required_for_encounter_events = "trigger"
+  spammy_event_warning = "trigger"
 }
+
+local function OpenAuraError(id)
+  local bugs = OptionsPrivate.Private.GetBugsworth()
+  if not bugs then return false end
+  bugs:OpenViewer()
+  -- The viewer keeps a snapshot of the last tab even while closed.
+  local session, search = _G.BugsworthTabSession, _G.BugsworthSearchBox
+  if session and session.Click then session:Click() end
+  if search and search.SetText then search:SetText(id) end
+  return true
+end
 
 --[[-----------------------------------------------------------------------------
 Methods
@@ -482,10 +492,10 @@ local methods = {
         if(mouseButton == "RightButton") then
           Hide_Tooltip();
           if(OptionsPrivate.IsDisplayPicked(self.data.id) and OptionsPrivate.IsPickedMultiple()) then
-            EasyMenu(OptionsPrivate.MultipleDisplayTooltipMenu(), WeakAuras_DropDownMenu, self.frame, 0, 0, "MENU");
+            L_EasyMenu(OptionsPrivate.MultipleDisplayTooltipMenu(), WeakAuras_DropDownMenu, self.frame, 0, 0, "MENU");
           else
             UpdateClipboardMenuEntry(self.data);
-            EasyMenu(self.menu, WeakAuras_DropDownMenu, self.frame, 0, 0, "MENU");
+            L_EasyMenu(self.menu, WeakAuras_DropDownMenu, self.frame, 0, 0, "MENU");
             if not(OptionsPrivate.IsDisplayPicked(self.data.id)) then
               if self.data.controlledChildren then
                 WeakAuras.PickDisplay(self.data.id, "group")
@@ -1060,7 +1070,7 @@ local methods = {
     if (WeakAuras.IsImporting()) then return end;
     local parentData = WeakAuras.GetData(self.data.parent);
     if not parentData then return end;
-    local index = OptionsPrivate.tIndexOf(parentData.controlledChildren, self.data.id);
+    local index = tIndexOf(parentData.controlledChildren, self.data.id);
     if(index) then
       tremove(parentData.controlledChildren, index);
       WeakAuras.Add(parentData);
@@ -1072,7 +1082,7 @@ local methods = {
 
     local newParent = parentData.parent and WeakAuras.GetData(parentData.parent)
     if newParent then
-      local insertIndex = OptionsPrivate.tIndexOf(newParent.controlledChildren, parentData.id)
+      local insertIndex = tIndexOf(newParent.controlledChildren, parentData.id)
       if not insertIndex then
         error("Parent Display thinks it is a member of a group which does not control it");
       end
@@ -1138,12 +1148,12 @@ local methods = {
       -- mark as being dragged, attach to mouse and raise frame strata
       self.dragging = true
       self.frame:StartMoving()
-      -- self.frame:ClearAllPoints()
+      self.frame:ClearAllPoints()
       self.frame.temp = {
         parent = self.frame:GetParent(),
         strata = self.frame:GetFrameStrata(),
       }
-      -- self.frame:SetParent(UIParent)
+      self.frame:SetParent(UIParent)
       self.frame:SetFrameStrata("FULLSCREEN_DIALOG")
       if self.data.id == mainAura.id then
         self.frame:SetPoint("Center", UIParent, "BOTTOMLEFT", (x+w/2)*scale/uiscale, y/uiscale)
@@ -1454,10 +1464,13 @@ local methods = {
                 end
               }
             }
-            EasyMenu(menu, WeakAuras_DropDownMenu, "cursor", 0, 0, "MENU");
+            L_EasyMenu(menu, WeakAuras_DropDownMenu, "cursor", 0, 0, "MENU");
           end
         else
-          onClick = function()
+          onClick = function(_, button)
+            if button == "RightButton" and warning.key == "LuaError" and OpenAuraError(warning.auraId) then
+              return
+            end
             WeakAuras.PickDisplay(warning.auraId, tabsForWarning[warning.key] or "information")
           end
         end
@@ -1764,9 +1777,8 @@ Constructor
 -------------------------------------------------------------------------------]]
 
 local function Constructor()
-  local name = "WeakAurasDisplayButton"..AceGUI:GetNextWidgetNum(Type);
-  ---@class Button
-  local button = CreateFrame("Button", name, UIParent, "OptionsListButtonTemplate");
+  local button = CreateFrame("Button", nil, UIParent)
+  WeakAuras.XMLTemplates["OptionsListButtonTemplate"](button)
   button:SetHeight(32);
   button:SetWidth(1000);
   button.dgroup = nil;

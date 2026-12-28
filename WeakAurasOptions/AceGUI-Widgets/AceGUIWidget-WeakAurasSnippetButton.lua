@@ -135,8 +135,8 @@ local methods = {
 Constructor
 -------------------------------------------------------------------------------]]
 local function Constructor()
-  local name = "WeakAurasSnippetButton" .. AceGUI:GetNextWidgetNum(Type)
-  local button = CreateFrame("Button", name, UIParent, "OptionsListButtonTemplate")
+  local button = CreateFrame("Button", nil, UIParent)
+  WeakAuras.XMLTemplates["OptionsListButtonTemplate"](button)
   button:Hide()
 
   button:EnableMouse(true)

@@ -64,9 +64,6 @@ end
 -- Lua APIs
 local tinsert, wipe = table.insert, wipe
 local pairs, next, type = pairs, next, type
--- local IsInRaid = Private.IsInRaid
--- local GetNumSubgroupMembers = Private.GetNumSubgroupMembers
--- local GetNumGroupMembers = Private.GetNumGroupMembers
 local UnitAura = UnitAura
 
 ---@class WeakAuras
@@ -174,16 +171,8 @@ local function UnitInSubgroupOrPlayer(unit, includePets)
   end
 end
 
-local function IsCasterPlayer(unit)
-  return unit and UnitIsPlayer(unit) or false
-end
-
-local function IsBossDebuff(unit)
-  return unit and unit:match("^boss%d*$") or false
-end
-
 local function GetOrCreateSubTable(base, next, ...)
-  if not next then
+  if next == nil then
     return base
   end
 
@@ -196,7 +185,7 @@ local function GetSubTable(base, next, ...)
     return nil
   end
 
-  if not next then
+  if next == nil then
     return base
   end
 
@@ -238,10 +227,23 @@ local function ReferenceMatchData(id, triggernum, unit, filter, index)
   local match = matchData[unit][filter][index]
   local base = GetOrCreateSubTable(matchDataByTrigger, id, triggernum, unit)
 
-  base[index] = match
+  base[match.triggerKey] = match
 
   match.auras[id] = match.auras[id] or {}
   match.auras[id][triggernum] = true
+end
+
+local function UnreferenceMatchData(data)
+  for id, triggerData in pairs(data.auras) do
+    for triggernum in pairs(triggerData) do
+      local matches = GetSubTable(matchDataByTrigger, id, triggernum, data.unit)
+      if matches and matches[data.triggerKey] == data then
+        matches[data.triggerKey] = nil
+        NoteMatchDataChanged(id, triggernum)
+      end
+    end
+  end
+  wipe(data.auras)
 end
 
 local function ScanMatchData(time, triggerInfo, unit, filter)
@@ -290,12 +292,12 @@ end
 
 local function CheckScanFuncs(scanFuncs, unit, filter, key)
   if scanFuncs then
+    local md = matchData[unit][filter][key]
     for triggerInfo in pairs(scanFuncs) do
       if triggerInfo.fetchTooltip then
-        local md = matchData[unit][filter][key]
-        md:UpdateTooltip(GetTime())
+        md:UpdateTooltip(md.time)
       end
-      if not triggerInfo.scanFunc or triggerInfo.scanFunc(time, matchData[unit][filter][key]) then
+      if not triggerInfo.scanFunc or triggerInfo.scanFunc(md.time, md) then
         local id = triggerInfo.id
         local triggernum = triggerInfo.triggernum
         ReferenceMatchData(id, triggernum, unit, filter, key)
@@ -349,6 +351,8 @@ local function UpdateMatchData(time, matchDataChanged, unit, key, filter, name, 
       lastChanged = time,
       filter = filter,
       index = key,
+      -- HELPFUL and HARMFUL both start at slot 1, but share a trigger's match table.
+      triggerKey = filter == "HARMFUL" and -key or key,
       UpdateTooltip = UpdateToolTipDataInMatchData,
       auras = {}
     }
@@ -426,29 +430,15 @@ local function UpdateMatchData(time, matchDataChanged, unit, key, filter, name, 
     changed = true
   end
 
-  if data.tooltipUpdated and data.tooltipUpdated < time then
+  if data.tooltipUpdated then
+    -- A second scan can see a different aura or tooltip at the same slot in one frame.
+    data.tooltipUpdated = nil
     changed = data:UpdateTooltip(time) or changed
   end
 
   if changed then
     data.lastChanged = time
-  end
-
-  if changed then
-    -- Tell old auras that used this match data
-    for id, triggerData in pairs(data.auras) do
-      for triggernum in pairs(triggerData) do
-        if matchDataByTrigger[id]
-          and matchDataByTrigger[id][triggernum]
-          and matchDataByTrigger[id][triggernum][unit]
-          and matchDataByTrigger[id][triggernum][unit][key]
-        then
-          matchDataByTrigger[id][triggernum][unit][key] = nil
-          NoteMatchDataChanged(id, triggernum)
-        end
-      end
-    end
-    wipe(data.auras)
+    UnreferenceMatchData(data)
   end
 
   data.index = key
@@ -544,21 +534,6 @@ local function FindBestMatchDataForUnit(time, id, triggernum, triggerInfo, unit)
     end
   end
   return bestMatch, matchCount, stackCount, nextCheck
-end
-
-local GetTexCoordsForRole = function(role)
-  local textureHeight, textureWidth = 256, 256
-  local roleHeight, roleWidth = 67, 67
-
-  if ( role == "GUIDE" ) then
-    return GetTexCoordsByGrid(1, 1, textureWidth, textureHeight, roleWidth, roleHeight)
-  elseif ( role == "TANK" ) then
-    return GetTexCoordsByGrid(1, 2, textureWidth, textureHeight, roleWidth, roleHeight)
-  elseif ( role == "HEALER" ) then
-    return GetTexCoordsByGrid(2, 1, textureWidth, textureHeight, roleWidth, roleHeight)
-  elseif ( role == "DAMAGER" ) then
-    return GetTexCoordsByGrid(2, 2, textureWidth, textureHeight, roleWidth, roleHeight)
-  end
 end
 
 local roleIcons = {
@@ -835,8 +810,13 @@ local function UpdateStateWithNoMatch(time, triggerStates, triggerInfo, cloneId,
       changed = true
     end
 
-    if state.stacks then
-      state.stacks = nil
+    if state.stacks or state.stackGainTime or state.stackLostTime then
+      state.stacks, state.stackGainTime, state.stackLostTime = nil, nil, nil
+      changed = true
+    end
+
+    if state.debuffClass or state.filter then
+      state.debuffClass, state.filter = nil, nil
       changed = true
     end
 
@@ -1100,9 +1080,6 @@ local function GetAllUnits(unit, allUnits, includePets)
       end
     end
   elseif unit == "boss" or unit == "arena" or unit == "nameplate" then
-    if unit == "nameplate" and not WeakAuras.IsAwesomeEnabled() then
-      return function() end
-    end
     local i = 1
     local max
     if unit == "boss" then
@@ -1115,21 +1092,13 @@ local function GetAllUnits(unit, allUnits, includePets)
       return function() end
     end
     return function()
-      local ret = unit .. i
-      while not allUnits and not UnitExistsFixed(ret) do
+      while i <= max do
+        local ret = unit .. i
         i = i + 1
-        if i > max then
-          i = 1
-          return nil
+        if allUnits or UnitExistsFixed(ret) then
+          return ret
         end
-        ret = unit .. i
       end
-      i = i + 1
-      if i > max then
-        i = 1
-        return nil
-      end
-      return ret
     end
   else
     local toggle = false
@@ -1188,6 +1157,18 @@ local function TriggerInfoApplies(triggerInfo, unit)
     end
   end
 
+  if triggerInfo.arenaSpec then
+    local index = tonumber(unit:match("^arena(%d+)$"))
+    local spec = index and GetArenaOpponentSpec(index)
+    if not spec or spec <= 0 then return false end
+    if not triggerInfo.arenaSpec[spec] then
+      local info = Private.specInfoByID[spec]
+      if not info or not info.baseID or not triggerInfo.arenaSpec[info.baseID] then
+        return false
+      end
+    end
+  end
+
   if triggerInfo.hostility and WeakAuras.GetPlayerReaction(unit) ~= triggerInfo.hostility then
     return false
   end
@@ -1227,7 +1208,7 @@ local function TriggerInfoApplies(triggerInfo, unit)
     return false
   end
 
-  if triggerInfo.npcId and not triggerInfo.npcId:Check(tostring(tonumber(string.sub(UnitGUID(unit) or '', 8, 12), 16) or '')) then
+  if triggerInfo.npcId and not triggerInfo.npcId:Check(Private.ExecEnv.NpcId(UnitGUID(unit))) then
     return false
   end
 
@@ -1316,13 +1297,6 @@ end
 local function UpdateTriggerState(time, id, triggernum)
   local triggerStates = WeakAuras.GetTriggerStateForTrigger(id, triggernum)
   local triggerInfo = triggerInfos[id][triggernum]
-  if triggerInfo.unit == "nameplate" and not WeakAuras.IsAwesomeEnabled() then
-    local updated
-    for cloneId in pairs(triggerStates) do
-      updated = RemoveState(triggerStates, cloneId) or updated
-    end
-    return updated
-  end
   local updated
   local nextCheck
   local matchCount = 0
@@ -1456,6 +1430,10 @@ local function UpdateTriggerState(time, id, triggernum)
       for unit, unitData in pairs(matchDataByTrigger[id][triggernum]) do
         local bestMatch, countPerUnit, stacks, nextCheckForMatch = FindBestMatchDataForUnit(time, id, triggernum, triggerInfo, unit)
 
+        -- A unit below the required count can qualify as time runs down.
+        if nextCheckForMatch and (not nextCheck or nextCheckForMatch < nextCheck) then
+          nextCheck = nextCheckForMatch
+        end
         if SatisfiesMatchCountPerUnit(triggerInfo, countPerUnit) then
           matchCount = matchCount + countPerUnit
           totalStacks = totalStacks + (stacks or 0)
@@ -1464,11 +1442,6 @@ local function UpdateTriggerState(time, id, triggernum)
             matchedUnits[unit] = true
           end
 
-          if not nextCheck then
-            nextCheck = nextCheckForMatch
-          elseif nextCheckForMatch then
-            nextCheck = min(nextCheck, nextCheckForMatch)
-          end
           matches[unit] = bestMatch
           matchCountPerUnit[unit] = countPerUnit
         end
@@ -1562,13 +1535,13 @@ local function PrepareMatchData(unit, filter)
     local time = GetTime()
     local index = 1
     while true do
-      local name, rank, icon, stacks, debuffClass, duration, expirationTime, unitCaster, isStealable, _, spellId = UnitAura(unit, index, filter)
+      local name, _, icon, stacks, debuffClass, duration, expirationTime, unitCaster, isStealable, _, spellId, _, isBossDebuff, isCastByPlayer = UnitAura(unit, index, filter)
       if not name then
         break
       end
 
       debuffClass = FixDebuffClass(debuffClass)
-      UpdateMatchData(time, matchDataChanged, unit, index, filter, name, icon, stacks, debuffClass, duration, expirationTime, unitCaster, isStealable, IsBossDebuff(unitCaster), IsCasterPlayer(unitCaster), spellId)
+      UpdateMatchData(time, matchDataChanged, unit, index, filter, name, icon, stacks, debuffClass, duration, expirationTime, unitCaster, isStealable, isBossDebuff, isCastByPlayer, spellId)
       index = index + 1
     end
     matchDataUpToDate[unit] = matchDataUpToDate[unit] or {}
@@ -1581,35 +1554,19 @@ local function CleanUpOutdatedMatchData(removeIndex, unit, filter)
   if matchData[unit] and matchData[unit][filter] then
     for index = removeIndex, #matchData[unit][filter] do
       local data = matchData[unit][filter][index]
-      if (data and data.index >= removeIndex) or not UnitExistsFixed(unit) then
-         matchData[unit][filter][index] = nil
-         for id, triggerData in pairs(data.auras) do
-           for triggernum in pairs(triggerData) do
-             matchDataByTrigger[id][triggernum][unit][index] = nil
-             NoteMatchDataChanged(id, triggernum)
-           end
-        end
+      if data then
+        matchData[unit][filter][index] = nil
+        UnreferenceMatchData(data)
       end
     end
   end
 end
 
 local function CleanUpMatchDataForUnit(unit, filter)
-  -- Figure out if any matchData is outdated
   if matchData[unit] and matchData[unit][filter] then
     for index, data in pairs(matchData[unit][filter]) do
       matchData[unit][filter][index] = nil
-      for id, triggerData in pairs(data.auras) do
-        for triggernum in pairs(triggerData) do
-          if matchDataByTrigger[id] and matchDataByTrigger[id][triggernum]
-             and matchDataByTrigger[id][triggernum][unit]
-             and matchDataByTrigger[id][triggernum][unit][index]
-          then
-            matchDataByTrigger[id][triggernum][unit][index] = nil
-            NoteMatchDataChanged(id, triggernum)
-          end
-        end
-      end
+      UnreferenceMatchData(data)
     end
   end
 end
@@ -1645,14 +1602,14 @@ local function ScanUnitWithFilter(matchDataChanged, time, unit, filter,
   if UnitExistsFixed(unit) then
     local index = 1
     while true do
-      local name, rank, icon, stacks, debuffClass, duration, expirationTime, unitCaster, isStealable, _, spellId = UnitAura(unit, index, filter)
+      local name, _, icon, stacks, debuffClass, duration, expirationTime, unitCaster, isStealable, _, spellId, _, isBossDebuff, isCastByPlayer = UnitAura(unit, index, filter)
       if not name then
         break
       end
 
       debuffClass = FixDebuffClass(debuffClass)
 
-      local updatedMatchData = UpdateMatchData(time, matchDataChanged, unit, index, filter, name, icon, stacks, debuffClass, duration, expirationTime, unitCaster, isStealable, IsBossDebuff(unitCaster), IsCasterPlayer(unitCaster), spellId)
+      local updatedMatchData = UpdateMatchData(time, matchDataChanged, unit, index, filter, name, icon, stacks, debuffClass, duration, expirationTime, unitCaster, isStealable, isBossDebuff, isCastByPlayer, spellId)
 
       if updatedMatchData then -- Aura data changed, check against triggerInfos
         CheckScanFuncs(scanFuncName and scanFuncName[name], unit, filter, index)
@@ -1933,23 +1890,30 @@ local function EventHandler(frame, event, arg1, arg2, ...)
         tinsert(unitsToRemove, unit)
       end
     end
-  elseif event =="ARENA_OPPONENT_UPDATE" then
+  elseif event == "ARENA_OPPONENT_UPDATE" or event == "ARENA_PREP_OPPONENT_SPECIALIZATIONS" then
     for unit in GetAllUnits("arena", true) do
+      if UnitIsWatched(unit) and (not arg1 or arg1 == unit) then
+        ScanGroupUnit(time, matchDataChanged, "arena", unit)
+      end
       RecheckActiveForUnitType("arena", unit, deactivatedTriggerInfos)
       if not UnitExistsFixed(unit) then
         tinsert(unitsToRemove, unit)
       end
     end
-  elseif event == "PARTY_MEMBERS_CHANGED" or event == "RAID_ROSTER_UPDATE" then
+  elseif event == "GROUP_ROSTER_UPDATE" or event == "PLAYER_ROLES_ASSIGNED" then
     pendingGroupRescan = true
     RequestBuff2Update()
-  elseif event == "UNIT_FLAGS" or event == "UNIT_NAME_UPDATE" or event == "PLAYER_FLAGS_CHANGED" then
+  elseif event == "UNIT_FLAGS" or event == "UNIT_NAME_UPDATE" or event == "PLAYER_FLAGS_CHANGED"
+      or event == "PARTY_MEMBER_ENABLE" or event == "PARTY_MEMBER_DISABLE" or event == "UNIT_CONNECTION" then
     if Private.multiUnitUnits.group[arg1] then
       RecheckActiveForUnitType("group", arg1, deactivatedTriggerInfos)
     end
   elseif event == "UNIT_ENTERED_VEHICLE" or event == "UNIT_EXITED_VEHICLE" then
     if arg1 == "player" then
       ScanGroupUnit(time, matchDataChanged, nil, "vehicle")
+      if not UnitExistsFixed("vehicle") then
+        tinsert(unitsToRemove, "vehicle")
+      end
     end
   elseif event == "UNIT_AURA" and arg1 then
     if UnitIsWatched(arg1) then
@@ -1957,6 +1921,11 @@ local function EventHandler(frame, event, arg1, arg2, ...)
       RequestBuff2Update()
     end
   elseif event == "PLAYER_ENTERING_WORLD" then
+    if groupScanFuncs.arena then
+      for unit in GetAllUnits("arena", true) do
+        RecheckActiveForUnitType("arena", unit, deactivatedTriggerInfos)
+      end
+    end
     for unit in pairs(matchData) do
       ScanUnit(time, unit)
       if not UnitExistsFixed(unit) then
@@ -1968,7 +1937,7 @@ local function EventHandler(frame, event, arg1, arg2, ...)
       -- Initial login has a bug where the tooltip information is not available,
       -- so update tooltips 2s after login
       isInitialLogin = false
-      Private.C_Timer.After(3, function()
+      C_Timer.After(3, function()
         for unit in pairs(matchData) do
           EventHandler(frame, "UNIT_AURA", unit)
         end
@@ -2012,16 +1981,18 @@ Buff2Frame:RegisterEvent("UNIT_PET")
 Buff2Frame:RegisterEvent("RAID_TARGET_UPDATE")
 Buff2Frame:RegisterEvent("PLAYER_FOCUS_CHANGED")
 Buff2Frame:RegisterEvent("ARENA_OPPONENT_UPDATE")
+Buff2Frame:RegisterEvent("ARENA_PREP_OPPONENT_SPECIALIZATIONS")
 Buff2Frame:RegisterEvent("UNIT_ENTERED_VEHICLE")
 Buff2Frame:RegisterEvent("UNIT_EXITED_VEHICLE")
 Buff2Frame:RegisterEvent("PLAYER_TARGET_CHANGED")
-Buff2Frame:RegisterEvent("PARTY_MEMBERS_CHANGED")
-Buff2Frame:RegisterEvent("RAID_ROSTER_UPDATE")
+Buff2Frame:RegisterEvent("GROUP_ROSTER_UPDATE")
+Buff2Frame:RegisterEvent("PLAYER_ROLES_ASSIGNED")
+Buff2Frame:RegisterEvent("PARTY_MEMBER_DISABLE")
+Buff2Frame:RegisterEvent("PARTY_MEMBER_ENABLE")
+Buff2Frame:RegisterEvent("UNIT_CONNECTION")
 Buff2Frame:RegisterEvent("INSTANCE_ENCOUNTER_ENGAGE_UNIT")
-if WeakAuras.IsAwesomeEnabled() then
-  Buff2Frame:RegisterEvent("NAME_PLATE_UNIT_ADDED")
-  Buff2Frame:RegisterEvent("NAME_PLATE_UNIT_REMOVED")
-end
+Buff2Frame:RegisterEvent("NAME_PLATE_UNIT_ADDED")
+Buff2Frame:RegisterEvent("NAME_PLATE_UNIT_REMOVED")
 Buff2Frame:RegisterEvent("PLAYER_ENTERING_WORLD")
 Buff2Frame:SetScript("OnEvent", EventHandler)
 Buff2Frame.elapsed = 0
@@ -2351,6 +2322,15 @@ function BuffTrigger.Rename(oldid, newid)
     end
   end
 
+  for _, guidData in pairs(matchDataMulti) do
+    for _, sources in pairs(guidData) do
+      for _, match in pairs(sources) do
+        match.auras[newid] = match.auras[oldid]
+        match.auras[oldid] = nil
+      end
+    end
+  end
+
   for unit, unitData in pairs(unitExistScanFunc) do
     unitData[newid] = unitData[oldid]
     unitData[oldid] = nil
@@ -2378,7 +2358,10 @@ local function createScanFunc(trigger)
   end
   local use_debuffClass = canHaveMatchCheck and not isMulti and trigger.use_debuffClass
   local use_tooltip = canHaveMatchCheck and not isMulti and trigger.fetchTooltip and trigger.use_tooltip
-  local use_tooltipValue = canHaveMatchCheck and not isMulti and trigger.fetchTooltip and trigger.use_tooltipValue
+  local tooltipValue = canHaveMatchCheck and not isMulti and trigger.fetchTooltip and trigger.use_tooltipValue and tonumber(trigger.tooltipValue)
+  local tooltipIndex = tooltipValue and tonumber(trigger.tooltipValueNumber)
+  local use_tooltipValue = tooltipIndex and tooltipIndex >= 1 and tooltipIndex <= 4 and tooltipIndex % 1 == 0
+    and math.abs(tooltipValue) < math.huge and Private.operator_types[trigger.tooltipValue_operator]
   local use_total = canHaveMatchCheck and not isMulti and trigger.useTotal and trigger.total
   local use_ignore_name = canHaveMatchCheck and not isMulti and trigger.useIgnoreName and trigger.ignoreAuraNames
   local use_ignore_spellId = canHaveMatchCheck and not isMulti and trigger.useIgnoreExactSpellId and trigger.ignoreAuraSpellids
@@ -2505,14 +2488,14 @@ local function createScanFunc(trigger)
     end
   end
 
-  if use_tooltipValue and trigger.tooltipValueNumber and trigger.tooltipValue_operator and trigger.tooltipValue then
-    local property = "tooltip" .. tonumber(trigger.tooltipValueNumber)
+  if use_tooltipValue then
+    local property = "tooltip" .. tooltipIndex
     local ret2 = [=[
       if not matchData.%s or not (matchData.%s %s %s) then
         return false
       end
     ]=]
-    table.insert(ret, ret2:format(property, property, trigger.tooltipValue_operator, trigger.tooltipValue))
+    table.insert(ret, ret2:format(property, property, trigger.tooltipValue_operator, tooltipValue))
   end
 
   if trigger.useNamePattern and trigger.namePattern_operator and trigger.namePattern_name then
@@ -2662,9 +2645,12 @@ function BuffTrigger.Add(data)
       local names
       if trigger.useName and trigger.auranames then
         names = {}
-        for index, spellName in ipairs(trigger.auranames) do
+        for _, spellName in ipairs(trigger.auranames) do
           local spellId = WeakAuras.SafeToNumber(spellName)
-          names[index] = spellId and GetSpellInfo(spellId) or spellName
+          local name = spellId and GetSpellInfo(spellId) or spellName
+          if type(name) == "string" and name ~= "" then
+            tinsert(names, name)
+          end
         end
       end
 
@@ -2737,7 +2723,7 @@ function BuffTrigger.Add(data)
         auraspellids = {}
         for _, spellIdString in ipairs(trigger.auraspellids) do
           if spellIdString ~= "" then
-            local spellId = tonumber(spellIdString)
+            local spellId = WeakAuras.SafeToNumber(spellIdString)
             if spellId then
               tinsert(auraspellids, spellId)
             end
@@ -2786,6 +2772,8 @@ function BuffTrigger.Add(data)
         groupRole = effectiveGroupRole,
         raidRole = effectiveRaidRole,
         specId = effectiveSpecId,
+        arenaSpec = trigger.unit == "arena" and trigger.useArenaSpec
+          and (type(trigger.arena_spec) == "table" and trigger.arena_spec or {}) or nil,
         groupSubType = groupSubType,
         groupCountFunc = groupCountFunc,
         class = effectiveClass,
@@ -2856,11 +2844,11 @@ function BuffTrigger.GetNameAndIconSimple(data, triggernum)
     for index, spellName in ipairs(trigger.auranames) do
       local spellId = WeakAuras.SafeToNumber(spellName)
       if spellId then
-        name, _, icon = GetSpellInfo(spellName)
+        name, _, icon = GetSpellInfo(spellId)
         if name and icon then
           return name, icon
         end
-      elseif not tonumber(spellName) then
+      elseif type(spellName) == "string" and not tonumber(spellName) then
         name, _, icon = GetSpellInfo(spellName)
         if (name and icon) then
           return name, icon
@@ -2871,9 +2859,9 @@ function BuffTrigger.GetNameAndIconSimple(data, triggernum)
 
   if trigger.useExactSpellId and trigger.auraspellids then
     for index, spellIdString in ipairs(trigger.auraspellids) do
-      local spellId = spellIdString ~= "" and tonumber(spellIdString)
+      local spellId = WeakAuras.SafeToNumber(spellIdString)
       if spellId then
-        name, _, icon = GetSpellInfo(spellIdString)
+        name, _, icon = GetSpellInfo(spellId)
         if name and icon then
           return name, icon
         end
@@ -3680,7 +3668,11 @@ local function HandleCombatLogRemove(scanFuncsName, scanFuncsSpellId, sourceGUID
   end
 end
 
-local function CombatLog(_, event, sourceGUID, sourceName, _, destGUID, destName, _, spellId, spellName, _, auraType, amount)
+local function CombatLog(_, event, _, sourceGUID, sourceName, _, _, destGUID, destName, _, _, spellId, spellName, _, auraType, amount)
+  if not destGUID or not spellId or not spellName then
+    return
+  end
+  sourceGUID = sourceGUID or ""
   if event == "SPELL_AURA_APPLIED" or event == "SPELL_AURA_REFRESH" or event == "SPELL_AURA_APPLIED_DOSE" or event == "SPELL_AURA_REMOVED_DOSE" then
     if auraType == "BUFF" then
       HandleCombatLog(scanFuncNameMulti["HELPFUL"], scanFuncSpellIdMulti["HELPFUL"], "HELPFUL", event, sourceGUID, sourceName, destGUID, destName, spellId, spellName, amount)
@@ -3749,10 +3741,8 @@ function BuffTrigger.InitMultiAura()
     multiAuraFrame:RegisterEvent("UNIT_AURA")
     multiAuraFrame:RegisterEvent("PLAYER_TARGET_CHANGED")
 	  multiAuraFrame:RegisterEvent("PLAYER_FOCUS_CHANGED")
-    if WeakAuras.IsAwesomeEnabled() then
-      multiAuraFrame:RegisterEvent("NAME_PLATE_UNIT_ADDED")
-      multiAuraFrame:RegisterEvent("NAME_PLATE_UNIT_REMOVED")
-    end
+    multiAuraFrame:RegisterEvent("NAME_PLATE_UNIT_ADDED")
+    multiAuraFrame:RegisterEvent("NAME_PLATE_UNIT_REMOVED")
     multiAuraFrame:RegisterEvent("PLAYER_LEAVING_WORLD")
     multiAuraFrame:SetScript("OnEvent", BuffTrigger.HandleMultiEvent)
     multiAuraFrame:Hide()
@@ -3873,7 +3863,7 @@ function BuffTrigger.GetTriggerDescription(data, triggernum, namestable)
         end
       end
 
-      local icon = select(3, GetSpellInfo(spellId or 0)) or "Interface\\Icons\\INV_Misc_QuestionMark"
+      local icon = select(3, GetSpellInfo(WeakAuras.SafeToNumber(spellId) or 0)) or "Interface\\Icons\\INV_Misc_QuestionMark"
       tinsert(namestable, {left, spellId, icon})
     end
   end

@@ -5,9 +5,33 @@ local AddonName = ...
 local Private = select(2, ...)
 
 local L = WeakAuras.L
-local MSQ = LibStub("Masque", true);
-if MSQ then
+local MSQ, masqueAPI = LibStub("Masque", true)
+if MSQ and type(MSQ.Group) ~= "function" then MSQ = nil end
+local supportsAuraType = MSQ and type(MSQ.AddType) == "function"
+local supportsButtonReSkin = (tonumber(masqueAPI) or 0) >= 90002
+if supportsAuraType then
   MSQ:AddType("WA_Aura", {"Icon", "Cooldown"})
+end
+
+local function AddMasqueButton(region)
+  local group = region.MSQGroup
+  local layers = {Icon = region.icon, Cooldown = region.cooldown}
+  if supportsAuraType then
+    group:AddButton(region.button, layers, "WA_Aura", true)
+  else
+    group:AddButton(region.button, layers)
+  end
+end
+
+local function RemoveMasqueButton(region)
+  local group = region.MSQGroup
+  if group and type(group.RemoveButton) == "function" then
+    if supportsAuraType then
+      group:RemoveButton(region.button)
+    else
+      group:RemoveButton(region.button, true)
+    end
+  end
 end
 
 -- WoW API
@@ -191,52 +215,6 @@ local function AnchorSubRegion(self, subRegion, anchorType, anchorPoint, selfPoi
   end
 end
 
-local function cooldown_onUpdate(self)
-  if self._duration == nil then
-    return
-  end
-
-  local now = GetTime()
-  local start = self._paused and now - self._paused or self._start
-  self:_SetCooldown(math.min(now, start), self._duration)
-  if not self._paused and start <= now then
-    self:SetScript("OnUpdate", nil)
-  end
-end
-
-local function cooldown_pause(self)
-  if not self._paused then
-    self._paused = GetTime() - (self._start or 0)
-    self:SetScript("OnUpdate", cooldown_onUpdate)
-  end
-end
-
-local function cooldown_resume(self)
-  if self._paused then
-    self._start = GetTime() - self._paused
-    self._paused = nil
-    cooldown_onUpdate(self)
-  end
-end
-
-local function cooldown_setCooldown(self, start, duration)
-  if self._start == start and self._duration == duration then
-    return
-  end
-  self._start = start
-  self._duration = duration
-  local now = GetTime()
-  if self._paused then
-    self._paused = now - start
-  end
-  if self._paused or start > now then
-    self:SetScript("OnUpdate", cooldown_onUpdate)
-  else
-    self:SetScript("OnUpdate", nil)
-  end
-  return self:_SetCooldown(math.min(now, start), duration)
-end
-
 local function create(parent, data)
   local font = "GameFontHighlight";
 
@@ -314,11 +292,6 @@ local function create(parent, data)
   region.cooldown = cooldown;
   cooldown:SetAllPoints(icon);
 
-  cooldown._SetCooldown = cooldown.SetCooldown;
-  cooldown.SetCooldown = cooldown_setCooldown;
-  cooldown.Pause = cooldown_pause;
-  cooldown.Resume = cooldown_resume;
-
   local SetFrameLevel = region.SetFrameLevel;
 
   function region.SetFrameLevel(self, level)
@@ -350,12 +323,21 @@ local function modify(parent, region, data)
 
   if MSQ then
     local masqueId = data.id:lower():gsub(" ", "_");
-    if region.masqueId ~= masqueId then
-      region.masqueId = masqueId
-      region.MSQGroup = MSQ:Group("WeakAuras", region.masqueId, data.uid);
-      region.MSQGroup:SetName(data.id)
-      region.MSQGroup:AddButton(button, {Icon = icon, Cooldown = cooldown}, "WA_Aura", true);
-      button.data = data
+    button.data = data
+    if region.masqueId ~= masqueId or region.masqueUid ~= data.uid then
+      RemoveMasqueButton(region)
+      region.masqueId, region.masqueUid = masqueId, data.uid
+      local group
+      if supportsAuraType then
+        group = MSQ:Group("WeakAuras", masqueId, data.uid)
+      else
+        group = MSQ:Group("WeakAuras", masqueId)
+      end
+      region.MSQGroup = group and type(group.AddButton) == "function" and group or nil
+      if region.MSQGroup then
+        if type(group.SetName) == "function" then group:SetName(data.id) end
+        AddMasqueButton(region)
+      end
     end
   end
 
@@ -391,8 +373,15 @@ local function modify(parent, region, data)
       end
     end
 
-    if region.MSQGroup then
-        region.MSQGroup:ReSkin(button)
+    local group = region.MSQGroup
+    if group and not (group.db and group.db.Disabled) then
+      if supportsButtonReSkin and type(group.ReSkin) == "function" then
+        group:ReSkin(button)
+      elseif type(group.RemoveButton) == "function" then
+        -- Older releases can only re-skin a whole group. Refresh this button alone.
+        RemoveMasqueButton(region)
+        AddMasqueButton(region)
+      end
     end
 
     local ulx, uly, llx, lly, urx, ury, lrx, lry
@@ -569,6 +558,8 @@ local function modify(parent, region, data)
   end
 
   region:SetCooldownEdge(data.cooldownEdge)
+  cooldown:SetDrawSwipe(data.cooldownSwipe)
+  cooldown.noCooldownCount = data.cooldownTextDisabled
 
   function region:SetZoom(zoom)
     region.zoom = zoom;
@@ -586,8 +577,8 @@ local function modify(parent, region, data)
       cooldown.total = self.total
       if (self.value >= 0 and self.value <= self.total) then
         cooldown:Show()
-        cooldown:SetCooldown(GetTime() - (self.total - self.value), self.total)
         cooldown:Pause()
+        cooldown:SetCooldown(GetTime() - (self.total - self.value), self.total)
       else
         cooldown:Hide();
       end
@@ -618,7 +609,11 @@ local function modify(parent, region, data)
     function region:PreShow()
       if (cooldown.duration and cooldown.duration > 0.01 and cooldown.duration ~= math.huge and cooldown.expirationTime and cooldown.expirationTime ~= math.huge) then
         cooldown:Show();
-        cooldown:Resume()
+        if self.paused then
+          cooldown:Pause()
+        else
+          cooldown:Resume()
+        end
         cooldown:SetCooldown(cooldown.expirationTime - cooldown.duration, cooldown.duration);
       end
     end

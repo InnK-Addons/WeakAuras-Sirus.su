@@ -102,6 +102,39 @@ local function GetParentName(frame)
 end
 
 WeakAuras.XMLTemplates = {
+  -- OptionsListButton_OnLoad reads a global font string for every named button.
+  -- Keep the button and all its children local to our widget pool instead.
+  ["OptionsListButtonTemplate"] = function(button, withToggle)
+    button:SetSize(175, 18)
+    button:RegisterForClicks("LeftButtonUp", "RightButtonUp")
+    local highlight = button:CreateTexture(nil, "HIGHLIGHT")
+    highlight:SetTexture("Interface\\QuestFrame\\UI-QuestLogTitleHighlight")
+    highlight:SetPoint("TOPLEFT", 0, 1)
+    highlight:SetPoint("BOTTOMRIGHT", 0, 1)
+    highlight:SetVertexColor(.196, .388, .8)
+    button:SetHighlightTexture(highlight, "ADD")
+    button.highlight = highlight
+    if withToggle then
+      local toggle = CreateFrame("Button", nil, button)
+      toggle:SetSize(14, 14)
+      toggle:SetPoint("TOPRIGHT", -6, -1)
+      toggle:RegisterForClicks("LeftButtonUp", "RightButtonUp")
+      toggle:SetHighlightTexture("Interface\\Buttons\\UI-PlusButton-Hilight", "ADD")
+      toggle:Hide()
+      button.toggle = toggle
+    end
+    local text = button:CreateFontString(nil, "OVERLAY", "GameFontNormal")
+    button:SetFontString(text)
+    button:SetNormalFontObject(GameFontNormal)
+    button:SetHighlightFontObject(GameFontHighlight)
+    text:ClearAllPoints()
+    text:SetJustifyH("LEFT")
+    text:SetWordWrap(false)
+    text:SetPoint("LEFT", 0, 0)
+    text:SetPoint("RIGHT", button.toggle or button, button.toggle and "LEFT" or "RIGHT", -2, 0)
+    button.text = text
+  end,
+
   -- InputBoxTemplate (Retail 11.1.7 (61967))
   ["InputBoxTemplate"] = function(frame)
     frame:EnableMouse(true)

@@ -265,7 +265,7 @@ local anchorAlignment = {
 }
 
 local extraTextureWrapMode = "REPEAT";
-local Lerp = Private.Lerp
+local Lerp = Lerp
 
 -- Emulate blizzard statusbar with advanced features (more grow directions)
 local barPrototype = {
@@ -1176,7 +1176,7 @@ local function create(parent)
   -- Create statusbar (inherit prototype)
   local bar = CreateFrame("Frame", nil, region);
   --- @cast bar table|Frame
-  Private.Mixin(bar, Private.SmoothStatusBarMixin);
+  Mixin(bar, Private.SmoothStatusBarMixin);
   fgMask:SetAllPoints(bar);
 
   -- Now create a bunch of textures

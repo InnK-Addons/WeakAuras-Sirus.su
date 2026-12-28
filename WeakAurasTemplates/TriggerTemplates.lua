@@ -1313,7 +1313,51 @@ function WeakAuras.CreateTemplateView(Private, frame)
     end
   end
 
+  local function conflictsWithClass(load, class)
+    if load.class and load.use_class ~= nil then
+      if load.use_class and load.class.single and load.class.single ~= class then
+        return true
+      elseif not load.use_class and load.class.multi and load.class.multi[class] == nil then
+        return true
+      end
+    end
+
+    local specs = load.class_and_spec
+    if not specs or load.use_class_and_spec == nil then return false end
+    if load.use_class_and_spec then
+      local info = Private.specInfoByID[tonumber(specs.single)]
+      return info and info.class ~= class
+    end
+    for id in pairs(specs.multi or {}) do
+      local info = Private.specInfoByID[tonumber(id)]
+      if info and info.class == class then return false end
+    end
+    return true
+  end
+
   local function replaceTrigger(data, item, subType)
+    local class = item.load and item.load.class and item.load.class.single
+    if not newView.existingAura then
+      data.load = {}
+    elseif class and conflictsWithClass(data.load, class) then
+      -- Talent indexes belong to a class. A different class cannot reuse them.
+      for _, key in ipairs({"spec", "class_and_spec", "talent", "talent2", "talent3", "pvptalent"}) do
+        data.load[key] = nil
+        data.load["use_" .. key] = nil
+      end
+    end
+    if item.load then
+      -- Replace each supplied filter as a whole, including its multi selection.
+      Mixin(data.load, CopyTable(item.load))
+    end
+    if item.specIndex then
+      local specID = Private.specIDByClassAndTree[class][item.specIndex]
+      data.load.use_spec = nil
+      data.load.spec = nil
+      data.load.use_class_and_spec = true
+      data.load.class_and_spec = { single = specID, multi = {} }
+    end
+
     local triggers;
     if (item.triggers) then
       triggers = item.triggers;
@@ -1478,10 +1522,6 @@ function WeakAuras.CreateTemplateView(Private, frame)
                 replaceTrigger(newView.data, item, subType);
                 replaceCondition(newView.data, item, subType);
                 newView.data.id = TemplatePrivate.Private.FindUnusedId(item.title);
-                newView.data.load = {};
-                if (item.load) then
-                  newView.data.load = CopyTable(item.load);
-                end
                 if (subType.data) then
                   WeakAuras.DeepMixin(newView.data, subType.data)
                 end
@@ -1539,10 +1579,6 @@ function WeakAuras.CreateTemplateView(Private, frame)
           replaceTrigger(newView.data, item, subType);
           replaceCondition(newView.data, item, subType);
           newView.data.id = TemplatePrivate.Private.FindUnusedId(item.title);
-          newView.data.load = {};
-          if (item.load) then
-            newView.data.load = CopyTable(item.load);
-          end
           if (subType.data) then
             WeakAuras.DeepMixin(newView.data, subType.data)
           end
@@ -1633,15 +1669,6 @@ function WeakAuras.CreateTemplateView(Private, frame)
     replaceButton:SetFullWidth(true);
     replaceButton:SetClick(function()
       replaceTriggers(newView.data, newView.chosenItem, newView.chosenSubType);
-      for _,v in pairs({"class", "spec", "talent", "pvptalent", "race", "covenant"}) do
-        newView.data.load[v] = nil;
-        newView.data.load["use_"..v] = nil;
-      end
-      newView.data.load.class = CopyTable(TemplatePrivate.Private.data_stub.load.class);
-      newView.data.load.spec = CopyTable(TemplatePrivate.Private.data_stub.load.spec);
-      if (newView.chosenItem.load) then
-        WeakAuras.DeepMixin(newView.data.load, newView.chosenItem.load)
-      end
     end);
     newViewScroll:AddChild(replaceButton);
 
@@ -1708,10 +1735,16 @@ function WeakAuras.CreateTemplateView(Private, frame)
       local classSelector = createDropdown("class", WeakAuras.class_types);
       newViewScroll:AddChild(classSelector);
 
-      if TemplatePrivate.triggerTemplates.class[newView.class]
-         and TemplatePrivate.triggerTemplates.class[newView.class][newView.spec]
-      then
-        createTriggerButtons(TemplatePrivate.triggerTemplates.class[newView.class][newView.spec], selectedItem);
+      local classTemplates = TemplatePrivate.triggerTemplates.class[newView.class]
+      if classTemplates then
+        if #classTemplates > 1 then
+          local specs = {}
+          for index, specID in ipairs(Private.specIDByClassAndTree[newView.class]) do
+            specs[index] = Private.specInfoByID[specID].name
+          end
+          newViewScroll:AddChild(createDropdown("spec", specs))
+        end
+        createTriggerButtons(classTemplates[newView.spec] or classTemplates[1], selectedItem)
       end
       local classHeader = AceGUI:Create("Heading");
       classHeader:SetFullWidth(true);
@@ -1719,15 +1752,15 @@ function WeakAuras.CreateTemplateView(Private, frame)
 
       createTriggerButton(TemplatePrivate.triggerTemplates.general, selectedItem);
 
-      -- Race
+      -- Constellation
       local raceHeader = AceGUI:Create("Heading");
       raceHeader:SetFullWidth(true);
       newViewScroll:AddChild(raceHeader);
-      local raceSelector = createDropdown("race", TemplatePrivate.zodiacSigns or WeakAuras.race_types);
-      newViewScroll:AddChild(raceSelector);
+      newViewScroll:AddChild(createDropdown("constellation", Private.constellation_type))
       newViewScroll:AddChild(createSpacer());
-      if (TemplatePrivate.triggerTemplates.race[newView.race]) then
-        local group = createTriggerFlyout(TemplatePrivate.triggerTemplates.race[newView.race], true)
+      local abilities = TemplatePrivate.triggerTemplates.constellation[newView.constellation]
+      if abilities then
+        local group = createTriggerFlyout(abilities, true)
         newViewScroll:AddChild(group);
       end
 
@@ -1780,10 +1813,6 @@ function WeakAuras.CreateTemplateView(Private, frame)
       replaceTrigger(newView.data, item, subType);
       replaceCondition(newView.data, item, subType);
       newView.data.id = TemplatePrivate.Private.FindUnusedId(item.title);
-      newView.data.load = {};
-      if (item.load) then
-        newView.data.load = CopyTable(item.load);
-      end
       if (subType.data) then
         WeakAuras.DeepMixin(newView.data, subType.data)
       end
@@ -1876,8 +1905,7 @@ function WeakAuras.CreateTemplateView(Private, frame)
     end
     newView.class = select(2, UnitClass("player"));
     newView.spec = math.max(C_Talent.GetCurrentSpecTabIndex(), 1)
-    local sign = WeakAuras.GetCurrentConstellation()
-    newView.race = sign and select(2, C_CreatureInfo.GetRaceInfoEx(ZODIAC_DEBUFFS[sign])) or select(2, UnitRace('player'));
+    newView.constellation = WeakAuras.GetCurrentConstellation() or TemplatePrivate.signByRace[select(2, UnitRace("player"))]
 
     createButtons();
   end

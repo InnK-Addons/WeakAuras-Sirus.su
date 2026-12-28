@@ -9,6 +9,37 @@ WeakAuras = {}
 WeakAuras.L = {}
 Private.frames = {}
 
+function Private.RegisterEventOrCustom(frame, event)
+  pcall(frame.RegisterEvent, frame, event)
+  if not frame:IsEventRegistered(event) then
+    frame:RegisterCustomEvent(event)
+  end
+end
+
+function Private.RegisterUnitEventOrCustom(frame, event, unit)
+  pcall(frame.RegisterUnitEvent, frame, event, unit)
+  if not frame:IsEventRegistered(event) then
+    Private.RegisterEventOrCustom(frame, event)
+  end
+end
+
+---@private
+function Private.SetOptionTextDisabled(text, check)
+  if not check then
+    return "|cff808080" .. text .. "|r"
+  end
+  return text
+end
+
+---@private
+function Private.AddCompatibilityNote(desc, check, note)
+  if check then
+    return desc
+  end
+  desc = desc or ""
+  return desc .. (desc ~= "" and "\n\n" or "") .. note
+end
+
 --- @alias uid string
 --- @alias auraId string
 
@@ -384,22 +415,16 @@ WeakAuras.normalWidth = 1.3
 WeakAuras.halfWidth = WeakAuras.normalWidth / 2
 WeakAuras.doubleWidth = WeakAuras.normalWidth * 2
 
-local versionStringFromToc = GetAddOnMetadata("WeakAuras", "Version")
-local versionString = versionStringFromToc
-local buildTime = "@build-time@"
-buildTime = buildTime ~= ("@" .. "build-time" .. "@") and buildTime or "2026" .. "05" .. "31" .. "17" .. "12" .. "00"
-local isAwesomeEnabled = C_VoiceChat and C_VoiceChat.SpeakText and 2 -- TTS available
-                        or C_NamePlate and C_NamePlate.GetNamePlateForUnit and 1 -- Nameplates available
-                        or false
+local versionString = GetAddOnMetadata("WeakAuras", "Version")
 local isDBMRegistered = (DBM and type(DBM.Revision) == "number" and DBM.Revision >= 20250929200404) and true or false
 
 WeakAuras.versionString = versionString
-WeakAuras.buildTime = buildTime
+WeakAuras.buildTime = "20261228000000"
 WeakAuras.newFeatureString = "|TInterface\\OptionsFrame\\UI-OptionsFrame-NewFeatureIcon:0|t"
 WeakAuras.BuildInfo = select(4, GetBuildInfo())
 
 function WeakAuras.IsAwesomeEnabled()
-  return isAwesomeEnabled
+  return C_VoiceChat and C_VoiceChat.SpeakText and 2 or 1
 end
 
 function WeakAuras.IsDBMRegistered()
@@ -407,14 +432,14 @@ function WeakAuras.IsDBMRegistered()
 end
 
 function WeakAuras.IsCorrectVersion()
-  return true
+  return WeakAuras.BuildInfo == 50400
 end
 function WeakAuras.IsSirusVersion()
-	return true
+  return WeakAuras.IsCorrectVersion()
 end
 
 function WeakAuras.IsWrath()
-  return true
+  return false
 end
 
 ---@param ... string
@@ -440,6 +465,7 @@ do
     "LibSharedMedia-3.0",
     "LibDataBroker-1.1",
     "LibCompress",
+    "LibDeflate",
     "SpellRange-1.0",
     "LibCustomGlow-1.0",
     "LibDBIcon-1.0",
@@ -448,9 +474,9 @@ do
     "LibGroupTalents-1.0",
   }
   for _, lib in ipairs(StandAloneLibs) do
-    if not lib then
-        libsAreOk = false
-        WeakAuras.prettyPrint("Missing library:", lib)
+    if not (Private[lib] or _G[lib]) then
+      libsAreOk = false
+      WeakAuras.prettyPrint("Missing library:", lib)
     end
   end
   if LibStub then

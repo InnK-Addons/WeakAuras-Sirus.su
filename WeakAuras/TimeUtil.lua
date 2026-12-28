@@ -20,7 +20,7 @@ local tostring = tostring
 local pairs = pairs
 local ipairs = ipairs
 local strsub = string.sub
-local ipairs_reverse = Private.ipairs_reverse
+local ipairs_reverse = ipairs_reverse
 
 local locale = GAME_LOCALE or GetLocale()
 local TIME_UTIL_WHITE_SPACE_STRIPPABLE = not (locale == "deDE" or locale == "ruRU")

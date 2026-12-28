@@ -61,7 +61,7 @@ local function UpdateProgressBar(self)
       p = (value - self.min) / (self.max - self.min)
     end
   end
-  p = OptionsPrivate.Clamp(p, 0, 1)
+  p = Clamp(p, 0, 1)
   local w = p * (self.frame:GetWidth() - 45 + progressExtraWidth)
   self.progressBar:SetWidth(max(w, 1))
   self.progressBar:SetTexCoord(0, p , 0, 1)
@@ -168,7 +168,7 @@ local function ProgressBarHandle_OnUpdate(frame, elapsed)
       local step = frame.obj.step
       local v = frame.originalValue + delta
       v = v - v % step
-      v = OptionsPrivate.Clamp(v, frame.obj.min, frame.obj.max)
+      v = Clamp(v, frame.obj.min, frame.obj.max)
       frame.obj:SetValue(v, false)
       frame.timeElapsed = 0
     end

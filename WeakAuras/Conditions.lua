@@ -267,7 +267,7 @@ local function CreateTestForCondition(data, input, allConditionsTemplate, usedSt
     if cType == "timer" then
       progressSource = Private.GetProgressSourceFor(data, trigger, variable)
       pausedProperty = progressSource and progressSource[6]
-      remainingProperty = progressSource[7]
+      remainingProperty = progressSource and progressSource[7]
     end
 
     local stateCheck = "state[" .. trigger .. "] and ";
@@ -349,7 +349,7 @@ local function CreateTestForCondition(data, input, allConditionsTemplate, usedSt
         check = stateCheck .. stateVariableCheck .. "state[" .. trigger .. "]".. string.format("[%q]", variable)
                 .. op .. "'" .. value .. "'";
       end
-    elseif (cType == "range" and value and op and input.type and (input.type ~= "enemies" or WeakAuras.IsAwesomeEnabled()) and input.op_range and input.range) then
+    elseif (cType == "range" and value and op and input.type and input.op_range and input.range) then
       local fn
       if input.type == "group" then
         fn = [[

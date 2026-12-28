@@ -7,12 +7,51 @@ local L = WeakAuras.L
 
 -- Animations
 local animations = {}
+local pendingResets = {}
 local pending_controls = {}
 local anim_function_strings = Private.anim_function_strings;
 
 local function noopErrorHandler() end
 
+local function ResetAnimation(anim, resetPos, resetAlpha, resetScale, resetRotation, resetColor)
+  if(resetPos) then
+    if (anim.region.SetOffsetAnim) then
+      anim.region:SetOffsetAnim(0, 0);
+    else
+      anim.region:ClearAllPoints();
+      anim.region:SetPoint(anim.selfPoint, anim.anchor, anim.anchorPoint, anim.startX, anim.startY);
+    end
+  end
+  if(resetAlpha) then
+    if (anim.region.SetAnimAlpha) then
+      anim.region:SetAnimAlpha(nil);
+    else
+      anim.region:SetAlpha(anim.startAlpha);
+    end
+  end
+  if(resetScale) then
+    if(anim.region.Scale) then
+      anim.region:Scale(1, 1);
+    else
+      anim.region:SetWidth(anim.startWidth);
+      anim.region:SetHeight(anim.startHeight);
+    end
+  end
+  if(resetRotation and anim.region.SetAnimRotation) then
+    anim.region:SetAnimRotation(nil)
+  end
+  if(resetColor and anim.region.ColorAnim) then
+    anim.region:ColorAnim(nil);
+  end
+end
+
 local function RunAnimation(key, anim, elapsed, time)
+  if InCombatLockdown() and anim.region:IsProtected() then return end
+  if anim.pendingReset then
+    anim.pendingReset = nil
+    ResetAnimation(anim, not anim.translateFunc, not anim.alphaFunc, not anim.scaleFunc and anim.region.Scale,
+                   not anim.rotateFunc, not anim.colorFunc)
+  end
   Private.StartProfileUID(anim.auraUID)
   local finished = false
   if(anim.duration_type == "seconds") then
@@ -228,10 +267,17 @@ function Private.Animate(namespace, uid, type, anim, region, inverse, onFinished
     valid = true;
   end
   if(valid) then
+    local locked = InCombatLockdown() and region:IsProtected()
     local progress, duration, selfPoint, anchor, anchorPoint, startX, startY, startAlpha, startWidth, startHeight, easeType, easeStrength;
     local translateFunc, alphaFunc, scaleFunc, rotateFunc, colorFunc, easeFunc;
+    -- A replacement must inherit the original, unanimated position and alpha.
+    local previous = pendingResets[region]
+    if previous then
+      pendingResets[region] = nil
+      animations[key] = previous[1]
+    end
     if(animations[key]) then
-      if(animations[key].type == type and not loop) then
+      if(not previous and animations[key].type == type and not loop) then
         return "no replace";
       end
       anim.x = anim.x or 0;
@@ -272,14 +318,14 @@ function Private.Animate(namespace, uid, type, anim, region, inverse, onFinished
       end
       if (anim.translateFunc) then
         translateFunc = WeakAuras.LoadFunction("return " .. anim.translateFunc, uid);
-      else
+      elseif not locked then
         if (region.SetOffsetAnim) then
           region:SetOffsetAnim(0, 0);
         else
           region:SetPoint(selfPoint, anchor, anchorPoint, startX, startY);
         end
       end
-    else
+    elseif not locked then
       if (region.SetOffsetAnim) then
         region:SetOffsetAnim(0, 0);
       else
@@ -293,14 +339,14 @@ function Private.Animate(namespace, uid, type, anim, region, inverse, onFinished
       end
       if (anim.alphaFunc) then
         alphaFunc = WeakAuras.LoadFunction("return " .. anim.alphaFunc, uid);
-      else
+      elseif not locked then
         if (region.SetAnimAlpha) then
           region:SetAnimAlpha(nil);
         else
           region:SetAlpha(startAlpha);
         end
       end
-    else
+    elseif not locked then
       if (region.SetAnimAlpha) then
         region:SetAnimAlpha(nil);
       else
@@ -314,10 +360,10 @@ function Private.Animate(namespace, uid, type, anim, region, inverse, onFinished
       end
       if (anim.scaleFunc) then
         scaleFunc = WeakAuras.LoadFunction("return " .. anim.scaleFunc, uid);
-      else
+      elseif not locked then
         region:Scale(1, 1);
       end
-    elseif(region.Scale) then
+    elseif not locked and region.Scale then
       region:Scale(1, 1);
     end
     if(anim.use_rotate) then
@@ -327,10 +373,10 @@ function Private.Animate(namespace, uid, type, anim, region, inverse, onFinished
       end
       if (anim.rotateFunc) then
         rotateFunc = WeakAuras.LoadFunction("return " .. anim.rotateFunc, uid);
-      else
+      elseif not locked then
         region:SetAnimRotation(nil)
       end
-    elseif(region.SetAnimRotation) then
+    elseif not locked and region.SetAnimRotation then
       region:SetAnimRotation(nil)
     end
     if(anim.use_color) then
@@ -340,10 +386,10 @@ function Private.Animate(namespace, uid, type, anim, region, inverse, onFinished
       end
       if (anim.colorFunc) then
         colorFunc = WeakAuras.LoadFunction("return " .. anim.colorFunc, uid);
-      else
+      elseif not locked then
         region:ColorAnim(nil);
       end
-    elseif(region.ColorAnim) then
+    elseif not locked and region.ColorAnim then
       region:ColorAnim(nil);
     end
     easeFunc = Private.anim_ease_functions[anim.easeType or "none"]
@@ -371,6 +417,7 @@ function Private.Animate(namespace, uid, type, anim, region, inverse, onFinished
     animations[key] = animation
 
     animation.progress = progress
+    animation.pendingReset = locked
     animation.startX = startX
     animation.startY = startY
     animation.startAlpha = startAlpha
@@ -420,47 +467,25 @@ function Private.Animate(namespace, uid, type, anim, region, inverse, onFinished
   end
 end
 
+local function FinishReset(region)
+  local reset = pendingResets[region]
+  pendingResets[region] = nil
+  if reset then ResetAnimation(unpack(reset, 1, 6)) end
+end
+
 function Private.CancelAnimation(region, resetPos, resetAlpha, resetScale, resetRotation, resetColor, doOnFinished)
   local key = tostring(region);
   local anim = animations[key];
 
-  if(anim) then
-    if(resetPos) then
-      if (anim.region.SetOffsetAnim) then
-        anim.region:SetOffsetAnim(0, 0);
-      else
-        anim.region:ClearAllPoints();
-        anim.region:SetPoint(anim.selfPoint, anim.anchor, anim.anchorPoint, anim.startX, anim.startY);
-      end
-    end
-    if(resetAlpha) then
-      if (anim.region.SetAnimAlpha) then
-        anim.region:SetAnimAlpha(nil);
-      else
-        anim.region:SetAlpha(anim.startAlpha);
-      end
-    end
-    if(resetScale) then
-      if(anim.region.Scale) then
-        anim.region:Scale(1, 1);
-      else
-        anim.region:SetWidth(anim.startWidth);
-        anim.region:SetHeight(anim.startHeight);
-      end
-    end
-    if(resetRotation and anim.region.SetAnimRotation) then
-      anim.region:SetAnimRotation(nil)
-    end
-    if(resetColor and anim.region.ColorAnim) then
-      anim.region:ColorAnim(nil);
-    end
-
-    animations[key] = nil;
-    if(doOnFinished and anim.onFinished) then
-      anim.onFinished();
-    end
-    return true;
+  if not anim then return false end
+  if Private.DeferProtectedFrame(region, FinishReset) then
+    pendingResets[region] = {anim, resetPos, resetAlpha, resetScale, resetRotation, resetColor}
   else
-    return false;
+    ResetAnimation(anim, resetPos, resetAlpha, resetScale, resetRotation, resetColor)
   end
+  animations[key] = nil
+  if doOnFinished and anim.onFinished then
+    anim.onFinished()
+  end
+  return true
 end

@@ -28,7 +28,7 @@ local function GetAll(baseObject, path, property, default)
   local first = true
   for child in OptionsPrivate.Private.TraverseLeafsOrAura(baseObject) do
     local childObject = valueFromPath(child, path)
-    if childObject and childObject[property] then
+    if childObject and childObject[property] ~= nil then
       if first then
         result = childObject[property]
         first = false
@@ -135,18 +135,17 @@ local function ConstructModelPicker(frame)
     modelPickerRotation.frame:SetPoint("bottomright", frame, "bottomleft", 45 + (4 * sliderWidth), 43);
   end);
   group:SetLayout("fill");
-  modelTree:SetTree(WeakAuras.ModelPaths);
-  modelTree:SetCallback("OnGroupSelected", function(self, event, value, fileId)
-    local path = string.gsub(value, "\001", "/");
-    if(string.lower(string.sub(path, -3, -1)) == ".m2") then
-      group:Pick(fileId or path);
+  modelTree:SetTree(WeakAuras.ModelPaths or {})
+  modelTree:SetCallback("OnGroupSelected", function(_, _, value)
+    local path = value:gsub("\001", "/")
+    if path:sub(-3):lower() == ".m2" then
+      group:Pick(path)
     end
-  end);
+  end)
   group:AddChild(modelTree);
 
   local model = CreateFrame("PlayerModel", nil, group.content);
   model:SetFrameLevel(group.content:GetFrameLevel() + 1)
-  -- model.SetTransformFixed = OptionsPrivate.Private.ModelSetTransformFixed
   model:SetAllPoints(modelTree.content);
   model:SetFrameStrata("FULLSCREEN");
   group.model = model;
@@ -200,12 +199,10 @@ local function ConstructModelPicker(frame)
     self.selectedValues.rotation = rotation or self.selectedValues.rotation
 
     if model_fileId then
-      WeakAuras.SetModel(self.model, nil, self.selectedValues.model_fileId)
+      OptionsPrivate.Private.UpdateModel(self.model, self.selectedValues)
+    else
+      OptionsPrivate.Private.PositionModel(self.model, self.selectedValues)
     end
-
-    -- self.model:ClearTransform();
-    self.model:SetPosition(self.selectedValues.model_x, self.selectedValues.model_y, self.selectedValues.model_z);
-    self.model:SetFacing(rad(self.selectedValues.rotation));
 
     for child in OptionsPrivate.Private.TraverseLeafsOrAura(self.baseObject) do
       local object = valueFromPath(child, self.path)
@@ -226,16 +223,16 @@ local function ConstructModelPicker(frame)
 
     self.selectedValues.model_fileId = GetAll(baseObject, path, "model_fileId", "Creature/Arthaslichking/arthaslichking.m2")
 
-    WeakAuras.SetModel(self.model, nil, self.selectedValues.model_fileId)
+    self.selectedValues.portraitZoom = GetAll(baseObject, path, "portraitZoom", false)
+    self.selectedValues.advance = GetAll(baseObject, path, "advance", false)
+    self.selectedValues.sequence = GetAll(baseObject, path, "sequence", 0)
 
     self.selectedValues.model_x = GetAll(baseObject, path, "model_x", 0)
     self.selectedValues.model_y = GetAll(baseObject, path, "model_y", 0)
     self.selectedValues.model_z = GetAll(baseObject, path, "model_z", 0)
     self.selectedValues.rotation = GetAll(baseObject, path, "rotation", 0)
 
-    -- self.model:ClearTransform();
-    self.model:SetPosition(self.selectedValues.model_x, self.selectedValues.model_y, self.selectedValues.model_z);
-    self.model:SetFacing(rad(self.selectedValues.rotation));
+    OptionsPrivate.Private.UpdateModel(self.model, self.selectedValues)
     modelPickerZ:SetValue(self.selectedValues.model_z);
     modelPickerZ.editbox:SetText(("%.2f"):format(self.selectedValues.model_z));
     modelPickerX:SetValue(self.selectedValues.model_x);
@@ -281,6 +278,8 @@ local function ConstructModelPicker(frame)
   end
 
   function group.Close()
+    model:SetScript("OnUpdate", nil)
+    model:ClearModel()
     frame.window = "default"
     frame:UpdateFrameVisible()
     WeakAuras.FillOptions()

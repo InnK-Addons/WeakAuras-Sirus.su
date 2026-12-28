@@ -292,8 +292,7 @@ local function createOptions(parentData, data, index, subIndex)
     rotateText = {
       type = "select",
       width = WeakAuras.normalWidth - indentWidth,
-      name = OptionsPrivate.SetOptionTextDisabled(L["Rotate Text"]),
-      desc = OptionsPrivate.AddCompatibilityNote(nil, nil, L["|cFFff0000Note:|r This option is kept for compatibility with auras from other WoW versions.\nIt has no effect in WotLK 3.3.5a."]),
+      name = L["Rotate Text"],
       values = OptionsPrivate.Private.text_rotate_types,
       order = 50,
       hidden = hiddenFontExtra

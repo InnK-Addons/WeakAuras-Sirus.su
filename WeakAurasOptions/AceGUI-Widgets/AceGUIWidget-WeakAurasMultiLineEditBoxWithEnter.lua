@@ -4,7 +4,7 @@ if not WeakAuras.IsLibsOK() then return end
 local OptionsPrivate = select(2, ...)
 
 -- based on the AceGUI widget, overwrites the enter handling
-local Type, Version = "WeakAuras-MultiLineEditBoxWithEnter", 3
+local Type, Version = "WeakAuras-MultiLineEditBoxWithEnter", 4
 local AceGUI = LibStub and LibStub("AceGUI-3.0", true)
 if not AceGUI or (AceGUI:GetWidgetVersion(Type) or 0) >= Version then return end
 local LAAC = LibStub("LibAPIAutoComplete-1.0")
@@ -298,7 +298,7 @@ local backdrop = {
 
 local function Constructor()
   local widgetNum = AceGUI:GetNextWidgetNum(Type)
-  local frame = CreateFrame("Frame", ("%s%Frame"):format(Type, widgetNum), UIParent)
+  local frame = CreateFrame("Frame", ("%s%dFrame"):format(Type, widgetNum), UIParent)
   frame:Hide()
 
   local label = frame:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall")

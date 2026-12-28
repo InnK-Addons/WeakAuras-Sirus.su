@@ -9,7 +9,7 @@ end
 
 local keepOpenForReload = {}
 
-local widgetType, widgetVersion = "WeakAurasMiniTalent", 6
+local widgetType, widgetVersion = "WeakAurasMiniTalent", 7
 local AceGUI = LibStub and LibStub("AceGUI-3.0", true)
 if not AceGUI or (AceGUI:GetWidgetVersion(widgetType) or 0) >= widgetVersion then
   return
@@ -94,20 +94,19 @@ local function CreateTalentButton(parent)
   end)
   button:SetScript("OnEnter", function(self)
     GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
-    GameTooltip:SetTalent(self.tab, self.index - (self.tab - 1) * MAX_NUM_TALENTS)
+    if self.spellId then
+      GameTooltip:SetHyperlink("spell:" .. self.spellId)
+    elseif self.talentName then
+      GameTooltip:SetText(self.talentName)
+    else
+      GameTooltip:SetTalent(self.tab, self.index - (self.tab - 1) * MAX_NUM_TALENTS)
+    end
+  end)
+  button:SetScript("OnLeave", function()
+    GameTooltip:Hide()
   end)
   button:Clear()
   return button
-end
-
-local function Button_ShowToolTip(self)
-  if self.spellId then
-    GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
-    GameTooltip:SetHyperlink("spell:"..(self.spellId or 0))
-  end
-end
-local function Button_HideToolTip(self)
-  GameTooltip:Hide()
 end
 
 local function TalentFrame_Update(self)
@@ -119,19 +118,13 @@ local function TalentFrame_Update(self)
         button:Hide()
       else
         local icon, tier, column, spellId = unpack(data)
-        if spellId == nil then
-          local talentId = button.index - (button.tab - 1) * MAX_NUM_TALENTS
-          local name = GetTalentInfo(button.tab, talentId)
-          WeakAuras.prettyPrint("Please report on WeakAuras Discord:\nspell missing", button.tab, tier, column, name)
-        end
         button.tier = tier
         button.column = column
         button:SetNormalTexture(icon)
         button.spellId = spellId
+        button.talentName = data.name
         button:UpdateTexture()
         button:ClearAllPoints()
-        button:SetScript("OnEnter", Button_ShowToolTip)
-        button:SetScript("OnLeave", Button_HideToolTip)
         -- button:SetMotionScriptsWhileDisabled(true)
         if self.open then
           button:SetPoint("TOPLEFT", button.obj, "TOPLEFT", buttonSizePadded * (column - 1) + (button.tab - 1) * buttonSizePadded * 4 + 5, -buttonSizePadded * (tier - 1) - 5)
@@ -167,8 +160,8 @@ local function TalentFrame_Update(self)
     end
   end
   if self.list then
-    local backgroundIndex = MAX_NUM_TALENTS * GetNumTalentTabs() + 1
-    for tab = 1, GetNumTalentTabs() do
+    local backgroundIndex = MAX_NUM_TALENTS * MAX_TALENT_TABS + 1
+    for tab = 1, MAX_TALENT_TABS do
       local background = self.backgrounds[tab]
       local texture = self.list[backgroundIndex] and self.list[backgroundIndex][tab]
       if texture then
@@ -253,14 +246,14 @@ local function Constructor()
   talentFrame:SetFrameStrata("FULLSCREEN_DIALOG")
 
   local buttons = {}
-  for i = 1, MAX_NUM_TALENTS * GetNumTalentTabs() do
+  for i = 1, MAX_NUM_TALENTS * MAX_TALENT_TABS do
     local button = CreateTalentButton(talentFrame)
     button.index = i
     button.tab = ceil(i / MAX_NUM_TALENTS)
     table.insert(buttons, button)
   end
   local backgrounds = {}
-  for tab = 1, GetNumTalentTabs() do
+  for tab = 1, MAX_TALENT_TABS do
     local background = talentFrame:CreateTexture(nil, "BACKGROUND")
     background:SetPoint("TOPLEFT", talentFrame, "TOPLEFT", (tab - 1) * buttonSizePadded * 3.17, 0)
     background:SetPoint("BOTTOMRIGHT", talentFrame, "BOTTOMLEFT", tab * buttonSizePadded * 3.17, 0)

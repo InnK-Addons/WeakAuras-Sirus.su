@@ -9,7 +9,7 @@ local WeakAuras = WeakAuras
 local L = WeakAuras.L
 
 -- WoW APIs
-local TableHasAnyEntries = Private.TableHasAnyEntries
+local TableHasAnyEntries = TableHasAnyEntries
 
 --- @class SubscribableObject
 --- @field events table<string, frame[]> Subscribers ordered by "priority"
@@ -73,7 +73,7 @@ local SubscribableObject =
       end
 
       self.subscribers[event][subscriber] = nil
-      local index = Private.tIndexOf(self.events[event], subscriber)
+      local index = tIndexOf(self.events[event], subscriber)
       if index then
         tremove(self.events[event], index)
         if not TableHasAnyEntries(self.events[event]) then
