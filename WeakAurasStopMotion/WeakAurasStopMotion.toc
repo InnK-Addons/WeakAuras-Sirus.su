@@ -1,4 +1,5 @@
-## Interface: 30300
+## Interface: 50400
+## Version: 5.23.0
 ## Title: WeakAuras Stop Motion Textures
 ## Author: Infus
 ## Notes: Textures for Stop Motion

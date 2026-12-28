@@ -1,74 +1,60 @@
-<div align="center">
+<p align="center">
+  <img src="https://raw.githubusercontent.com/InnK-Addons/.github/main/banners/WeakAuras-Sirus.su.webp" alt="WeakAuras" width="100%">
+</p>
 
-# WeakAuras WotLK (3.3.5a)
+<p align="center">
+  <a href="https://github.com/InnK-Addons/WeakAuras-Sirus.su/releases"><img src="https://img.shields.io/badge/Reborn-ZIP-ffb31a?style=for-the-badge&labelColor=0a0d1c" alt="Выпуски для Reborn"></a>
+  <a href="https://discord.gg/innk"><img src="https://img.shields.io/badge/Discord-InnK_Addons-b46bff?style=for-the-badge&logo=discord&logoColor=white&labelColor=0a0d1c" alt="Discord"></a>
+</p>
 
-[![Discord](https://img.shields.io/badge/Discord-InnK_Addons-b46bff?style=flat&logo=discord&logoColor=white)](https://discord.gg/innk) [![Wiki](https://img.shields.io/badge/wiki-grey?style=flat&logo=github)](https://github.com/NoM0Re/WeakAuras-WotLK/wiki) [![GitHub Issues](https://img.shields.io/github/issues/NoM0Re/WeakAuras-WotLK)](https://github.com/NoM0Re/WeakAuras-WotLK/issues) [![PayPal](https://img.shields.io/badge/Buy_me_a_coffee-100000?style=flat&logo=PayPal&logoColor=white&labelColor=3b7bbf&color=grey)](https://streamelements.com/nom0ree/tip)
+# WeakAuras для Sirus Reborn
 
-![Logo](https://i.imgur.com/wwbxeCG.jpeg)
-</div>
+Настройте иконки, полосы и подсказки для эффектов, перезарядок и ресурсов персонажа. Откройте редактор командой `/wa` или `/weakauras`.
 
-> [!IMPORTANT]
-> **С версии 5.22.7 для WeakAuras и окна настроек обязателен [!InnK-Libs](https://github.com/InnK-Addons/InnK-Libs/releases/latest) версии 1.3.0 или новее.** Установите пакет вместе с аддоном и полностью перезапустите игру.
+Эта версия рассчитана только на **Sirus Reborn 5.4.8 x64**. Для Sirus 3.3.5a используйте [ветку master](https://github.com/InnK-Addons/WeakAuras-Sirus.su/tree/master).
 
-WeakAuras is a powerful and flexible framework that allows the display of highly customizable graphics on World of Warcraft's user interface to indicate buffs, debuffs, and other relevant information. This addon was created to be a lightweight replacement for Power Auras but has since introduced more functionalities while remaining efficient and easy to use.
+## Установка
 
-## Features
+На страницах выпусков обоих проектов выберите сборку с тегом `reborn-v…`. Предварительные версии помечены **Pre-release**.
 
-* An intuitive and powerful configuration interface
-* Custom textures including all textures from Power Auras and Blizzard's spell alerts
-* Progress bars and textures that show the exact duration of auras
-* Displays based on auras, health, power (mana, rage, soul shards, holy power, etc.), cooldowns, combat events, runes, totems, items, and many other triggers
-* Preset and user-defined animations
-* Custom side-effects such as chat announcements or sounds
-* Grouping, which allows multiple displays to be positioned and configured at the same time
-* CPU optimizations such as conditional loading/unloading of displays, modularity, and prevention of full aura scanning
-* Powerful customization options, such as animation paths, on-show/on-hide code, and custom triggers, for Lua-savvy users
+| Что скачать | Архив в разделе Assets |
+| --- | --- |
+| [WeakAuras](https://github.com/InnK-Addons/WeakAuras-Sirus.su/releases) | `WeakAuras-reborn-latest.zip` |
+| [Обязательные библиотеки !InnK-Libs](https://github.com/InnK-Addons/InnK-Libs/releases) | `InnK-Libs-reborn-latest.zip` |
 
-## Quick Start
+1. Закройте игру и распакуйте оба архива в `Interface\AddOns` клиента Reborn.
+2. Убедитесь, что папки `!InnK-Libs`, `WeakAuras`, `WeakAurasOptions` и остальные модули лежат прямо в `AddOns`. Сохраните восклицательный знак в имени библиотеки.
+3. Запустите игру, включите библиотеки и модули WeakAuras в списке модификаций. Войдите в мир и введите `/wa`.
 
-To open the options window, type `/wa` or `/weakauras` into your chat and hit enter or use the minimap icon.
+## Возможности
 
-## Install on Sirus
+- Отслеживайте усиления, ослабления, здоровье, ресурсы, применение заклинаний и время до повторного использования способностей.
+- Создавайте ауры из шаблонов. Для монаха можно выбрать специализацию и настроить индикаторы Ци, энергии, пошатывания хмелевара и маны ткача туманов.
+- В фильтре зон укажите номер зоны или ID подземелья с префиксом i. Например, `i777, -123` включает подземелье 777 и исключает зону 123.
+- Копируйте отдельные триггеры, условия, подэлементы и настройки между аурами.
+- Объединяйте индикаторы в группы, выбирайте анимацию, звук и условия показа по классу, специализации и созвездию.
+- Импортируйте и экспортируйте ауры. При переносе из 3.3.5a проверьте заклинания, таланты и пользовательский Lua-код в редакторе.
 
-Starting with 5.22.7, WeakAuras and its options window require [!InnK-Libs](https://github.com/InnK-Addons/InnK-Libs/releases/latest) 1.3.0 or later.
+## Ошибки и предложения
 
-1. Download the latest [WeakAuras for Sirus](https://github.com/InnK-Addons/WeakAuras-Sirus.su/releases/latest) and `!InnK-Libs` releases.
-2. Extract both archives to `Interface\AddOns`. The `!InnK-Libs`, `WeakAuras` and `WeakAurasOptions` folders must sit side by side. Keep the leading `!`.
-3. Restart the game and enable `!InnK-Libs` and WeakAuras in the AddOns list.
+Если включён Bugsworth, введите `/bugs` или нажмите правой кнопкой на значок ошибки в редакторе WeakAuras. В журнале откроется поиск по названию ауры за текущую сессию.
 
-## Client Extensions
+Напишите в [Discord InnK Addons](https://discord.gg/innk). Укажите версию WeakAuras, класс и специализацию персонажа, шаги для повторения и текст ошибки. Если проблема возникает с конкретной аурой, приложите её экспорт.
 
-* [Large Address Aware](https://github.com/NoM0Re/WeakAuras-WotLK/wiki/Large-Address-Aware): Enables the WoW client to use up to 4GB of RAM instead of the default 2GB, improving stability and performance on modern systems. This patch is highly recommended for WotLK 3.3.5a users.
-* [Awesome WotLK](https://github.com/NoM0Re/WeakAuras-WotLK/wiki/awesome_wotlk): Adds modern retail-style nameplate search functions, unit tracking, and events. Additionally adds the modern Text-to-Speech functions to the client. This adds a lot of additional functionality to WeakAuras, that are not enabled without it.
+## Авторы и лицензия
 
-## Extensions
+Команда InnK Addons адаптировала для Reborn [WeakAuras WotLK](https://github.com/NoM0Re/WeakAuras-WotLK) от NoM0Re и участников проекта. В основе лежит WeakAuras2 от The WeakAuras Team. Изменения для Sirus доступны в исходниках этой ветки.
 
-* [WeakAuras Companion](https://weakauras.wtf): This application adds the missing link between Wago.io and the World of Warcraft addon, enabling you to update your auras in a convenient fashion. Read about how to use it [here](https://github.com/NoM0Re/WeakAuras-WotLK/wiki/WeakAuras-Companion).
-* [WeakAuras_StopMotion](https://www.curseforge.com/wow/addons/weakauras-stop-motion): This addon adds a new region type to WeakAuras that allows for stop motion animations. Stop Motion textures contain each frame of the animation as a separate image. The addon ships with a number of animations and it supports custom textures.
-- [bKader Shared Media](https://github.com/bkader/SharedMedia): For more bar, textures, fonts, sounds, with alot custom stuff added (popular version).
-- [SharedMedia](https://github.com/NoM0Re/SharedMedia): For more bar textures, fonts (retail version).
-- [SharedMediaAdditionalFonts](https://github.com/NoM0Re/SharedMediaAdditionalFonts): For more fonts.
-- [MerfinPlus](https://drive.google.com/file/d/1xDCpDpStRbXdSBKYOeZHpYBt_dRDqb3g/view?usp=sharing): Adds predefined tts, sounds, statusbar, fonts and more.
-* [ColorPickerAdvanced](https://drive.google.com/file/d/1ymNYizWp2TxIS1a6hLg7bT9YoJ3E-8Na/view?usp=sharing): For a better version of the WoW color picker that includes class color templates and a copy and paste function.
+[Документация WotLK](https://github.com/NoM0Re/WeakAuras-WotLK/wiki) · [Поддержать NoM0Re](https://streamelements.com/nom0ree/tip) · [Участие в проекте](CONTRIBUTING.md)
 
-## Documentation
+### Оригинальное уведомление WeakAuras WotLK
 
-For in-depth documentation, see the [wiki](https://github.com/NoM0Re/WeakAuras-WotLK/wiki) page.
+> This is the official WeakAuras WotLK 3.3.5a port maintained at [NoM0Re/WeakAuras-WotLK](https://github.com/NoM0Re/WeakAuras-WotLK).
+>
+> WeakAuras WotLK is derived from WeakAuras2 and is distributed under the GNU General Public License version 2, as included in [LICENSE](LICENSE). Forks, copies, modified versions, and redistributions are permitted under the GPL, but redistributors must preserve the applicable copyright and license notices, keep source code available as required by the GPL, and clearly mark modified versions so they are not confused with the official release from this repository.
+>
+> This Reborn version also incorporates code and assets adapted from [WeakAuras MoP 5.22.1](https://github.com/NoM0Re/WeakAuras-MoP).
+>
+> Additional attribution and redistribution notes are available in [NOTICE](NOTICE).
 
-## Examples
-
-For some examples of what WeakAuras can do, take a look at [wago.io](https://wago.io/search/imports/wow/all?q=3.3.5) where tons of people upload their creations and even feature complete interfaces utilizing WeakAuras!
-
-## Problems
-
-* Please see the [wiki](https://github.com/NoM0Re/WeakAuras-WotLK/wiki) page.
-* If you've discovered something that's clearly wrong, or if you get an error, please create a [ticket](https://github.com/NoM0Re/WeakAuras-WotLK/issues).
-* You're a programmer yourself and want to contribute? Check out our [contributing guidelines](CONTRIBUTING.md) to get started!
-* Feel free to join our [Discord Community](https://discord.gg/innk) to talk, get help and discuss everything WeakAuras!
-
-## Official Repository and License
-
-This is the official WeakAuras WotLK 3.3.5a port maintained at [NoM0Re/WeakAuras-WotLK](https://github.com/NoM0Re/WeakAuras-WotLK).
-WeakAuras WotLK is derived from WeakAuras2 and is distributed under the GNU General Public License version 2, as included in [LICENSE](LICENSE). Forks, copies, modified versions, and redistributions are permitted under the GPL, but redistributors must preserve the applicable copyright and license notices, keep source code available as required by the GPL, and clearly mark modified versions so they are not confused with the official release from this repository.
-Additional attribution and redistribution notes are available in [NOTICE](NOTICE).
-
+[Полная история изменений](CHANGELOG.md)

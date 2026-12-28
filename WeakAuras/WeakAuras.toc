@@ -1,11 +1,11 @@
-## Interface: 30300
+## Interface: 50400
 ## Title: WeakAuras
 ## Author: The WeakAuras Team
-## Version: 5.22.8
-## X-InnK: 1
+## Version: 5.23.0
+## X-InnK: Reborn
 ## X-InnK-Name: WeakAuras
 ## IconTexture: Interface\AddOns\WeakAuras\Media\Textures\icon.blp
-## X-Flavor: 3.3.5
+## X-Flavor: 5.4.8
 ## Notes: A powerful, comprehensive utility for displaying graphics and information based on buffs, debuffs, and other triggers.
 ## Notes-ruRU: Мощный, многосторонний инструмент для отображения графики и информации, основанной на баффах, дебаффах и других триггерах.
 ## X-Category: Interface Enhancements
@@ -16,12 +16,9 @@
 ## LoadOnDemand: 0
 ## SavedVariables: WeakAurasSaved
 ## Dependencies: !InnK-Libs
-## OptionalDeps: Masque, GTFO, LibButtonGlow-1.0, !!AddonLocale, CustomNames, BigWigs, DBM-Core, AwesomeCVar
+## OptionalDeps: !Bugsworth, Masque, GTFO, LibButtonGlow-1.0, !!AddonLocale, CustomNames, BigWigs, DBM-Core
 
 
-
-Compatibility.lua
-Pools.lua
 
 # External code + initialization
 embeds.xml
