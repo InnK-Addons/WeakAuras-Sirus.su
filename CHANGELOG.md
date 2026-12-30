@@ -5,7 +5,7 @@ Use <:WALurk:1341460510360604673> or when in June <:WALurkPride:1379014370197110
 
 ## 5.23.0
 
-- WeakAuras адаптирован для Sirus Reborn 5.4.8 x64. Для работы включите [!InnK-Libs для Reborn](https://github.com/InnK-Addons/InnK-Libs/releases/tag/reborn-v0.2.0).
+- WeakAuras адаптирован для Sirus Reborn 5.4.8 x64. Для работы включите [!InnK-Libs для Reborn](https://github.com/InnK-Addons/InnK-Libs/releases/download/reborn-latest/InnK-Libs-reborn-latest.zip).
 - Добавлены шаблоны для трёх специализаций монаха, Ци, пошатывания, зарядов и срабатываний способностей. Обновлены шаблоны остальных классов.
 - Триггеры учитывают замены заклинаний, подсветку способностей, потерю контроля, дополнительные ресурсы, характеристики, репутацию и лимиты валют.
 - Исправлены фильтры NPC и меток рейда в журнале боя. Обновлены проверки эффектов на нескольких целях и таймеры DBM и BigWigs.

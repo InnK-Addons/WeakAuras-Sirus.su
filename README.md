@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/InnK-Addons/WeakAuras-Sirus.su/releases"><img src="https://img.shields.io/badge/Reborn-ZIP-ffb31a?style=for-the-badge&labelColor=0a0d1c" alt="Выпуски для Reborn"></a>
+  <a href="https://github.com/InnK-Addons/WeakAuras-Sirus.su/releases/download/reborn-latest/WeakAuras-reborn-latest.zip"><img src="https://img.shields.io/badge/Reborn-ZIP-ffb31a?style=for-the-badge&labelColor=0a0d1c" alt="Скачать последнюю сборку для Reborn"></a>
   <a href="https://discord.gg/innk"><img src="https://img.shields.io/badge/Discord-InnK_Addons-b46bff?style=for-the-badge&logo=discord&logoColor=white&labelColor=0a0d1c" alt="Discord"></a>
 </p>
 
@@ -15,12 +15,12 @@
 
 ## Установка
 
-На страницах выпусков обоих проектов выберите сборку с тегом `reborn-v…`. Предварительные версии помечены **Pre-release**.
+Скачайте оба архива. Ссылки ведут на последние сборки для Reborn.
 
-| Что скачать | Архив в разделе Assets |
+| Компонент | Скачать ZIP |
 | --- | --- |
-| [WeakAuras](https://github.com/InnK-Addons/WeakAuras-Sirus.su/releases) | `WeakAuras-reborn-latest.zip` |
-| [Обязательные библиотеки !InnK-Libs](https://github.com/InnK-Addons/InnK-Libs/releases) | `InnK-Libs-reborn-latest.zip` |
+| WeakAuras | [WeakAuras-reborn-latest.zip](https://github.com/InnK-Addons/WeakAuras-Sirus.su/releases/download/reborn-latest/WeakAuras-reborn-latest.zip) |
+| Обязательные библиотеки !InnK-Libs | [InnK-Libs-reborn-latest.zip](https://github.com/InnK-Addons/InnK-Libs/releases/download/reborn-latest/InnK-Libs-reborn-latest.zip) |
 
 1. Закройте игру и распакуйте оба архива в `Interface\AddOns` клиента Reborn.
 2. Убедитесь, что папки `!InnK-Libs`, `WeakAuras`, `WeakAurasOptions` и остальные модули лежат прямо в `AddOns`. Сохраните восклицательный знак в имени библиотеки.
